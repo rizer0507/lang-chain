@@ -92,7 +92,7 @@ class DynamicRunnable(RunnableSerializable[Input, Output]):
     `DynamicRunnable` 应通过 `Runnable` 的 `configurable_fields` 或
     `configurable_alternatives` 方法来初始化。
 
-    这是配置系统的基类，提供了动态准备和执行的能力。
+    这是配置系统的基类,提供了动态准备和执行的能力。
     """
 
     default: RunnableSerializable[Input, Output]

@@ -1,7 +1,8 @@
 """A tracer that runs evaluators over completed runs.
 
 中文翻译:
-在已完成的运行中运行评估器的跟踪器。"""
+在已完成的运行中运行评估器的跟踪器。
+"""
 
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ def wait_for_all_evaluators() -> None:
     """Wait for all tracers to finish.
 
     中文翻译:
-    等待所有跟踪器完成。"""
+    等待所有跟踪器完成。
+    """
     for tracer in list(_TRACERS):
         if tracer is not None:
             tracer.wait_for_futures()
@@ -47,13 +49,14 @@ class EvaluatorCallbackHandler(BaseTracer):
     Attributes:
         client : Client
             The LangSmith client instance used for evaluating the runs.
-    
+
 
     中文翻译:
     每当运行持续时运行运行评估器的跟踪器。
-    属性：
-        客户：客户
-            用于评估运行的 LangSmith 客户端实例。"""
+    属性:
+        客户:客户
+            用于评估运行的 LangSmith 客户端实例。
+    """
 
     name: str = "evaluator_callback_handler"
     example_id: UUID | None = None
@@ -120,24 +123,25 @@ class EvaluatorCallbackHandler(BaseTracer):
                 The LangSmith project name to be organize eval chain runs under.
             max_concurrency : int, optional
                 The maximum number of concurrent evaluators to run.
-        
+
 
         中文翻译:
         创建一个 EvaluatorCallbackHandler。
-        参数：
-            评估器：序列[RunEvaluator]
+        参数:
+            评估器:序列[RunEvaluator]
                 运行评估器适用于所有顶级运行。
-            客户端：LangSmith 客户端，可选
+            客户端:LangSmith 客户端,可选
                 用于评估运行的 LangSmith 客户端实例。
-                如果未指定，将创建一个新实例。
-            example_id : Union[UUID, str]，可选
+                如果未指定,将创建一个新实例。
+            example_id : Union[UUID, str],可选
                 与运行关联的示例 ID。
-            Skip_unfinished：布尔值，可选
+            Skip_unfinished:布尔值,可选
                 是否跳过未完成的运行。
-            项目名称：str，可选
+            项目名称:str,可选
                 将在 LangSmith 项目名称下组织 eval 链运行。
             max_concurrency : int, 可选
-                要运行的并发评估程序的最大数量。"""
+                要运行的并发评估程序的最大数量。
+        """
         super().__init__(**kwargs)
         self.example_id = (
             UUID(example_id) if isinstance(example_id, str) else example_id
@@ -167,13 +171,14 @@ class EvaluatorCallbackHandler(BaseTracer):
         Args:
             run: The run to be evaluated.
             evaluator: The evaluator to use for evaluating the run.
-        
+
 
         中文翻译:
         评估项目的运行情况。
-        参数：
-            run：要评估的运行。
-            evaluator：用于评估运行的评估器。"""
+        参数:
+            run:要评估的运行。
+            evaluator:用于评估运行的评估器。
+        """
         try:
             if self.project_name is None:
                 eval_result = self.client.evaluate_run(run, evaluator)
@@ -188,7 +193,7 @@ class EvaluatorCallbackHandler(BaseTracer):
                 )
                 evaluation_result = evaluator.evaluate_run(
                     # This is subclass, but getting errors for some reason
-                    # 中文: 这是子类，但由于某种原因出现错误
+                    # 中文: 这是子类,但由于某种原因出现错误
                     run,  # type: ignore[arg-type]
                     example=reference_example,
                 )
@@ -260,12 +265,13 @@ class EvaluatorCallbackHandler(BaseTracer):
 
         Args:
             run: The run to be evaluated.
-        
+
 
         中文翻译:
         在运行时运行评估器。
-        参数：
-            run：要评估的运行。"""
+        参数:
+            run:要评估的运行。
+        """
         if self.skip_unfinished and not run.outputs:
             logger.debug("Skipping unfinished run %s", run.id)
             return
@@ -283,5 +289,6 @@ class EvaluatorCallbackHandler(BaseTracer):
         """Wait for all futures to complete.
 
         中文翻译:
-        等待所有 future 完成。"""
+        等待所有 future 完成。
+        """
         wait(self.futures)

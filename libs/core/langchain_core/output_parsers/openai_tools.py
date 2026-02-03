@@ -1,7 +1,8 @@
 """Parse tools for OpenAI tools output.
 
 中文翻译:
-OpenAI 工具输出的解析工具。"""
+OpenAI 工具输出的解析工具。
+"""
 
 import copy
 import json
@@ -47,19 +48,20 @@ def parse_tool_call(
 
     Raises:
         OutputParserException: If the tool call is not valid JSON.
-    
+
 
     中文翻译:
     解析单个工具调用。
-    参数：
-        raw_tool_call：要解析的原始工具调用。
-        partial：是否解析部分JSON。
-        strict：是否允许不符合 JSON 的字符串。
-        return_id：是否返回工具调用id。
-    返回：
+    参数:
+        raw_tool_call:要解析的原始工具调用。
+        partial:是否解析部分JSON。
+        strict:是否允许不符合 JSON 的字符串。
+        return_id:是否返回工具调用id。
+    返回:
         解析的工具调用。
-    加薪：
-        OutputParserException：如果工具调用不是有效的 JSON。"""
+    加薪:
+        OutputParserException:如果工具调用不是有效的 JSON。
+    """
     if "function" not in raw_tool_call:
         return None
 
@@ -106,15 +108,16 @@ def make_invalid_tool_call(
 
     Returns:
         An InvalidToolCall instance with the error message.
-    
+
 
     中文翻译:
     从原始工具调用创建 InvalidToolCall。
-    参数：
-        raw_tool_call：原始工具调用。
-        error_msg：错误消息。
-    返回：
-        带有错误消息的 InvalidToolCall 实例。"""
+    参数:
+        raw_tool_call:原始工具调用。
+        error_msg:错误消息。
+    返回:
+        带有错误消息的 InvalidToolCall 实例。
+    """
     return invalid_tool_call(
         name=raw_tool_call["function"]["name"],
         args=raw_tool_call["function"]["arguments"],
@@ -143,19 +146,20 @@ def parse_tool_calls(
 
     Raises:
         OutputParserException: If any of the tool calls are not valid JSON.
-    
+
 
     中文翻译:
     解析工具调用列表。
-    参数：
-        raw_tool_calls：原始工具调用解析。
-        partial：是否解析部分JSON。
-        strict：是否允许不符合 JSON 的字符串。
-        return_id：是否返回工具调用id。
-    返回：
+    参数:
+        raw_tool_calls:原始工具调用解析。
+        partial:是否解析部分JSON。
+        strict:是否允许不符合 JSON 的字符串。
+        return_id:是否返回工具调用id。
+    返回:
         解析的工具调用。
-    加薪：
-        OutputParserException：如果任何工具调用不是有效的 JSON。"""
+    加薪:
+        OutputParserException:如果任何工具调用不是有效的 JSON。
+    """
     final_tools: list[dict[str, Any]] = []
     exceptions = []
     for tool_call in raw_tool_calls:
@@ -177,7 +181,8 @@ class JsonOutputToolsParser(BaseCumulativeTransformOutputParser[Any]):
     """Parse tools from OpenAI response.
 
     中文翻译:
-    从 OpenAI 响应中解析工具。"""
+    从 OpenAI 响应中解析工具。
+    """
 
     strict: bool = False
     """Whether to allow non-JSON-compliant strings.
@@ -185,11 +190,11 @@ class JsonOutputToolsParser(BaseCumulativeTransformOutputParser[Any]):
     See: https://docs.python.org/3/library/json.html#encoders-and-decoders
 
     Useful when the parsed output may include unicode characters or new lines.
-    
+
 
     中文翻译:
     是否允许不符合 JSON 的字符串。
-    请参阅：https://docs.python.org/3/library/json.html#encoders-and-decoders
+    请参阅:https://docs.python.org/3/library/json.html#encoders-and-decoders
     当解析的输出可能包含 unicode 字符或换行符时很有用。"""
     return_id: bool = False
     """Whether to return the tool call id.
@@ -205,15 +210,15 @@ class JsonOutputToolsParser(BaseCumulativeTransformOutputParser[Any]):
     If true, and multiple tool calls are found, only the first one will be returned,
     and the other tool calls will be ignored.
     If no tool calls are found, None will be returned.
-    
+
 
     中文翻译:
     是否仅返回第一个工具调用。
-    如果为“False”，结果将是工具调用列表，或空列表
+    如果为“False”,结果将是工具调用列表,或空列表
     如果没有找到工具调用。
-    如果为 true，并且发现多个工具调用，则仅返回第一个，
+    如果为 true,并且发现多个工具调用,则仅返回第一个,
     并且其他工具调用将被忽略。
-    如果没有找到工具调用，则不会返回 None。"""
+    如果没有找到工具调用,则不会返回 None。"""
 
     def parse_result(self, result: list[Generation], *, partial: bool = False) -> Any:
         """Parse the result of an LLM call to a list of tool calls.
@@ -230,20 +235,21 @@ class JsonOutputToolsParser(BaseCumulativeTransformOutputParser[Any]):
 
         Raises:
             OutputParserException: If the output is not valid JSON.
-        
+
 
         中文翻译:
         将 LLM 调用的结果解析为工具调用列表。
-        参数：
-            结果：LLM 调用的结果。
-            partial：是否解析部分JSON。
-                如果为 True，输出将是一个 JSON 对象，其中包含
+        参数:
+            结果:LLM 调用的结果。
+            partial:是否解析部分JSON。
+                如果为 True,输出将是一个 JSON 对象,其中包含
                 到目前为止已归还的所有钥匙。
-                如果为“False”，则输出将是完整的 JSON 对象。
-        返回：
+                如果为“False”,则输出将是完整的 JSON 对象。
+        返回:
             解析的工具调用。
-        加薪：
-            OutputParserException：如果输出不是有效的 JSON。"""
+        加薪:
+            OutputParserException:如果输出不是有效的 JSON。
+        """
         generation = result[0]
         if not isinstance(generation, ChatGeneration):
             msg = "This output parser can only be used with a chat generation."
@@ -282,14 +288,15 @@ class JsonOutputToolsParser(BaseCumulativeTransformOutputParser[Any]):
 
         Returns:
             The parsed tool calls.
-        
+
 
         中文翻译:
         将 LLM 调用的输出解析为工具调用列表。
-        参数：
-            文本：LLM 调用的输出。
-        返回：
-            解析的工具调用。"""
+        参数:
+            文本:LLM 调用的输出。
+        返回:
+            解析的工具调用。
+        """
         raise NotImplementedError
 
 
@@ -297,7 +304,8 @@ class JsonOutputKeyToolsParser(JsonOutputToolsParser):
     """Parse tools from OpenAI response.
 
     中文翻译:
-    从 OpenAI 响应中解析工具。"""
+    从 OpenAI 响应中解析工具。
+    """
 
     key_name: str
     """The type of tools to return.
@@ -320,20 +328,21 @@ class JsonOutputKeyToolsParser(JsonOutputToolsParser):
 
         Returns:
             The parsed tool calls.
-        
+
 
         中文翻译:
         将 LLM 调用的结果解析为工具调用列表。
-        参数：
-            结果：LLM 调用的结果。
-            partial：是否解析部分JSON。
-                如果为 True，输出将是一个 JSON 对象，其中包含
+        参数:
+            结果:LLM 调用的结果。
+            partial:是否解析部分JSON。
+                如果为 True,输出将是一个 JSON 对象,其中包含
                     到目前为止已归还的所有钥匙。
-                如果为“False”，则输出将是完整的 JSON 对象。
-        加薪：
-            OutputParserException：如果生成不是聊天生成。
-        返回：
-            解析的工具调用。"""
+                如果为“False”,则输出将是完整的 JSON 对象。
+        加薪:
+            OutputParserException:如果生成不是聊天生成。
+        返回:
+            解析的工具调用。
+        """
         generation = result[0]
         if not isinstance(generation, ChatGeneration):
             msg = "This output parser can only be used with a chat generation."
@@ -401,7 +410,8 @@ class PydanticToolsParser(JsonOutputToolsParser):
     """Parse tools from OpenAI response.
 
     中文翻译:
-    从 OpenAI 响应中解析工具。"""
+    从 OpenAI 响应中解析工具。
+    """
 
     tools: Annotated[list[TypeBaseModel], SkipValidation()]
     """The tools to parse.
@@ -429,22 +439,23 @@ class PydanticToolsParser(JsonOutputToolsParser):
             ValueError: If the tool call arguments are not a dict.
             ValidationError: If the tool call arguments do not conform
                 to the Pydantic model.
-        
+
 
         中文翻译:
         将 LLM 调用的结果解析为 Pydantic 对象列表。
-        参数：
-            结果：LLM 调用的结果。
-            partial：是否解析部分JSON。
-                如果为 True，输出将是一个 JSON 对象，其中包含
+        参数:
+            结果:LLM 调用的结果。
+            partial:是否解析部分JSON。
+                如果为 True,输出将是一个 JSON 对象,其中包含
                     到目前为止已归还的所有钥匙。
-                如果为“False”，则输出将是完整的 JSON 对象。
-        返回：
+                如果为“False”,则输出将是完整的 JSON 对象。
+        返回:
             解析后的 Pydantic 对象。
-        加薪：
-            ValueError：如果工具调用参数不是字典。
-            ValidationError：如果工具调用参数不符合
-                到 Pydantic 模型。"""
+        加薪:
+            ValueError:如果工具调用参数不是字典。
+            ValidationError:如果工具调用参数不符合
+                到 Pydantic 模型。
+        """
         json_results = super().parse_result(result, partial=partial)
         if not json_results:
             return None if self.first_tool_only else []

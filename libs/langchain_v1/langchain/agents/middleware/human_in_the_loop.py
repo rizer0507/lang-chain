@@ -46,7 +46,8 @@ class Action(TypedDict):
     """Represents an action with a name and args.
 
     中文翻译:
-    表示具有名称和参数的操作。"""
+    表示具有名称和参数的操作。
+    """
 
     name: str
     """The type or name of action being requested (e.g., `'add_numbers'`).
@@ -58,14 +59,15 @@ class Action(TypedDict):
     """Key-value pairs of args needed for the action (e.g., `{"a": 1, "b": 2}`).
 
     中文翻译:
-    操作所需的键值对参数（例如，`{"a": 1, "b": 2}`）。"""
+    操作所需的键值对参数（例如,`{"a": 1, "b": 2}`）。"""
 
 
 class ActionRequest(TypedDict):
     """Represents an action request with a name, args, and description.
 
     中文翻译:
-    表示带有名称、参数和描述的操作请求。"""
+    表示带有名称、参数和描述的操作请求。
+    """
 
     name: str
     """The name of the action being requested.
@@ -77,7 +79,7 @@ class ActionRequest(TypedDict):
     """Key-value pairs of args needed for the action (e.g., `{"a": 1, "b": 2}`).
 
     中文翻译:
-    操作所需的键值对参数（例如，`{"a": 1, "b": 2}`）。"""
+    操作所需的键值对参数（例如,`{"a": 1, "b": 2}`）。"""
 
     description: NotRequired[str]
     """The description of the action to be reviewed.
@@ -93,7 +95,8 @@ class ReviewConfig(TypedDict):
     """Policy for reviewing a HITL request.
 
     中文翻译:
-    审查 HITL 请求的政策。"""
+    审查 HITL 请求的政策。
+    """
 
     action_name: str
     """Name of the action associated with this review configuration.
@@ -118,7 +121,8 @@ class HITLRequest(TypedDict):
     """Request for human feedback on a sequence of actions requested by a model.
 
     中文翻译:
-    请求对模型请求的一系列操作进行人工反馈。"""
+    请求对模型请求的一系列操作进行人工反馈。
+    """
 
     action_requests: list[ActionRequest]
     """A list of agent actions for human review.
@@ -137,7 +141,8 @@ class ApproveDecision(TypedDict):
     """Response when a human approves the action.
 
     中文翻译:
-    当人类批准该操作时的响应。"""
+    当人类批准该操作时的响应。
+    """
 
     type: Literal["approve"]
     """The type of response when a human approves the action.
@@ -150,7 +155,8 @@ class EditDecision(TypedDict):
     """Response when a human edits the action.
 
     中文翻译:
-    当人类编辑操作时的响应。"""
+    当人类编辑操作时的响应。
+    """
 
     type: Literal["edit"]
     """The type of response when a human edits the action.
@@ -162,18 +168,19 @@ class EditDecision(TypedDict):
     """Edited action for the agent to perform.
 
     Ex: for a tool call, a human reviewer can edit the tool name and args.
-    
+
 
     中文翻译:
     已编辑代理要执行的操作。
-    例如：对于工具调用，人工审阅者可以编辑工具名称和参数。"""
+    例如:对于工具调用,人工审阅者可以编辑工具名称和参数。"""
 
 
 class RejectDecision(TypedDict):
     """Response when a human rejects the action.
 
     中文翻译:
-    当人类拒绝该动作时的反应。"""
+    当人类拒绝该动作时的反应。
+    """
 
     type: Literal["reject"]
     """The type of response when a human rejects the action.
@@ -195,7 +202,8 @@ class HITLResponse(TypedDict):
     """Response payload for a HITLRequest.
 
     中文翻译:
-    HITLRequest 的响应负载。"""
+    HITLRequest 的响应负载。
+    """
 
     decisions: list[Decision]
     """The decisions made by the human.
@@ -208,13 +216,15 @@ class _DescriptionFactory(Protocol):
     """Callable that generates a description for a tool call.
 
     中文翻译:
-    可调用，生成工具调用的描述。"""
+    可调用,生成工具调用的描述。
+    """
 
     def __call__(self, tool_call: ToolCall, state: AgentState, runtime: Runtime[ContextT]) -> str:
         """Generate a description for a tool call.
 
         中文翻译:
-        生成工具调用的描述。"""
+        生成工具调用的描述。
+        """
         ...
 
 
@@ -223,12 +233,13 @@ class InterruptOnConfig(TypedDict):
 
     This is the configuration format used in the `HumanInTheLoopMiddleware.__init__`
     method.
-    
+
 
     中文翻译:
     需要人工参与循环的操作的配置。
     这是`HumanInTheLoopMiddleware.__init__`中使用的配置格式
-    方法。"""
+    方法。
+    """
 
     allowed_decisions: list[DecisionType]
     """The decisions that are allowed for this action.
@@ -272,15 +283,15 @@ class InterruptOnConfig(TypedDict):
             description=format_tool_description
         )
         ```
-    
+
 
     中文翻译:
     附加到人工输入请求的描述。
-    可以是：
+    可以是:
     - 描述批准请求的静态字符串
-    - 根据代理状态动态生成描述的可调用项，
+    - 根据代理状态动态生成描述的可调用项,
         运行时和工具调用信息
-    示例：
+    示例:
         ````蟒蛇
         # 静态字符串描述
         配置 = 工具配置(
@@ -289,14 +300,14 @@ class InterruptOnConfig(TypedDict):
         ）
         # 动态可调用描述
         def format_tool_description(
-            tool_call：工具调用，
-            状态：代理状态，
-            运行时：运行时[ContextT]
+            tool_call:工具调用,
+            状态:代理状态,
+            运行时:运行时[ContextT]
         ) -> 字符串:
             导入 json
             返回（
-                f"工具：{tool_call['name']}\\n"
-                f"参数：\\n{json.dumps(tool_call['args'], indent=2)}"
+                f"工具:{tool_call['name']}\\n"
+                f"参数:\\n{json.dumps(tool_call['args'], indent=2)}"
             ）
         配置 = 中断配置（
             allowed_decisions=["批准", "编辑", "拒绝"],
@@ -314,7 +325,8 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
     """Human in the loop middleware.
 
     中文翻译:
-    人在循环中间件。"""
+    人在循环中间件。
+    """
 
     def __init__(
         self,
@@ -342,23 +354,24 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
                 requested.
 
                 Not used if a tool has a `description` in its `InterruptOnConfig`.
-        
+
 
         中文翻译:
         初始化人机循环中间件。
-        参数：
-            Interrupt_on：工具名称到允许操作的映射。
-                如果工具没有条目，则默认情况下会自动批准。
-                * “True”表示允许所有决定：批准、编辑和拒绝。
+        参数:
+            Interrupt_on:工具名称到允许操作的映射。
+                如果工具没有条目,则默认情况下会自动批准。
+                * “True”表示允许所有决定:批准、编辑和拒绝。
                 * “False”表示该工具是自动批准的。
                 * `InterruptOnConfig` 表示为此允许的具体决定
                     工具。
                     `InterruptOnConfig` 可以包含一个 `description` 字段（`str` 或
                     `Callable`) 用于中断描述的自定义格式。
-            description_prefix：构造操作请求时使用的前缀。
+            description_prefix:构造操作请求时使用的前缀。
                 这用于提供有关工具调用和操作的上下文
                 要求。
-                如果工具的“InterruptOnConfig”中有“描述”，则不使用。"""
+                如果工具的“InterruptOnConfig”中有“描述”,则不使用。
+        """
         super().__init__()
         resolved_configs: dict[str, InterruptOnConfig] = {}
         for tool_name, tool_config in interrupt_on.items():
@@ -382,7 +395,8 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
         """Create an ActionRequest and ReviewConfig for a tool call.
 
         中文翻译:
-        创建用于工具调用的 ActionRequest 和 ReviewConfig。"""
+        创建用于工具调用的 ActionRequest 和 ReviewConfig。
+        """
         tool_name = tool_call["name"]
         tool_args = tool_call["args"]
 
@@ -424,7 +438,8 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
         """Process a single decision and return the revised tool call and optional tool message.
 
         中文翻译:
-        处理单个决策并返回修改后的工具调用和可选工具消息。"""
+        处理单个决策并返回修改后的工具调用和可选工具消息。
+        """
         allowed_decisions = config["allowed_decisions"]
 
         if decision["type"] == "approve" and "approve" in allowed_decisions:
@@ -465,7 +480,8 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
         """Trigger interrupt flows for relevant tool calls after an `AIMessage`.
 
         中文翻译:
-        在“AIMessage”之后触发相关工具调用的中断流。"""
+        在“AIMessage”之后触发相关工具调用的中断流。
+        """
         messages = state["messages"]
         if not messages:
             return None
@@ -490,7 +506,7 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
                 interrupt_indices.append(idx)
 
         # If no interrupts needed, return early
-        # 中文: 如果不需要中断，则尽早返回
+        # 中文: 如果不需要中断,则尽早返回
         if not action_requests:
             return None
 
@@ -552,5 +568,6 @@ class HumanInTheLoopMiddleware(AgentMiddleware[StateT, ContextT]):
         """Async trigger interrupt flows for relevant tool calls after an `AIMessage`.
 
         中文翻译:
-        “AIMessage”之后相关工具调用的异步触发中断流。"""
+        “AIMessage”之后相关工具调用的异步触发中断流。
+        """
         return self.after_model(state, runtime)

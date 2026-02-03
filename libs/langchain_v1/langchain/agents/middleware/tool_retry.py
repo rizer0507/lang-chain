@@ -1,6 +1,6 @@
 """工具调用重试中间件模块。
 
-本模块提供自动重试失败工具调用的中间件，支持可配置的退避策略。
+本模块提供自动重试失败工具调用的中间件,支持可配置的退避策略。
 
 核心类:
 --------
@@ -158,13 +158,13 @@ class ToolRetryMiddleware(AgentMiddleware):
                 on_failure="error",  # Re-raise exception instead of returning message
             )
             ```
-    
+
 
     中文翻译:
     通过可配置的退避自动重试失败的工具调用的中间件。
     支持重试特定异常和指数退避。
-    示例：
-        !!!示例“默认设置的基本用法（2 次重试，指数退避）”
+    示例:
+        !!!示例“默认设置的基本用法（2 次重试,指数退避）”
             ````蟒蛇
             从 langchain.agents 导入 create_agent
             从 langchain.agents.middleware 导入 ToolRetryMiddleware
@@ -174,9 +174,9 @@ class ToolRetryMiddleware(AgentMiddleware):
             ````蟒蛇
             从 requests.exceptions 导入 RequestException、超时
             重试 = ToolRetryMiddleware(
-                最大重试次数=4，
+                最大重试次数=4,
                 retry_on=(RequestException, 超时),
-                退避因子=1.5，
+                退避因子=1.5,
             ）
             ````
         !!!示例“自定义异常过滤”
@@ -188,8 +188,8 @@ class ToolRetryMiddleware(AgentMiddleware):
                     返回 500 <= exc.status_code < 600
                 返回错误
             重试 = ToolRetryMiddleware(
-                最大重试次数=3，
-                retry_on=应该重试，
+                最大重试次数=3,
+                retry_on=应该重试,
             ）
             ````
         !!!示例“通过自定义错误处理应用于特定工具”
@@ -197,9 +197,9 @@ class ToolRetryMiddleware(AgentMiddleware):
             def format_error(exc: 异常) -> str:
                 返回“数据库暂时不可用。请稍后重试。”
             重试 = ToolRetryMiddleware(
-                最大重试次数=4，
-                工具=[“搜索数据库”]，
-                on_failure=格式错误，
+                最大重试次数=4,
+                工具=[“搜索数据库”],
+                on_failure=格式错误,
             ）
             ````
         !!!示例“使用 `BaseTool` 实例应用于特定工具”
@@ -210,14 +210,14 @@ class ToolRetryMiddleware(AgentMiddleware):
                 '''搜索数据库。'''
                 返回结果
             重试 = ToolRetryMiddleware(
-                最大重试次数=4，
+                最大重试次数=4,
                 tools=[search_database], # 传递BaseTool实例
             ）
             ````
         !!!示例“恒定退避（无指数增长）”
             ````蟒蛇
             重试 = ToolRetryMiddleware(
-                最大重试次数=5，
+                最大重试次数=5,
                 backoff_factor=0.0, # 无指数增长
                 initial_delay=2.0, # 始终等待 2 秒
             ）
@@ -225,10 +225,11 @@ class ToolRetryMiddleware(AgentMiddleware):
         !!!示例“失败时引发异常”
             ````蟒蛇
             重试 = ToolRetryMiddleware(
-                最大重试次数=2，
+                最大重试次数=2,
                 on_failure="error", # 重新引发异常而不是返回消息
             ）
-            ````"""
+            ````
+    """
 
     def __init__(
         self,
@@ -286,40 +287,41 @@ class ToolRetryMiddleware(AgentMiddleware):
 
         Raises:
             ValueError: If `max_retries < 0` or delays are negative.
-        
+
 
         中文翻译:
         初始化“ToolRetryMiddleware”。
-        参数：
-            max_retries：初始调用后重试的最大次数。
+        参数:
+            max_retries:初始调用后重试的最大次数。
                 必须是 `>= 0`。
-            工具：要应用重试逻辑的工具或工具名称的可选列表。
+            工具:要应用重试逻辑的工具或工具名称的可选列表。
                 可以是“BaseTool”实例或工具名称字符串的列表。
-                如果为“无”，则适用于所有工具。
-            retry_on：要重试的异常类型元组，或者可调用的
-                如果应该重试，则接受异常并返回“True”。
+                如果为“无”,则适用于所有工具。
+            retry_on:要重试的异常类型元组,或者可调用的
+                如果应该重试,则接受异常并返回“True”。
                 默认是重试所有异常。
-            on_failure：所有重试都用尽时的行为。
-                选项：
-                - “继续”：返回包含错误详细信息的“ToolMessage”，
+            on_failure:所有重试都用尽时的行为。
+                选项:
+                - “继续”:返回包含错误详细信息的“ToolMessage”,
                     允许法学硕士处理失败并可能恢复。
-                - `'error'`：重新引发异常，停止代理执行。
-                - **自定义可调用：** 接受异常并返回的函数
-                    `ToolMessage` 内容的字符串，允许自定义错误
+                - `'error'`:重新引发异常,停止代理执行。
+                - **自定义可调用:** 接受异常并返回的函数
+                    `ToolMessage` 内容的字符串,允许自定义错误
                     格式化。
-                **弃用的值**（为了向后兼容）：
-                - `'return_message'`：使用`'继续'`代替。
-                - “raise”：使用“error”代替。
-            backoff_factor：指数退避的乘数。
+                **弃用的值**（为了向后兼容）:
+                - `'return_message'`:使用`'继续'`代替。
+                - “raise”:使用“error”代替。
+            backoff_factor:指数退避的乘数。
                 每次重试都会等待 `initial_delay * (backoff_factor ** retry_number)`
                 秒。
                 设置为“0.0”以获得恒定延迟。
-            初始延迟：第一次重试之前的初始延迟（以秒为单位）。
-            max_delay：重试之间的最大延迟（以秒为单位）。
+            初始延迟:第一次重试之前的初始延迟（以秒为单位）。
+            max_delay:重试之间的最大延迟（以秒为单位）。
                 限制指数退避增长。
-            jitter：是否添加随机抖动（`±25%`）来延迟以避免雷群。
-        加薪：
-            ValueError：如果“max_retries < 0”或延迟为负数。"""
+            jitter:是否添加随机抖动（`±25%`）来延迟以避免雷群。
+        加薪:
+            ValueError:如果“max_retries < 0”或延迟为负数。
+        """
         super().__init__()
 
         # Validate parameters
@@ -369,14 +371,15 @@ class ToolRetryMiddleware(AgentMiddleware):
 
         Returns:
             `True` if retry logic should apply, `False` otherwise.
-        
+
 
         中文翻译:
         检查重试逻辑是否适用于此工具。
-        参数：
-            tool_name：正在调用的工具的名称。
-        返回：
-            如果重试逻辑应适用，则为“True”，否则为“False”。"""
+        参数:
+            tool_name:正在调用的工具的名称。
+        返回:
+            如果重试逻辑应适用,则为“True”,否则为“False”。
+        """
         if self._tool_filter is None:
             return True
         return tool_name in self._tool_filter
@@ -391,16 +394,17 @@ class ToolRetryMiddleware(AgentMiddleware):
 
         Returns:
             Formatted error message string.
-        
+
 
         中文翻译:
-        当重试次数用尽时，格式化失败消息。
-        参数：
-            tool_name：失败的工具的名称。
-            exc：导致失败的异常。
-            attempts_made：实际尝试的次数。
-        返回：
-            格式化的错误消息字符串。"""
+        当重试次数用尽时,格式化失败消息。
+        参数:
+            tool_name:失败的工具的名称。
+            exc:导致失败的异常。
+            attempts_made:实际尝试的次数。
+        返回:
+            格式化的错误消息字符串。
+        """
         exc_type = type(exc).__name__
         exc_msg = str(exc)
         attempt_word = "attempt" if attempts_made == 1 else "attempts"
@@ -425,19 +429,20 @@ class ToolRetryMiddleware(AgentMiddleware):
 
         Raises:
             Exception: If `on_failure` is `'error'`, re-raises the exception.
-        
+
 
         中文翻译:
         当所有重试都用尽时处理失败。
-        参数：
-            tool_name：失败的工具的名称。
-            tool_call_id：工具调用的 ID（可以是“None”）。
-            exc：导致失败的异常。
-            attempts_made：实际尝试的次数。
-        返回：
+        参数:
+            tool_name:失败的工具的名称。
+            tool_call_id:工具调用的 ID（可以是“None”）。
+            exc:导致失败的异常。
+            attempts_made:实际尝试的次数。
+        返回:
             带有错误详细信息的“ToolMessage”。
-        加薪：
-            异常：如果`on_failure`是`'error'`，则重新引发异常。"""
+        加薪:
+            异常:如果`on_failure`是`'error'`,则重新引发异常。
+        """
         if self.on_failure == "error":
             raise exc
 
@@ -466,15 +471,16 @@ class ToolRetryMiddleware(AgentMiddleware):
 
         Returns:
             `ToolMessage` or `Command` (the final result).
-        
+
 
         中文翻译:
         拦截工具执行并在失败时重试。
-        参数：
-            request：工具调用请求，包含调用字典、`BaseTool`、状态和运行时。
-            handler：可调用来执行工具（可以调用多次）。
-        返回：
-            `ToolMessage` 或 `Command` （最终结果）。"""
+        参数:
+            request:工具调用请求,包含调用字典、`BaseTool`、状态和运行时。
+            handler:可调用来执行工具（可以调用多次）。
+        返回:
+            `ToolMessage` 或 `Command` （最终结果）。
+        """
         tool_name = request.tool.name if request.tool else request.tool_call["name"]
 
         # Check if retry should apply to this tool
@@ -496,7 +502,7 @@ class ToolRetryMiddleware(AgentMiddleware):
                 # 中文: 检查我们是否应该重试此异常
                 if not should_retry_exception(exc, self.retry_on):
                     # Exception is not retryable, handle failure immediately
-                    # 中文: 异常不可重试，失败立即处理
+                    # 中文: 异常不可重试,失败立即处理
                     return self._handle_failure(tool_name, tool_call_id, exc, attempts_made)
 
                 # Check if we have more retries left
@@ -517,11 +523,11 @@ class ToolRetryMiddleware(AgentMiddleware):
                     # 中文: 继续下一次重试
                 else:
                     # No more retries, handle failure
-                    # 中文: 不再重试，处理失败
+                    # 中文: 不再重试,处理失败
                     return self._handle_failure(tool_name, tool_call_id, exc, attempts_made)
 
         # Unreachable: loop always returns via handler success or _handle_failure
-        # 中文: 无法访问：循环始终通过处理程序 success 或 _handle_failure 返回
+        # 中文: 无法访问:循环始终通过处理程序 success 或 _handle_failure 返回
         msg = "Unexpected: retry loop completed without returning"
         raise RuntimeError(msg)
 
@@ -539,16 +545,17 @@ class ToolRetryMiddleware(AgentMiddleware):
 
         Returns:
             `ToolMessage` or `Command` (the final result).
-        
+
 
         中文翻译:
         使用重试逻辑拦截和控制异步工具执行。
-        参数：
-            request：工具调用请求，包含调用 `dict`、`BaseTool`、状态和运行时。
-            handler：异步调用来执行工具并返回“ToolMessage”或
+        参数:
+            request:工具调用请求,包含调用 `dict`、`BaseTool`、状态和运行时。
+            handler:异步调用来执行工具并返回“ToolMessage”或
                 ‘命令’。
-        返回：
-            `ToolMessage` 或 `Command` （最终结果）。"""
+        返回:
+            `ToolMessage` 或 `Command` （最终结果）。
+        """
         tool_name = request.tool.name if request.tool else request.tool_call["name"]
 
         # Check if retry should apply to this tool
@@ -570,7 +577,7 @@ class ToolRetryMiddleware(AgentMiddleware):
                 # 中文: 检查我们是否应该重试此异常
                 if not should_retry_exception(exc, self.retry_on):
                     # Exception is not retryable, handle failure immediately
-                    # 中文: 异常不可重试，失败立即处理
+                    # 中文: 异常不可重试,失败立即处理
                     return self._handle_failure(tool_name, tool_call_id, exc, attempts_made)
 
                 # Check if we have more retries left
@@ -591,10 +598,10 @@ class ToolRetryMiddleware(AgentMiddleware):
                     # 中文: 继续下一次重试
                 else:
                     # No more retries, handle failure
-                    # 中文: 不再重试，处理失败
+                    # 中文: 不再重试,处理失败
                     return self._handle_failure(tool_name, tool_call_id, exc, attempts_made)
 
         # Unreachable: loop always returns via handler success or _handle_failure
-        # 中文: 无法访问：循环始终通过处理程序 success 或 _handle_failure 返回
+        # 中文: 无法访问:循环始终通过处理程序 success 或 _handle_failure 返回
         msg = "Unexpected: retry loop completed without returning"
         raise RuntimeError(msg)

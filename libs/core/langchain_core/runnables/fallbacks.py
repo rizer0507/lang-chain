@@ -1,10 +1,10 @@
 """可回退到其他 Runnable 的 Runnable 模块。
 
-本模块提供 `RunnableWithFallbacks`，用于处理 API 降级或故障时的回退逻辑。
+本模块提供 `RunnableWithFallbacks`,用于处理 API 降级或故障时的回退逻辑。
 
 核心概念:
 ---------
-当主 Runnable 失败时，自动尝试回退 Runnable。
+当主 Runnable 失败时,自动尝试回退 Runnable。
 这对于处理外部 API（如语言模型）的暂时性故障非常有用。
 
 使用场景:
@@ -18,10 +18,10 @@
 >>> from langchain_openai import ChatOpenAI
 >>> from langchain_anthropic import ChatAnthropic
 >>>
->>> # 主模型是 OpenAI，备用模型是 Anthropic
+>>> # 主模型是 OpenAI,备用模型是 Anthropic
 >>> model = ChatOpenAI().with_fallbacks([ChatAnthropic()])
 >>>
->>> # 如果 OpenAI 失败，自动切换到 Anthropic
+>>> # 如果 OpenAI 失败,自动切换到 Anthropic
 >>> model.invoke("你好")
 """
 
@@ -63,12 +63,12 @@ class RunnableWithFallbacks(RunnableSerializable[Input, Output]):
 
     外部 API（如语言模型 API）有时可能会性能下降甚至完全不可用。
 
-    在这些情况下，拥有一个可以替代原始 Runnable 的回退 Runnable 是很有用的
-    （例如，回退到另一个 LLM 提供商）。
+    在这些情况下,拥有一个可以替代原始 Runnable 的回退 Runnable 是很有用的
+    （例如,回退到另一个 LLM 提供商）。
 
     特性:
     -----
-    1. 回退按顺序尝试，直到一个成功或全部失败
+    1. 回退按顺序尝试,直到一个成功或全部失败
     2. 可以在单个 Runnable 级别或整个链级别定义回退
     3. 可以指定要处理的异常类型
     4. 可以将异常信息传递给回退 Runnable
@@ -82,7 +82,7 @@ class RunnableWithFallbacks(RunnableSerializable[Input, Output]):
     exceptions_to_handle : tuple[type[BaseException], ...]
         触发回退的异常类型
     exception_key : str | None
-        如果设置，将异常作为输入字典的一部分传递给回退
+        如果设置,将异常作为输入字典的一部分传递给回退
 
     使用示例:
         ```python
@@ -92,7 +92,7 @@ class RunnableWithFallbacks(RunnableSerializable[Input, Output]):
         model = ChatAnthropic(model="claude-3-haiku").with_fallbacks(
             [ChatOpenAI(model="gpt-3.5-turbo")]
         )
-        # 通常使用 ChatAnthropic，但如果失败则回退到 ChatOpenAI
+        # 通常使用 ChatAnthropic,但如果失败则回退到 ChatOpenAI
         model.invoke("你好")
 
         # 也可以在链级别使用回退
@@ -100,8 +100,10 @@ class RunnableWithFallbacks(RunnableSerializable[Input, Output]):
         from langchain_core.output_parsers import StrOutputParser
         from langchain_core.runnables import RunnableLambda
 
+
         def when_all_is_lost(inputs):
             return "看起来 LLM 提供商都挂了。这是一个 🦜️ 表情符号。"
+
 
         chain_with_fallback = (
             PromptTemplate.from_template("讲一个关于{topic}的笑话")

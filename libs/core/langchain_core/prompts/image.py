@@ -1,16 +1,16 @@
 """多模态模型的图像提示模板模块。
 
-本模块定义了 `ImagePromptTemplate`，用于在多模态模型（如 GPT-4V、Claude 3）中
+本模块定义了 `ImagePromptTemplate`,用于在多模态模型（如 GPT-4V、Claude 3）中
 处理图像输入。
 
 核心概念:
 ---------
 多模态模型可以同时处理文本和图像输入。ImagePromptTemplate 用于创建
-包含图像 URL 的提示，这些提示会被转换为模型可以理解的格式。
+包含图像 URL 的提示,这些提示会被转换为模型可以理解的格式。
 
 安全注意:
 ---------
-从 LangChain 0.3.15 开始，**不再支持通过文件路径加载图像**。
+从 LangChain 0.3.15 开始,**不再支持通过文件路径加载图像**。
 这是为了防止在接受用户输入时可能发生的路径注入攻击。
 请始终使用 URL（包括 data: URL）来指定图像。
 
@@ -20,8 +20,7 @@
 >>>
 >>> # 创建图像模板
 >>> image_template = ImagePromptTemplate(
-...     template={"url": "{image_url}"},
-...     input_variables=["image_url"]
+...     template={"url": "{image_url}"}, input_variables=["image_url"]
 ... )
 >>>
 >>> # 格式化
@@ -29,9 +28,7 @@
 >>> # result = {"url": "https://example.com/image.jpg"}
 >>>
 >>> # 使用 base64 编码的图像
->>> image_template.format(
-...     image_url="data:image/jpeg;base64,/9j/4AAQSkZJRg..."
-... )
+>>> image_template.format(image_url="data:image/jpeg;base64,/9j/4AAQSkZJRg...")
 
 与 ChatPromptTemplate 结合使用:
 ---------
@@ -39,13 +36,18 @@
 >>> from langchain_core.messages import HumanMessage
 >>>
 >>> # 多模态消息模板
->>> prompt = ChatPromptTemplate.from_messages([
-...     ("system", "你是一个图像分析助手"),
-...     ("human", [
-...         {"type": "text", "text": "请描述这张图片"},
-...         {"type": "image_url", "image_url": {"url": "{image_url}"}}
-...     ])
-... ])
+>>> prompt = ChatPromptTemplate.from_messages(
+...     [
+...         ("system", "你是一个图像分析助手"),
+...         (
+...             "human",
+...             [
+...                 {"type": "text", "text": "请描述这张图片"},
+...                 {"type": "image_url", "image_url": {"url": "{image_url}"}},
+...             ],
+...         ),
+...     ]
+... )
 """
 
 from typing import Any, Literal, cast
@@ -64,22 +66,22 @@ from langchain_core.runnables import run_in_executor
 class ImagePromptTemplate(BasePromptTemplate[ImageURL]):
     """多模态模型的图像提示模板。
 
-    用于创建包含图像 URL 的提示。输出类型为 ImageURL，
+    用于创建包含图像 URL 的提示。输出类型为 ImageURL,
     这是一个包含 'url' 和可选 'detail' 字段的 TypedDict。
 
     属性:
     -----
     template : dict
-        模板字典，可以包含 'url' 和 'detail' 字段，支持模板变量
+        模板字典,可以包含 'url' 和 'detail' 字段,支持模板变量
     template_format : str
-        模板格式，支持 'f-string'、'mustache'、'jinja2'
+        模板格式,支持 'f-string'、'mustache'、'jinja2'
 
     输出格式:
     --------
     格式化后返回 ImageURL 类型:
     {
-        "url": str,           # 必需，图像的 URL
-        "detail": str | None  # 可选，图像细节级别: 'auto', 'low', 'high'
+        "url": str,           # 必需,图像的 URL
+        "detail": str | None  # 可选,图像细节级别: 'auto', 'low', 'high'
     }
 
     安全限制:
@@ -101,8 +103,8 @@ class ImagePromptTemplate(BasePromptTemplate[ImageURL]):
     template: dict = Field(default_factory=dict)
     """图像提示模板。
 
-    一个字典，可以包含以下字段:
-    - url: 图像的 URL（必需，可以是模板变量）
+    一个字典,可以包含以下字段:
+    - url: 图像的 URL（必需,可以是模板变量）
     - detail: 图像细节级别（可选）: 'auto', 'low', 'high'
 
     示例:
@@ -127,7 +129,7 @@ class ImagePromptTemplate(BasePromptTemplate[ImageURL]):
 
         Raises:
             ValueError: 如果 input_variables 包含 'url'、'path' 或 'detail'。
-                这些是保留字段名，不能作为输入变量。
+                这些是保留字段名,不能作为输入变量。
         """
         if "input_variables" not in kwargs:
             kwargs["input_variables"] = []
@@ -185,7 +187,7 @@ class ImagePromptTemplate(BasePromptTemplate[ImageURL]):
     ) -> ImageURL:
         """用输入参数格式化图像提示。
 
-        处理模板中的变量，生成最终的 ImageURL 字典。
+        处理模板中的变量,生成最终的 ImageURL 字典。
 
         Args:
             **kwargs: 要传递给提示模板的参数。
@@ -214,13 +216,13 @@ class ImagePromptTemplate(BasePromptTemplate[ImageURL]):
             else:
                 formatted[k] = v
 
-        # 获取 url（kwargs 优先，其次是格式化后的模板值）
+        # 获取 url（kwargs 优先,其次是格式化后的模板值）
         url = kwargs.get("url") or formatted.get("url")
 
-        # 安全检查：禁止使用 path
+        # 安全检查:禁止使用 path
         if kwargs.get("path") or formatted.get("path"):
             msg = (
-                "从 0.3.15 版本开始，出于安全原因，已移除通过 'path' 加载图像的功能。"
+                "从 0.3.15 版本开始,出于安全原因,已移除通过 'path' 加载图像的功能。"
                 "请使用 'url' 指定图像。"
             )
             raise ValueError(msg)
@@ -239,7 +241,7 @@ class ImagePromptTemplate(BasePromptTemplate[ImageURL]):
         # 构建输出
         output: ImageURL = {"url": url}
         if detail:
-            # 不在这里检查 detail 的具体值，让 API 来检查
+            # 不在这里检查 detail 的具体值,让 API 来检查
             output["detail"] = cast("Literal['auto', 'low', 'high']", detail)
 
         return output

@@ -1,0 +1,19 @@
+{
+  "Slippers": {
+    "name": "张三",
+    "email": "zhangsan@example.com"
+  },
+  "Boots": {
+    "name": "李四",
+    "email": "lisi@example.com"
+  },
+  "Sneakers": {
+    "name": "王五",
+    "email": "wangwu@example.com"
+  },
+  "Sandals": {
+    "name": "赵六",
+    "email": "zhaoliu@example.com"
+  }
+}
+

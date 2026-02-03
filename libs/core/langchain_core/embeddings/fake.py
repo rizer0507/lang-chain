@@ -1,7 +1,8 @@
 """Module contains a few fake embedding models for testing purposes.
 
 中文翻译:
-模块包含一些用于测试目的的假嵌入模型。"""
+模块包含一些用于测试目的的假嵌入模型。
+"""
 
 # Please do not add additional fake embedding model implementations here.
 # 中文: 请不要在此处添加额外的假嵌入模型实现。
@@ -55,28 +56,28 @@ class FakeEmbeddings(Embeddings, BaseModel):
         2
         [-0.5670477847544458, -0.31403828652395727, -0.5840547508955257]
         ```
-    
+
 
     中文翻译:
     用于单元测试目的的假嵌入模型。
     该嵌入模型通过从正态分布中采样来创建嵌入。
     !!!危险“玩具模型”
-        不要在测试之外使用它，因为它不是真正的嵌入模型。
-    实例化：
+        不要在测试之外使用它,因为它不是真正的嵌入模型。
+    实例化:
         ````蟒蛇
         从 langchain_core.embeddings 导入 FakeEmbeddings
         嵌入 = FakeEmbeddings(大小=100)
         ````
-    嵌入单个文本：
+    嵌入单个文本:
         ````蟒蛇
         input_text = "生命的意义是42"
         向量 = embed.embed_query(input_text)
         打印（向量[:3]）
         ````
         ````蟒蛇
-        [-0.700234640213188，-0.581266257710429，-1.1328482266445354]
+        [-0.700234640213188,-0.581266257710429,-1.1328482266445354]
         ````
-    嵌入多个文本：
+    嵌入多个文本:
         ````蟒蛇
         input_texts = ["文档 1...", "文档 2..."]
         向量 = embed.embed_documents(input_texts)
@@ -86,8 +87,9 @@ class FakeEmbeddings(Embeddings, BaseModel):
         ````
         ````蟒蛇
         2
-        [-0.5670477847544458，-0.31403828652395727，-0.5840547508955257]
-        ````"""
+        [-0.5670477847544458,-0.31403828652395727,-0.5840547508955257]
+        ````
+    """
 
     size: int
     """The size of the embedding vector.
@@ -146,29 +148,29 @@ class DeterministicFakeEmbedding(Embeddings, BaseModel):
         2
         [-0.5670477847544458, -0.31403828652395727, -0.5840547508955257]
         ```
-    
+
 
     中文翻译:
     用于单元测试目的的确定性假嵌入模型。
     该嵌入模型通过从正态分布中采样来创建嵌入
     带有基于文本哈希的种子。
     ！！！危险“玩具模型”
-        不要在测试之外使用它，因为它不是真正的嵌入模型。
-    实例化：
+        不要在测试之外使用它,因为它不是真正的嵌入模型。
+    实例化:
         ````蟒蛇
         从langchain_core.embeddings导入DeterministicFakeEmbedding
         嵌入=确定性假嵌入（大小= 100）
         ````
-    嵌入单个文本：
+    嵌入单个文本:
         ````蟒蛇
         input_text = "生命的意义是42"
         向量 = embed.embed_query(input_text)
         打印（向量[:3]）
         ````
         ````蟒蛇
-        [-0.700234640213188，-0.581266257710429，-1.1328482266445354]
+        [-0.700234640213188,-0.581266257710429,-1.1328482266445354]
         ````
-    嵌入多个文本：
+    嵌入多个文本:
         ````蟒蛇
         input_texts = ["文档 1...", "文档 2..."]
         向量 = embed.embed_documents(input_texts)
@@ -178,8 +180,9 @@ class DeterministicFakeEmbedding(Embeddings, BaseModel):
         ````
         ````蟒蛇
         2
-        [-0.5670477847544458，-0.31403828652395727，-0.5840547508955257]
-        ````"""
+        [-0.5670477847544458,-0.31403828652395727,-0.5840547508955257]
+        ````
+    """
 
     size: int
     """The size of the embedding vector.
@@ -198,7 +201,8 @@ class DeterministicFakeEmbedding(Embeddings, BaseModel):
         """Get a seed for the random generator, using the hash of the text.
 
         中文翻译:
-        使用文本的哈希值获取随机生成器的种子。"""
+        使用文本的哈希值获取随机生成器的种子。
+        """
         return int(hashlib.sha256(text.encode("utf-8")).hexdigest(), 16) % 10**8
 
     @override

@@ -16,15 +16,15 @@ configurations.
 中文翻译:
 使用 create_agent 测试 ToolRuntime 注入。
 该模块测试使用工具时注入的运行时功能
-与 create_agent 工厂。 ToolRuntime 提供工具访问：
-- state：当前图形状态
-- tool_call_id：当前工具调用的ID
-- config：用于执行的RunnableConfig
-- context：来自 LangGraph 的运行时上下文
-- store：用于持久存储的BaseStore
--stream_writer：用于流式自定义输出
+与 create_agent 工厂。 ToolRuntime 提供工具访问:
+- state:当前图形状态
+- tool_call_id:当前工具调用的ID
+- config:用于执行的RunnableConfig
+- context:来自 LangGraph 的运行时上下文
+- store:用于持久存储的BaseStore
+-stream_writer:用于流式自定义输出
 这些测试验证运行时注入在两者之间都能正常工作
-同步和异步执行路径，带有中间件，以及在各种代理中
+同步和异步执行路径,带有中间件,以及在各种代理中
 配置。
 """
 
@@ -48,7 +48,8 @@ def test_tool_runtime_basic_injection() -> None:
     """Test basic ToolRuntime injection in tools with create_agent.
 
     中文翻译:
-    使用 create_agent 在工具中测试基本 ToolRuntime 注入。"""
+    使用 create_agent 在工具中测试基本 ToolRuntime 注入。
+    """
     # Track what was injected
     # 中文: 跟踪注入的内容
     injected_data = {}
@@ -58,7 +59,8 @@ def test_tool_runtime_basic_injection() -> None:
         """Tool that accesses runtime context.
 
         中文翻译:
-        访问运行时上下文的工具。"""
+        访问运行时上下文的工具。
+        """
         injected_data["state"] = runtime.state
         injected_data["tool_call_id"] = runtime.tool_call_id
         injected_data["config"] = runtime.config
@@ -97,7 +99,7 @@ def test_tool_runtime_basic_injection() -> None:
     assert injected_data["tool_call_id"] == "call_123"
     assert injected_data["config"] is not None
     # Context, store, stream_writer may be None depending on graph setup
-    # 中文: Context、store、stream_writer 可能为 None，具体取决于图形设置
+    # 中文: Context、store、stream_writer 可能为 None,具体取决于图形设置
     assert "context" in injected_data
     assert "store" in injected_data
     assert "stream_writer" in injected_data
@@ -107,7 +109,8 @@ async def test_tool_runtime_async_injection() -> None:
     """Test ToolRuntime injection works with async tools.
 
     中文翻译:
-    测试 ToolRuntime 注入可与异步工具配合使用。"""
+    测试 ToolRuntime 注入可与异步工具配合使用。
+    """
     injected_data = {}
 
     @tool
@@ -115,7 +118,8 @@ async def test_tool_runtime_async_injection() -> None:
         """Async tool that accesses runtime context.
 
         中文翻译:
-        访问运行时上下文的异步工具。"""
+        访问运行时上下文的异步工具。
+        """
         injected_data["state"] = runtime.state
         injected_data["tool_call_id"] = runtime.tool_call_id
         injected_data["config"] = runtime.config
@@ -154,14 +158,16 @@ def test_tool_runtime_state_access() -> None:
     """Test that tools can access and use state via ToolRuntime.
 
     中文翻译:
-    测试工具是否可以通过 ToolRuntime 访问和使用状态。"""
+    测试工具是否可以通过 ToolRuntime 访问和使用状态。
+    """
 
     @tool
     def state_aware_tool(query: str, runtime: ToolRuntime) -> str:
         """Tool that uses state to provide context-aware responses.
 
         中文翻译:
-        使用状态提供上下文感知响应的工具。"""
+        使用状态提供上下文感知响应的工具。
+        """
         messages = runtime.state.get("messages", [])
         msg_count = len(messages)
         return f"Query: {query}, Message count: {msg_count}"
@@ -192,11 +198,12 @@ def test_tool_runtime_with_store() -> None:
     """Test ToolRuntime provides access to store.
 
     中文翻译:
-    Test ToolRuntime 提供对存储的访问。"""
+    Test ToolRuntime 提供对存储的访问。
+    """
     # Note: create_agent doesn't currently expose a store parameter,
-    # 中文: 注意：create_agent 当前不公开存储参数，
+    # 中文: 注意:create_agent 当前不公开存储参数,
     # so runtime.store will be None in this test.
-    # 中文: 所以在这个测试中，runtime.store 将为 None 。
+    # 中文: 所以在这个测试中,runtime.store 将为 None 。
     # This test demonstrates the runtime injection works correctly.
     # 中文: 此测试证明运行时注入工作正常。
 
@@ -205,7 +212,8 @@ def test_tool_runtime_with_store() -> None:
         """Tool that uses store.
 
         中文翻译:
-        使用商店的工具。"""
+        使用商店的工具。
+        """
         if runtime.store is None:
             return f"No store (key={key}, value={value})"
         runtime.store.put(("test",), key, {"data": value})
@@ -216,7 +224,8 @@ def test_tool_runtime_with_store() -> None:
         """Tool that checks runtime availability.
 
         中文翻译:
-        检查运行时可用性的工具。"""
+        检查运行时可用性的工具。
+        """
         has_store = runtime.store is not None
         has_context = runtime.context is not None
         return f"Runtime: store={has_store}, context={has_context}"
@@ -241,7 +250,7 @@ def test_tool_runtime_with_store() -> None:
     assert len(tool_messages) == 2
 
     # First tool indicates no store is available (expected since create_agent doesn't expose store)
-    # 中文: 第一个工具指示没有可用的存储（这是预期的，因为 create_agent 不公开存储）
+    # 中文: 第一个工具指示没有可用的存储（这是预期的,因为 create_agent 不公开存储）
     assert "No store" in tool_messages[0].content
 
     # Second tool confirms runtime was injected
@@ -253,7 +262,8 @@ def test_tool_runtime_with_multiple_tools() -> None:
     """Test multiple tools can all access ToolRuntime.
 
     中文翻译:
-    测试多个工具都可以访问ToolRuntime。"""
+    测试多个工具都可以访问ToolRuntime。
+    """
     call_log = []
 
     @tool
@@ -261,7 +271,8 @@ def test_tool_runtime_with_multiple_tools() -> None:
         """First tool.
 
         中文翻译:
-        第一个工具。"""
+        第一个工具。
+        """
         call_log.append(("tool_a", runtime.tool_call_id, x))
         return f"A: {x}"
 
@@ -270,7 +281,8 @@ def test_tool_runtime_with_multiple_tools() -> None:
         """Second tool.
 
         中文翻译:
-        第二个工具。"""
+        第二个工具。
+        """
         call_log.append(("tool_b", runtime.tool_call_id, y))
         return f"B: {y}"
 
@@ -294,7 +306,7 @@ def test_tool_runtime_with_multiple_tools() -> None:
     # 中文: 验证这两个工具均以正确的运行时调用
     assert len(call_log) == 2
     # Tools may execute in parallel, so check both calls are present
-    # 中文: 工具可能会并行执行，因此请检查两个调用是否都存在
+    # 中文: 工具可能会并行执行,因此请检查两个调用是否都存在
     call_ids = {(name, call_id) for name, call_id, _ in call_log}
     assert ("tool_a", "call_a") in call_ids
     assert ("tool_b", "call_b") in call_ids
@@ -312,7 +324,8 @@ def test_tool_runtime_config_access() -> None:
     """Test tools can access config through ToolRuntime.
 
     中文翻译:
-    测试工具可以通过ToolRuntime访问配置。"""
+    测试工具可以通过ToolRuntime访问配置。
+    """
     config_data = {}
 
     @tool
@@ -320,13 +333,14 @@ def test_tool_runtime_config_access() -> None:
         """Tool that accesses config.
 
         中文翻译:
-        访问配置的工具。"""
+        访问配置的工具。
+        """
         config_data["config_exists"] = runtime.config is not None
         config_data["has_configurable"] = (
             "configurable" in runtime.config if runtime.config else False
         )
         # Config may have run_id or other fields depending on execution context
-        # 中文: 配置可能有 run_id 或其他字段，具体取决于执行上下文
+        # 中文: 配置可能有 run_id 或其他字段,具体取决于执行上下文
         if runtime.config:
             config_data["config_keys"] = list(runtime.config.keys())
         return f"Config accessed for {x}"
@@ -360,7 +374,8 @@ def test_tool_runtime_with_custom_state() -> None:
     """Test ToolRuntime works with custom state schemas.
 
     中文翻译:
-    测试 ToolRuntime 使用自定义状态模式。"""
+    测试 ToolRuntime 使用自定义状态模式。
+    """
 
     class CustomState(AgentState):
         custom_field: str
@@ -372,7 +387,8 @@ def test_tool_runtime_with_custom_state() -> None:
         """Tool that accesses custom state.
 
         中文翻译:
-        访问自定义状态的工具。"""
+        访问自定义状态的工具。
+        """
         runtime_state["custom_field"] = runtime.state.get("custom_field", "not found")
         return f"Custom: {x}"
 
@@ -413,14 +429,16 @@ def test_tool_runtime_no_runtime_parameter() -> None:
     """Test that tools without runtime parameter work normally.
 
     中文翻译:
-    测试没有运行时参数的工具是否正常工作。"""
+    测试没有运行时参数的工具是否正常工作。
+    """
 
     @tool
     def regular_tool(x: int) -> str:
         """Regular tool without runtime.
 
         中文翻译:
-        没有运行时间的常规工具。"""
+        没有运行时间的常规工具。
+        """
         return f"Regular: {x}"
 
     @tool
@@ -428,7 +446,8 @@ def test_tool_runtime_no_runtime_parameter() -> None:
         """Tool with runtime.
 
         中文翻译:
-        具有运行时的工具。"""
+        具有运行时的工具。
+        """
         return f"Runtime: {y}, call_id: {runtime.tool_call_id}"
 
     agent = create_agent(
@@ -459,7 +478,8 @@ async def test_tool_runtime_parallel_execution() -> None:
     """Test ToolRuntime injection works with parallel tool execution.
 
     中文翻译:
-    测试 ToolRuntime 注入与并行工具执行配合使用。"""
+    测试 ToolRuntime 注入与并行工具执行配合使用。
+    """
     execution_log = []
 
     @tool
@@ -467,7 +487,8 @@ async def test_tool_runtime_parallel_execution() -> None:
         """First parallel tool.
 
         中文翻译:
-        第一个并行工具。"""
+        第一个并行工具。
+        """
         execution_log.append(("tool_1", runtime.tool_call_id, x))
         return f"Tool1: {x}"
 
@@ -476,7 +497,8 @@ async def test_tool_runtime_parallel_execution() -> None:
         """Second parallel tool.
 
         中文翻译:
-        第二个并行工具。"""
+        第二个并行工具。
+        """
         execution_log.append(("tool_2", runtime.tool_call_id, y))
         return f"Tool2: {y}"
 
@@ -501,7 +523,7 @@ async def test_tool_runtime_parallel_execution() -> None:
     assert len(execution_log) == 2
 
     # Find the tool messages (order may vary due to parallel execution)
-    # 中文: 查找工具消息（由于并行执行，顺序可能会有所不同）
+    # 中文: 查找工具消息（由于并行执行,顺序可能会有所不同）
     tool_messages = [msg for msg in result["messages"] if isinstance(msg, ToolMessage)]
     assert len(tool_messages) == 2
 
@@ -518,14 +540,16 @@ def test_tool_runtime_error_handling() -> None:
     """Test error handling with ToolRuntime injection.
 
     中文翻译:
-    使用 ToolRuntime 注入测试错误处理。"""
+    使用 ToolRuntime 注入测试错误处理。
+    """
 
     @tool
     def error_tool(x: int, runtime: ToolRuntime) -> str:
         """Tool that may error.
 
         中文翻译:
-        可能会出错的工具。"""
+        可能会出错的工具。
+        """
         # Access runtime to ensure it's injected even during errors
         # 中文: 访问运行时以确保即使在错误期间也能注入
         _ = runtime.tool_call_id
@@ -535,7 +559,7 @@ def test_tool_runtime_error_handling() -> None:
         return f"Processed: {x}"
 
     # create_agent uses default error handling which doesn't catch ValueError
-    # 中文: create_agent 使用默认错误处理，不会捕获 ValueError
+    # 中文: create_agent 使用默认错误处理,不会捕获 ValueError
     # So we need to handle this differently
     # 中文: 所以我们需要以不同的方式处理这个问题
     @tool
@@ -543,7 +567,8 @@ def test_tool_runtime_error_handling() -> None:
         """Tool that handles errors safely.
 
         中文翻译:
-        安全处理错误的工具。"""
+        安全处理错误的工具。
+        """
         try:
             if x == 0:
                 return "Error: Cannot process zero"
@@ -583,7 +608,8 @@ def test_tool_runtime_with_middleware() -> None:
     """Test ToolRuntime injection works with agent middleware.
 
     中文翻译:
-    测试 ToolRuntime 注入与代理中间件一起使用。"""
+    测试 ToolRuntime 注入与代理中间件一起使用。
+    """
     middleware_calls = []
     runtime_calls = []
 
@@ -601,7 +627,8 @@ def test_tool_runtime_with_middleware() -> None:
         """Tool with runtime in middleware agent.
 
         中文翻译:
-        在中间件代理中运行的工具。"""
+        在中间件代理中运行的工具。
+        """
         runtime_calls.append(("middleware_tool", runtime.tool_call_id))
         return f"Middleware result: {x}"
 
@@ -640,7 +667,8 @@ def test_tool_runtime_type_hints() -> None:
     """Test that ToolRuntime provides access to state fields.
 
     中文翻译:
-    测试 ToolRuntime 是否提供对状态字段的访问。"""
+    测试 ToolRuntime 是否提供对状态字段的访问。
+    """
     typed_runtime = {}
 
     # Use ToolRuntime without generic type hints to avoid forward reference issues
@@ -650,7 +678,8 @@ def test_tool_runtime_type_hints() -> None:
         """Tool with runtime access.
 
         中文翻译:
-        具有运行时访问权限的工具。"""
+        具有运行时访问权限的工具。
+        """
         # Access state dict - verify we can access standard state fields
         # 中文: 访问状态字典 - 验证我们可以访问标准状态字段
         if isinstance(runtime.state, dict):
@@ -689,7 +718,8 @@ def test_tool_runtime_name_based_injection() -> None:
     """Test that parameter named 'runtime' gets injected without type annotation.
 
     中文翻译:
-    测试名为“runtime”的参数是否在没有类型注释的情况下注入。"""
+    测试名为“runtime”的参数是否在没有类型注释的情况下注入。
+    """
     injected_data = {}
 
     @tool
@@ -697,9 +727,10 @@ def test_tool_runtime_name_based_injection() -> None:
         """Tool with 'runtime' parameter without ToolRuntime type annotation.
 
         中文翻译:
-        带有“runtime”参数且没有 ToolRuntime 类型注释的工具。"""
+        带有“runtime”参数且没有 ToolRuntime 类型注释的工具。
+        """
         # Even though type is Any, runtime should still be injected as ToolRuntime
-        # 中文: 即使类型为 Any，运行时仍应作为 ToolRuntime 注入
+        # 中文: 即使类型为 Any,运行时仍应作为 ToolRuntime 注入
         injected_data["is_tool_runtime"] = isinstance(runtime, ToolRuntime)
         injected_data["has_state"] = hasattr(runtime, "state")
         injected_data["has_tool_call_id"] = hasattr(runtime, "tool_call_id")
@@ -746,14 +777,15 @@ def test_combined_injected_state_runtime_store() -> None:
     and injected store simultaneously when specified in the function signature
     but not in the explicit args schema. This is modeled after the pattern
     from mre.py where multiple injection types are combined.
-    
+
 
     中文翻译:
     测试所有注入机制在 create_agent 中是否协同工作。
     此测试验证工具是否可以接收注入状态、工具运行时、
     并在函数签名中指定时同时注入存储
     但不在显式 args 模式中。这是根据模式建模的
-    来自 mre.py，其中组合了多种注入类型。"""
+    来自 mre.py,其中组合了多种注入类型。
+    """
     # Track what was injected
     # 中文: 跟踪注入的内容
     injected_data = {}
@@ -788,15 +820,16 @@ def test_combined_injected_state_runtime_store() -> None:
             state: The graph state (injected).
             runtime: The tool runtime context (injected).
             store: The persistent store (injected).
-        
+
 
         中文翻译:
         一起使用注入状态、运行时和存储的工具。
-        参数：
-            location：获取天气的位置（LLM 控制）。
-            state：图状态（注入）。
-            运行时：工具运行时上下文（注入）。
-            store：持久存储（注入）。"""
+        参数:
+            location:获取天气的位置（LLM 控制）。
+            state:图状态（注入）。
+            运行时:工具运行时上下文（注入）。
+            store:持久存储（注入）。
+        """
         # Capture all injected parameters
         # 中文: 捕获所有注入的参数
         injected_data["state"] = state
@@ -893,12 +926,13 @@ async def test_combined_injected_state_runtime_store_async() -> None:
 
     This async version verifies that injected state, tool runtime, and injected
     store all work correctly with async tools in create_agent.
-    
+
 
     中文翻译:
     测试所有注入机制是否在异步执行中协同工作。
     此异步版本验证注入状态、工具运行时和注入
-    使用 create_agent 中的异步工具正确存储所有工作。"""
+    使用 create_agent 中的异步工具正确存储所有工作。
+    """
     # Track what was injected
     # 中文: 跟踪注入的内容
     injected_data = {}
@@ -912,7 +946,7 @@ async def test_combined_injected_state_runtime_store_async() -> None:
     # Define explicit args schema that only includes LLM-controlled parameters
     # 中文: 定义仅包含 LLM 控制参数的显式 args 架构
     # Note: state, runtime, and store are NOT in this schema
-    # 中文: 注意：状态、运行时和存储不在此模式中
+    # 中文: 注意:状态、运行时和存储不在此模式中
     search_schema = {
         "type": "object",
         "properties": {
@@ -938,16 +972,17 @@ async def test_combined_injected_state_runtime_store_async() -> None:
             state: The graph state (injected).
             runtime: The tool runtime context (injected).
             store: The persistent store (injected).
-        
+
 
         中文翻译:
         具有多种注入类型的异步工具。
-        参数：
-            查询：搜索查询（LLM 控制）。
-            max_results：最大结果数（LLM 控制）。
-            state：图状态（注入）。
-            运行时：工具运行时上下文（注入）。
-            store：持久存储（注入）。"""
+        参数:
+            查询:搜索查询（LLM 控制）。
+            max_results:最大结果数（LLM 控制）。
+            state:图状态（注入）。
+            运行时:工具运行时上下文（注入）。
+            store:持久存储（注入）。
+        """
         # Capture all injected parameters
         # 中文: 捕获所有注入的参数
         injected_data["state"] = state

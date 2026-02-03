@@ -16,10 +16,10 @@
 
 安全警告:
 ---------
-**不再支持 jinja2 格式的模板加载**，因为它可能导致任意代码执行。
+**不再支持 jinja2 格式的模板加载**,因为它可能导致任意代码执行。
 请将 jinja2 模板迁移到 f-string 格式。
 
-**不再支持 lc:// Hub 路径**，旧的 GitHub 基础的 Hub 已废弃。
+**不再支持 lc:// Hub 路径**,旧的 GitHub 基础的 Hub 已废弃。
 请使用新的 LangChain Hub: https://smith.langchain.com/hub
 
 使用示例:
@@ -37,7 +37,7 @@
 ```yaml
 # greeting.yaml
 _type: prompt
-template: "你好，{name}！欢迎来到{place}。"
+template: "你好,{name}！欢迎来到{place}。"
 template_format: f-string
 ```
 
@@ -81,13 +81,13 @@ logger = logging.getLogger(__name__)
 def load_prompt_from_config(config: dict) -> BasePromptTemplate:
     """从配置字典加载提示模板。
 
-    这是加载提示的核心函数，根据配置中的 '_type' 字段
+    这是加载提示的核心函数,根据配置中的 '_type' 字段
     选择合适的加载器创建对应类型的提示模板。
 
     Args:
         config: 包含提示配置的字典。
             必须包含以下字段之一:
-            - _type: 提示类型，可选 "prompt"、"few_shot"、"chat"
+            - _type: 提示类型,可选 "prompt"、"few_shot"、"chat"
             - template: 模板字符串（对于 "prompt" 类型）
 
     Returns:
@@ -97,15 +97,12 @@ def load_prompt_from_config(config: dict) -> BasePromptTemplate:
         ValueError: 如果提示类型不支持。
 
     示例:
-        >>> config = {
-        ...     "_type": "prompt",
-        ...     "template": "你好，{name}！"
-        ... }
+        >>> config = {"_type": "prompt", "template": "你好,{name}！"}
         >>> prompt = load_prompt_from_config(config)
     """
     # 检查是否有 _type 字段
     if "_type" not in config:
-        logger.warning("未找到 `_type` 字段，默认使用 `prompt`。")
+        logger.warning("未找到 `_type` 字段,默认使用 `prompt`。")
 
     # 获取并移除类型字段
     config_type = config.pop("_type", "prompt")
@@ -121,10 +118,10 @@ def load_prompt_from_config(config: dict) -> BasePromptTemplate:
 
 
 def _load_template(var_name: str, config: dict) -> dict:
-    """如果适用，从路径加载模板。
+    """如果适用,从路径加载模板。
 
-    这是一个内部辅助函数，处理模板的路径加载逻辑。
-    如果配置中存在 `{var_name}_path`，则从该文件加载内容。
+    这是一个内部辅助函数,处理模板的路径加载逻辑。
+    如果配置中存在 `{var_name}_path`,则从该文件加载内容。
 
     Args:
         var_name: 变量名（如 "template"、"prefix"、"suffix"）。
@@ -160,10 +157,10 @@ def _load_template(var_name: str, config: dict) -> dict:
 
 
 def _load_examples(config: dict) -> dict:
-    """如果需要，加载示例。
+    """如果需要,加载示例。
 
     处理 few-shot 提示中的示例加载。
-    示例可以是列表，也可以是指向 JSON/YAML 文件的路径。
+    示例可以是列表,也可以是指向 JSON/YAML 文件的路径。
 
     Args:
         config: 配置字典。
@@ -176,7 +173,7 @@ def _load_examples(config: dict) -> dict:
         ValueError: 如果示例格式不是列表或字符串。
     """
     if isinstance(config["examples"], list):
-        # 已经是列表，无需加载
+        # 已经是列表,无需加载
         pass
     elif isinstance(config["examples"], str):
         # 从文件加载
@@ -200,7 +197,7 @@ def _load_examples(config: dict) -> dict:
 def _load_output_parser(config: dict) -> dict:
     """加载输出解析器。
 
-    如果配置中包含 output_parser 配置，则创建对应的解析器。
+    如果配置中包含 output_parser 配置,则创建对应的解析器。
     目前只支持 "default" 类型（StrOutputParser）。
 
     Args:
@@ -246,9 +243,7 @@ def _load_few_shot_prompt(config: dict) -> FewShotPromptTemplate:
     if "example_prompt_path" in config:
         # 从文件路径加载
         if "example_prompt" in config:
-            msg = (
-                "只能指定 example_prompt 和 example_prompt_path 中的一个。"
-            )
+            msg = "只能指定 example_prompt 和 example_prompt_path 中的一个。"
             raise ValueError(msg)
         config["example_prompt"] = load_prompt(config.pop("example_prompt_path"))
     else:
@@ -274,18 +269,18 @@ def _load_prompt(config: dict) -> PromptTemplate:
     Raises:
         ValueError: 如果模板格式是 jinja2（出于安全原因不再支持）。
     """
-    # 如果需要，从文件加载模板
+    # 如果需要,从文件加载模板
     config = _load_template("template", config)
     config = _load_output_parser(config)
 
-    # 安全检查：禁止 jinja2 格式
+    # 安全检查:禁止 jinja2 格式
     template_format = config.get("template_format", "f-string")
     if template_format == "jinja2":
         # 由于安全问题已禁用
         # 参考: https://github.com/langchain-ai/langchain/issues/4394
         msg = (
-            f"不再支持加载 '{template_format}' 格式的模板，"
-            f"因为它可能导致任意代码执行。请迁移到使用 'f-string' 格式，"
+            f"不再支持加载 '{template_format}' 格式的模板,"
+            f"因为它可能导致任意代码执行。请迁移到使用 'f-string' 格式,"
             f"该格式不存在此问题。"
         )
         raise ValueError(msg)
@@ -300,7 +295,7 @@ def load_prompt(path: str | Path, encoding: str | None = None) -> BasePromptTemp
 
     Args:
         path: 提示文件的路径。
-        encoding: 文件编码。如果未指定，使用系统默认编码。
+        encoding: 文件编码。如果未指定,使用系统默认编码。
 
     Returns:
         加载的 PromptTemplate 对象。
@@ -313,7 +308,7 @@ def load_prompt(path: str | Path, encoding: str | None = None) -> BasePromptTemp
         >>> # 从 YAML 文件加载
         >>> prompt = load_prompt("prompts/greeting.yaml")
         >>>
-        >>> # 从 JSON 文件加载，指定编码
+        >>> # 从 JSON 文件加载,指定编码
         >>> prompt = load_prompt("prompts/greeting.json", encoding="utf-8")
         >>>
         >>> # 在加载后使用
@@ -368,7 +363,7 @@ def _load_prompt_from_file(
 def _load_chat_prompt(config: dict) -> ChatPromptTemplate:
     """从配置加载聊天提示模板。
 
-    这是一个简化的加载器，从配置中提取消息模板
+    这是一个简化的加载器,从配置中提取消息模板
     并创建 ChatPromptTemplate。
 
     Args:
@@ -394,7 +389,7 @@ def _load_chat_prompt(config: dict) -> ChatPromptTemplate:
 # 类型到加载器的映射字典
 # 根据配置中的 _type 字段选择对应的加载函数
 type_to_loader_dict: dict[str, Callable[[dict], BasePromptTemplate]] = {
-    "prompt": _load_prompt,      # 普通字符串模板
+    "prompt": _load_prompt,  # 普通字符串模板
     "few_shot": _load_few_shot_prompt,  # Few-shot 学习模板
-    "chat": _load_chat_prompt,   # 聊天消息模板
+    "chat": _load_chat_prompt,  # 聊天消息模板
 }

@@ -5,16 +5,16 @@ LangChain 表达式语言 (LCEL) 提供了一种声明式方法来构建
 
 核心特性:
 ---------
-使用 LCEL 和 LangChain Runnable 创建的程序天然支持：
+使用 LCEL 和 LangChain Runnable 创建的程序天然支持:
 
 - **同步执行**: 标准的同步调用
-- **异步执行**: 支持 async/await，适合高并发服务器
+- **异步执行**: 支持 async/await,适合高并发服务器
 - **批量处理**: 并行处理多个输入
-- **流式输出**: 实时输出中间结果，提升用户体验
+- **流式输出**: 实时输出中间结果,提升用户体验
 
 LCEL 基础:
 ---------
-LCEL 的核心是使用 `|` 运算符将 Runnable 对象串联：
+LCEL 的核心是使用 `|` 运算符将 Runnable 对象串联:
 
 >>> from langchain_core.prompts import ChatPromptTemplate
 >>> from langchain_openai import ChatOpenAI
@@ -31,7 +31,7 @@ LCEL 的核心是使用 `|` 运算符将 Runnable 对象串联：
 核心类:
 --------
 基础类:
-- **Runnable**: LCEL 的核心抽象，所有可组合组件的基类
+- **Runnable**: LCEL 的核心抽象,所有可组合组件的基类
 - **RunnableSerializable**: 可序列化的 Runnable
 - **RunnableLambda**: 将函数包装为 Runnable
 - **RunnableSequence**: 串联多个 Runnable（即 A | B）
@@ -132,7 +132,7 @@ __all__ = (
 )
 
 # 动态导入映射
-# 键是符号名称，值是模块名称
+# 键是符号名称,值是模块名称
 _dynamic_imports = {
     # base.py - 核心 Runnable 类
     "chain": "base",
@@ -177,7 +177,7 @@ _dynamic_imports = {
 def __getattr__(attr_name: str) -> object:
     """动态导入属性。
 
-    实现延迟加载，提高模块导入速度。
+    实现延迟加载,提高模块导入速度。
     """
     module_name = _dynamic_imports.get(attr_name)
     result = import_attr(attr_name, module_name, __spec__.parent)

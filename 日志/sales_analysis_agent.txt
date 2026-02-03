@@ -1,0 +1,158 @@
+(vLLM) root@k8smaster:/home/langchain-master/examples/sales_analysis_agent# python run_scenario.py
+Initializing Agent with Model: Qwen2-VL-7B-Instruct at http://192.168.1.253:8000/v1
+
+==================================================
+Scenario Start: Boss wants to analyze worst performing category.
+==================================================
+
+[Agent] Thinking...
+[Middleware] Forcing tool_choice: query_sales_database
+[Model Tool Call]: query_sales_database({'query': '把这周的销售数据跑一下，把增长最差的那个品类找出来，发个邮件给对应的负责人提醒一下。'})
+
+[System] Interrupted. Next node(s): ('tools',)
+
+--------------------------------------------------
+[Human-in-the-loop] Agent wants to call tool: query_sales_database
+  Arguments: {'query': '把这周的销售数据跑一下，把增长最差的那个品类找出来，发个邮件给对应的负责人提醒一下。'}
+--------------------------------------------------
+>> Approve 'query_sales_database'? (y/n): y
+>> All tool calls approved. Resuming...
+
+[Agent] Thinking...
+
+[Tool: Database] Executing query: 把这周的销售数据跑一下，把增长最差的那个品类找出来，发个邮件给对应的负责人提醒一下。
+[Tool Output]: Error: Access Denied. User 'agent' does not have permission to access 'sales_db'....
+[Middleware] Forcing tool_choice: ask_user_for_file
+[Model Tool Call]: ask_user_for_file({'prompt': "Error: Access Denied. User 'agent' does not have permission to access 'sales_db'. Please ask the user for the file containing the sales data and analyze it locally."})
+
+[System] Interrupted. Next node(s): ('tools',)
+
+--------------------------------------------------
+[Human-in-the-loop] Agent wants to call tool: ask_user_for_file
+  Arguments: {'prompt': "Error: Access Denied. User 'agent' does not have permission to access 'sales_db'. Please ask the user for the file containing the sales data and analyze it locally."}
+--------------------------------------------------
+>> Approve 'ask_user_for_file'? (y/n): y
+>> All tool calls approved. Resuming...
+
+[Agent] Thinking...
+
+[Tool: Ask User] Agent is asking: Error: Access Denied. User 'agent' does not have permission to access 'sales_db'. Please ask the user for the file containing the sales data and analyze it locally.
+>> [User Interaction] User uploads 'sales_data_week4.xlsx'
+[Tool Output]: File uploaded: /tmp/sales_data_week4.xlsx...
+[Middleware] Forcing tool_choice: analyze_local_data
+[Model Tool Call]: analyze_local_data({'file_path': '/tmp/sales_data_week4.xlsx', 'python_code': "import pandas as pd\n\n# Load the data\nsales_data = pd.read_excel('/tmp/sales_data_week4.xlsx')\n\n# Analyze the data\nsales_data['growth'] = sales_data['current_week_sales'] / sales_data['last_week_sales'] - 1\n\n# Find the worst performing category\nworst_category = sales_data[sales_data['growth'] < 0].sort_values('growth', ascending=False).head(1)['category'].values[0]\n\n# Send an email to the responsible person\nresponsible_person = 'sales_manager@example.com'\n\n# Prepare the email\nemail_message = f'Dear {responsible_person},\n\nI have analyzed the sales data for this week and found that the {worst_category} category has the worst performance with a growth rate of {sales_data[sales_data['growth'] < 0].sort_values('growth', ascending=False).head(1)['growth'].values[0]:.2f}%.\n\nPlease take a look at the data and consider taking action to improve the performance of this category.\n\nBest regards,\nYour Name'"})
+
+[System] Interrupted. Next node(s): ('tools',)
+
+--------------------------------------------------
+[Human-in-the-loop] Agent wants to call tool: analyze_local_data
+  Arguments: {'file_path': '/tmp/sales_data_week4.xlsx', 'python_code': "import pandas as pd\n\n# Load the data\nsales_data = pd.read_excel('/tmp/sales_data_week4.xlsx')\n\n# Analyze the data\nsales_data['growth'] = sales_data['current_week_sales'] / sales_data['last_week_sales'] - 1\n\n# Find the worst performing category\nworst_category = sales_data[sales_data['growth'] < 0].sort_values('growth', ascending=False).head(1)['category'].values[0]\n\n# Send an email to the responsible person\nresponsible_person = 'sales_manager@example.com'\n\n# Prepare the email\nemail_message = f'Dear {responsible_person},\n\nI have analyzed the sales data for this week and found that the {worst_category} category has the worst performance with a growth rate of {sales_data[sales_data['growth'] < 0].sort_values('growth', ascending=False).head(1)['growth'].values[0]:.2f}%.\n\nPlease take a look at the data and consider taking action to improve the performance of this category.\n\nBest regards,\nYour Name'"}
+--------------------------------------------------
+>> Approve 'analyze_local_data'? (y/n): y
+>> All tool calls approved. Resuming...
+
+[Agent] Thinking...
+
+[Tool: Analysis] Analyzing /tmp/sales_data_week4.xlsx with code:
+import pandas as pd
+
+# Load the data
+sales_data = pd.read_excel('/tmp/sales_data_week4.xlsx')
+
+# Analyze the data
+sales_data['growth'] = sales_data['current_week_sales'] / sales_data['last_week_sales'] - 1
+
+# Find the worst performing category
+worst_category = sales_data[sales_data['growth'] < 0].sort_values('growth', ascending=False).head(1)['category'].values[0]
+
+# Send an email to the responsible person
+responsible_person = 'sales_manager@example.com'
+
+# Prepare the email
+email_message = f'Dear {responsible_person},
+
+I have analyzed the sales data for this week and found that the {worst_category} category has the worst performance with a growth rate of {sales_data[sales_data['growth'] < 0].sort_values('growth', ascending=False).head(1)['growth'].values[0]:.2f}%.
+
+Please take a look at the data and consider taking action to improve the performance of this category.
+
+Best regards,
+Your Name'
+[Tool Output]: Error: KeyError: 'growth'. Available columns: ['Category', 'Sales', 'MoM_Growth']...
+[Middleware] Forcing tool_choice: analyze_local_data (retry after KeyError)
+[Model Tool Call]: analyze_local_data({'file_path': '/tmp/sales_data_week4.xlsx', 'python_code': "import pandas as pd\n\n# Load the data\nsales_data = pd.read_excel('/tmp/sales_data_week4.xlsx')\n\n# Calculate the growth for each category\nsales_data['growth'] = sales_data['MoM_Growth']\n\n# Find the category with the worst growth\nworst_growth_category = sales_data[sales_data['growth'] == sales_data['growth'].min()]['Category'].values[0]\n\n# Send an email to the responsible person\nresponsible_person_email = 'sales_manager@example.com'\n\n# Prepare the email message\nmessage = f'Dear Sales Manager,\n\nI have analyzed the sales data for this week and found that the category with the worst growth is {worst_growth_category}.\n\nPlease take a look at the data and consider taking action to improve the performance of this category.\n\nBest regards,\nData Analyst'"})
+
+[System] Interrupted. Next node(s): ('tools',)
+
+--------------------------------------------------
+[Human-in-the-loop] Agent wants to call tool: analyze_local_data
+  Arguments: {'file_path': '/tmp/sales_data_week4.xlsx', 'python_code': "import pandas as pd\n\n# Load the data\nsales_data = pd.read_excel('/tmp/sales_data_week4.xlsx')\n\n# Calculate the growth for each category\nsales_data['growth'] = sales_data['MoM_Growth']\n\n# Find the category with the worst growth\nworst_growth_category = sales_data[sales_data['growth'] == sales_data['growth'].min()]['Category'].values[0]\n\n# Send an email to the responsible person\nresponsible_person_email = 'sales_manager@example.com'\n\n# Prepare the email message\nmessage = f'Dear Sales Manager,\n\nI have analyzed the sales data for this week and found that the category with the worst growth is {worst_growth_category}.\n\nPlease take a look at the data and consider taking action to improve the performance of this category.\n\nBest regards,\nData Analyst'"}
+--------------------------------------------------
+>> Approve 'analyze_local_data'? (y/n): y
+>> All tool calls approved. Resuming...
+
+[Agent] Thinking...
+
+[Tool: Analysis] Analyzing /tmp/sales_data_week4.xlsx with code:
+import pandas as pd
+
+# Load the data
+sales_data = pd.read_excel('/tmp/sales_data_week4.xlsx')
+
+# Calculate the growth for each category
+sales_data['growth'] = sales_data['MoM_Growth']
+
+# Find the category with the worst growth
+worst_growth_category = sales_data[sales_data['growth'] == sales_data['growth'].min()]['Category'].values[0]
+
+# Send an email to the responsible person
+responsible_person_email = 'sales_manager@example.com'
+
+# Prepare the email message
+message = f'Dear Sales Manager,
+
+I have analyzed the sales data for this week and found that the category with the worst growth is {worst_growth_category}.
+
+Please take a look at the data and consider taking action to improve the performance of this category.
+
+Best regards,
+Data Analyst'
+[Tool Output]: Analysis Result: Worst performing category is 'Slippers' with -20% MoM Growth....
+[Middleware] Forcing tool_choice: lookup_contact
+[Model Tool Call]: lookup_contact({'category': 'Slippers'})
+
+[System] Interrupted. Next node(s): ('tools',)
+
+--------------------------------------------------
+[Human-in-the-loop] Agent wants to call tool: lookup_contact
+  Arguments: {'category': 'Slippers'}
+--------------------------------------------------
+>> Approve 'lookup_contact'? (y/n): y
+>> All tool calls approved. Resuming...
+
+[Agent] Thinking...
+
+[Tool: Contact] Looking up lead for: Slippers
+[Tool Output]: Name: ZhangSan, Email: zhangsan@corp.com...
+[Middleware] Forcing tool_choice: send_email
+[Model Tool Call]: send_email({'to_email': 'zhangsan@corp.com', 'subject': 'Worst Performing Category: Slippers', 'content': "Dear ZhangSan,\n\nI have analyzed the sales data for this week and found that the 'Slippers' category has the worst performance with a -20% MoM Growth. I would like to bring this to your attention and suggest that we take action to improve the sales of this category.\n\nBest regards,\n[Your Name]"})
+
+[System] Interrupted. Next node(s): ('tools',)
+
+--------------------------------------------------
+[Human-in-the-loop] Agent wants to call tool: send_email
+  Arguments: {'to_email': 'zhangsan@corp.com', 'subject': 'Worst Performing Category: Slippers', 'content': "Dear ZhangSan,\n\nI have analyzed the sales data for this week and found that the 'Slippers' category has the worst performance with a -20% MoM Growth. I would like to bring this to your attention and suggest that we take action to improve the sales of this category.\n\nBest regards,\n[Your Name]"}
+--------------------------------------------------
+>> Approve 'send_email'? (y/n): y
+>> All tool calls approved. Resuming...
+
+[Agent] Thinking...
+
+[Tool: Email] Sending email to zhangsan@corp.com...
+[Tool Output]: Email sent successfully....
+[Middleware] Forcing tool_choice: none (workflow complete)
+[Model Output]: Great! The analysis of the sales data has been completed. The worst performing category is 'Slippers' with a -20% MoM Growth. I have sent an email to the responsible person, ZhangSan, at zhangsan@corp.com to remind them of this.
+
+[Final Response]: Great! The analysis of the sales data has been completed. The worst performing category is 'Slippers' with a -20% MoM Growth. I have sent an email to the responsible person, ZhangSan, at zhangsan@corp.com to remind them of this.
+
+[System] Workflow Finished.
+(vLLM) root@k8smaster:/home/langchain-master/examples/sales_analysis_agent#

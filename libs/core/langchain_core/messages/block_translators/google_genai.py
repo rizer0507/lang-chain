@@ -60,16 +60,16 @@ def translate_grounding_metadata_to_citations(
         1
         >>> citations[0]["url"]
         'https://uefa.com/euro2024'
-    
+
 
     中文翻译:
     将 Google AI 基础元数据翻译为 LangChain Citations。
-    参数：
-        grounding_metadata：包含网络搜索的 Google AI 接地元数据
+    参数:
+        grounding_metadata:包含网络搜索的 Google AI 接地元数据
             查询、基础块和基础支持。
-    返回：
+    返回:
         从基础元数据派生的引文内容块列表。
-    示例：
+    示例:
         1
         'https://uefa.com/euro2024'"""
     if not grounding_metadata:
@@ -106,13 +106,13 @@ def translate_grounding_metadata_to_citations(
                 title = maps_info.get("title") or web_info.get("title")
 
                 # Note: confidence_scores is a legacy field from Gemini 2.0 and earlier
-                # 中文: 注意：confidence_scores 是 Gemini 2.0 及更早版本的遗留字段
+                # 中文: 注意:confidence_scores 是 Gemini 2.0 及更早版本的遗留字段
                 # that indicated confidence (0.0-1.0) for each grounding chunk.
                 # 中文: 这表明每个基础块的置信度 (0.0-1.0)。
                 #
                 # In Gemini 2.5+, this field is always None/empty and should be ignored.
                 #
-                中文: # 在 Gemini 2.5+ 中，该字段始终为 None/空，应被忽略。
+                #中文:# 在 Gemini 2.5+ 中,该字段始终为 None/空,应被忽略。
                 extras_metadata = {
                     "web_search_queries": web_search_queries,
                     "grounding_chunk_index": chunk_index,
@@ -157,20 +157,20 @@ def _convert_to_v1_from_genai_input(
 
     Returns:
         Updated list with GenAI blocks converted to v1 format.
-    
+
 
     中文翻译:
     将 Google GenAI 格式块转换为 v1 格式。
     当消息不是“AIMessage”或“model_provider”未设置时调用
     `响应元数据`。
-    在 `content_blocks` 解析过程中，我们包装未被识别为 v1 的块
-    块作为“非标准”块，原始块存储在“值”中
+    在 `content_blocks` 解析过程中,我们包装未被识别为 v1 的块
+    块作为“非标准”块,原始块存储在“值”中
     场。该函数尝试解压这些块并转换任何块
     可能是 v1 ContentBlocks 的 GenAI 格式。
-    如果转换失败，该块将保留为“non_standard”块。
-    参数：
-        content：要处理的内容块列表。
-    返回：
+    如果转换失败,该块将保留为“non_standard”块。
+    参数:
+        content:要处理的内容块列表。
+    返回:
         更新了 GenAI 块转换为 v1 格式的列表。"""
 
     def _iter_blocks() -> Iterable[types.ContentBlock]:
@@ -330,9 +330,9 @@ def _convert_to_v1_from_genai_input(
 
             elif block.get("type") in types.KNOWN_BLOCK_TYPES:
                 # We see a standard block type, so we just cast it, even if
-                # 中文: 我们看到一个标准的块类型，所以我们只是强制转换它，即使
+                # 中文: 我们看到一个标准的块类型,所以我们只是强制转换它,即使
                 # we don't fully understand it. This may be dangerous, but
-                # 中文: 我们并不完全理解它。这可能很危险，但是
+                # 中文: 我们并不完全理解它。这可能很危险,但是
                 # it's better than losing information.
                 # 中文: 这比丢失信息要好。
                 yield cast("types.ContentBlock", block)
@@ -357,16 +357,16 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
 
     Returns:
         List of standard content blocks derived from the message content.
-    
+
 
     中文翻译:
     将 Google GenAI 消息内容转换为 v1 格式。
-    在“AIMessage”上调用“.content_blocks”，其中“response_metadata.model_provider”
+    在“AIMessage”上调用“.content_blocks”,其中“response_metadata.model_provider”
     设置为“google_genai”将调用此函数将内容解析为
     用于返回的标准内容块。
-    参数：
-        message：要转换的“AIMessage”或“AIMessageChunk”。
-    返回：
+    参数:
+        message:要转换的“AIMessage”或“AIMessageChunk”。
+    返回:
         从消息内容派生的标准内容块列表。"""
     if isinstance(message.content, str):
         # String content -> TextContentBlock (only add if non-empty in case of audio)
@@ -419,7 +419,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
 
     if not isinstance(message.content, list):
         # Unexpected content type, attempt to represent as text
-        # 中文: 意外的内容类型，尝试表示为文本
+        # 中文: 意外的内容类型,尝试表示为文本
         return [{"type": "text", "text": str(message.content)}]
 
     converted_blocks: list[types.ContentBlock] = []
@@ -430,7 +430,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
             # 中文: 对话历史字符串
 
             # Citations are handled below after all blocks are converted
-            # 中文: 所有块转换后，引文将在下面处理
+            # 中文: 所有块转换后,引文将在下面处理
             converted_blocks.append({"type": "text", "text": item})  # TextContentBlock
 
         elif isinstance(item, dict):
@@ -483,7 +483,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
                                     image_url_b64_block["mime_type"] = mime_type
                             except ImportError:
                                 # filetype library not available, skip type detection
-                                # 中文: 文件类型库不可用，跳过类型检测
+                                # 中文: 文件类型库不可用,跳过类型检测
                                 pass
 
                             converted_blocks.append(
@@ -491,7 +491,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
                             )
                         except Exception:
                             # Not valid base64, treat as non-standard
-                            # 中文: 无效的 base64，视为非标准
+                            # 中文: 无效的 base64,视为非标准
                             converted_blocks.append(
                                 {
                                     "type": "non_standard",
@@ -500,7 +500,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
                             )
                 else:
                     # This likely won't be reached according to previous implementations
-                    # 中文: 根据以前的实现，这可能无法实现
+                    # 中文: 根据以前的实现,这可能无法实现
                     converted_blocks.append({"type": "non_standard", "value": item})
                     msg = "Image URL not a data URI; appending as non-standard block."
                     raise ValueError(msg)
@@ -526,7 +526,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
                 converted_blocks.append(file_block)
             elif item_type == "thinking":
                 # Handling for the 'thinking' type we package thoughts as
-                # 中文: 处理“思考”类型，我们将想法包装为
+                # 中文: 处理“思考”类型,我们将想法包装为
                 reasoning_block: types.ReasoningContentBlock = {
                     "type": "reasoning",
                     "reasoning": item.get("thinking", ""),
@@ -550,7 +550,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
                 converted_blocks.append(server_tool_call_block)
             elif item_type == "code_execution_result":
                 # Map outcome to status: OUTCOME_OK (1) → success, else → error
-                # 中文: 将结果映射到状态：OUTCOME_OK (1) → 成功，else → 错误
+                # 中文: 将结果映射到状态:OUTCOME_OK (1) → 成功,else → 错误
                 outcome = item.get("outcome", 1)
                 status = "success" if outcome == 1 else "error"
                 server_tool_result_block: types.ServerToolResult = {
@@ -569,7 +569,7 @@ def _convert_to_v1_from_genai(message: AIMessage) -> list[types.ContentBlock]:
                 converted_blocks.append(cast("types.TextContentBlock", item))
             else:
                 # Unknown type, preserve as non-standard
-                # 中文: 未知类型，保留为非标准
+                # 中文: 未知类型,保留为非标准
                 converted_blocks.append({"type": "non_standard", "value": item})
         else:
             # Non-dict, non-string content
@@ -627,13 +627,13 @@ def translate_content(message: AIMessage) -> list[types.ContentBlock]:
 
     Returns:
         The derived content blocks.
-    
+
 
     中文翻译:
     从包含 Google (GenAI) 内容的消息中派生标准内容块。
-    参数：
-        message：要翻译的消息。
-    返回：
+    参数:
+        message:要翻译的消息。
+    返回:
         派生的内容块。"""
     return _convert_to_v1_from_genai(message)
 
@@ -646,13 +646,13 @@ def translate_content_chunk(message: AIMessageChunk) -> list[types.ContentBlock]
 
     Returns:
         The derived content blocks.
-    
+
 
     中文翻译:
     从包含 Google (GenAI) 内容的块中派生出标准内容块。
-    参数：
-        message：要翻译的消息块。
-    返回：
+    参数:
+        message:要翻译的消息块。
+    返回:
         派生的内容块。"""
     return _convert_to_v1_from_genai(message)
 
@@ -661,7 +661,7 @@ def _register_google_genai_translator() -> None:
     """Register the Google (GenAI) translator with the central registry.
 
     Run automatically when the module is imported.
-    
+
 
     中文翻译:
     在中央注册表中注册 Google (GenAI) 翻译器。

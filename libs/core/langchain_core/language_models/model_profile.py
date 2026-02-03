@@ -1,7 +1,8 @@
 """Model profile types and utilities.
 
 中文翻译:
-模型配置文件类型和实用程序。"""
+模型配置文件类型和实用程序。
+"""
 
 from typing_extensions import TypedDict
 
@@ -15,14 +16,15 @@ class ModelProfile(TypedDict, total=False):
 
     Provides information about chat model capabilities, such as context window sizes
     and supported features.
-    
+
 
     中文翻译:
     模型简介。
     ！！！警告“测试版功能”
         这是测试版功能。模型配置文件的格式可能会发生变化。
-    提供有关聊天模型功能的信息，例如上下文窗口大小
-    和支持的功能。"""
+    提供有关聊天模型功能的信息,例如上下文窗口大小
+    和支持的功能。
+    """
 
     # --- Input constraints ---
     # 中文: --- 输入约束 ---

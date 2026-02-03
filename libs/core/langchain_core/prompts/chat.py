@@ -1,7 +1,7 @@
 """聊天提示模板模块。
 
 本模块提供了与聊天模型交互的提示模板类。
-这是 LangChain 中最常用的模块之一，用于构建发送给 ChatGPT、Claude 等聊天模型的消息。
+这是 LangChain 中最常用的模块之一,用于构建发送给 ChatGPT、Claude 等聊天模型的消息。
 
 核心类:
 --------
@@ -14,7 +14,7 @@
 消息类型:
 ---------
 聊天模型使用不同类型的消息:
-- **SystemMessage**: 系统消息，设定 AI 的行为和上下文
+- **SystemMessage**: 系统消息,设定 AI 的行为和上下文
 - **HumanMessage**: 用户消息
 - **AIMessage**: AI 的回复
 - **ChatMessage**: 自定义角色的消息
@@ -24,10 +24,12 @@
 >>> from langchain_core.prompts import ChatPromptTemplate
 >>>
 >>> # 方式1: 使用元组列表（推荐）
->>> prompt = ChatPromptTemplate.from_messages([
-...     ("system", "你是一个专业的{role}"),
-...     ("human", "{input}"),
-... ])
+>>> prompt = ChatPromptTemplate.from_messages(
+...     [
+...         ("system", "你是一个专业的{role}"),
+...         ("human", "{input}"),
+...     ]
+... )
 >>> messages = prompt.format_messages(role="翻译", input="你好世界")
 >>>
 >>> # 方式2: 使用消息类
@@ -35,18 +37,22 @@
 ...     SystemMessagePromptTemplate,
 ...     HumanMessagePromptTemplate,
 ... )
->>> prompt = ChatPromptTemplate.from_messages([
-...     SystemMessagePromptTemplate.from_template("你是助手"),
-...     HumanMessagePromptTemplate.from_template("{input}"),
-... ])
+>>> prompt = ChatPromptTemplate.from_messages(
+...     [
+...         SystemMessagePromptTemplate.from_template("你是助手"),
+...         HumanMessagePromptTemplate.from_template("{input}"),
+...     ]
+... )
 >>>
 >>> # 方式3: 使用消息占位符（用于对话历史）
 >>> from langchain_core.prompts import MessagesPlaceholder
->>> prompt = ChatPromptTemplate.from_messages([
-...     ("system", "你是助手"),
-...     MessagesPlaceholder("history"),  # 动态插入历史消息
-...     ("human", "{input}"),
-... ])
+>>> prompt = ChatPromptTemplate.from_messages(
+...     [
+...         ("system", "你是助手"),
+...         MessagesPlaceholder("history"),  # 动态插入历史消息
+...         ("human", "{input}"),
+...     ]
+... )
 
 与 LCEL 链结合使用:
 ---------
@@ -116,11 +122,11 @@ class MessagesPlaceholder(BaseMessagePromptTemplate):
     属性:
     -----
     variable_name : str
-        变量名称，用于接收消息列表
+        变量名称,用于接收消息列表
     optional : bool
-        是否可选。如果为 True，可以不提供此变量
+        是否可选。如果为 True,可以不提供此变量
     n_messages : int | None
-        最大消息数量。如果设置，只保留最后 n 条消息
+        最大消息数量。如果设置,只保留最后 n 条消息
 
     使用示例 - 直接使用:
     ---------
@@ -147,16 +153,20 @@ class MessagesPlaceholder(BaseMessagePromptTemplate):
     ---------
     >>> from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
     >>>
-    >>> prompt = ChatPromptTemplate.from_messages([
-    ...     ("system", "你是一个有用的助手。"),
-    ...     MessagesPlaceholder("history"),
-    ...     ("human", "{question}"),
-    ... ])
+    >>> prompt = ChatPromptTemplate.from_messages(
+    ...     [
+    ...         ("system", "你是一个有用的助手。"),
+    ...         MessagesPlaceholder("history"),
+    ...         ("human", "{question}"),
+    ...     ]
+    ... )
     >>>
-    >>> prompt.invoke({
-    ...     "history": [("human", "5+2是多少"), ("ai", "7")],
-    ...     "question": "乘以4是多少",
-    ... })
+    >>> prompt.invoke(
+    ...     {
+    ...         "history": [("human", "5+2是多少"), ("ai", "7")],
+    ...         "question": "乘以4是多少",
+    ...     }
+    ... )
     # -> ChatPromptValue(messages=[
     #     SystemMessage(content="你是一个有用的助手。"),
     #     HumanMessage(content="5+2是多少"),
@@ -183,15 +193,15 @@ class MessagesPlaceholder(BaseMessagePromptTemplate):
     optional: bool = False
     """是否为可选。
 
-    如果为 True，可以不传入此变量，format_messages 会返回空列表。
-    如果为 False（默认），必须传入此变量，即使是空列表。
+    如果为 True,可以不传入此变量,format_messages 会返回空列表。
+    如果为 False（默认）,必须传入此变量,即使是空列表。
     """
 
     n_messages: PositiveInt | None = None
     """要包含的最大消息数量。
 
-    如果为 None，包含所有消息。
-    如果设置了值，只保留最后 n 条消息。
+    如果为 None,包含所有消息。
+    如果设置了值,只保留最后 n 条消息。
     """
 
     def __init__(
@@ -218,7 +228,7 @@ class MessagesPlaceholder(BaseMessagePromptTemplate):
         Raises:
             ValueError: 如果变量不是消息列表。
         """
-        # 如果是可选的且未提供，返回空列表
+        # 如果是可选的且未提供,返回空列表
         value = (
             kwargs.get(self.variable_name, [])
             if self.optional
@@ -226,13 +236,13 @@ class MessagesPlaceholder(BaseMessagePromptTemplate):
         )
         if not isinstance(value, list):
             msg = (
-                f"变量 {self.variable_name} 应该是 BaseMessage 列表，"
+                f"变量 {self.variable_name} 应该是 BaseMessage 列表,"
                 f"但收到了 {type(value)} 类型的 {value}"
             )
             raise ValueError(msg)
         # 转换为消息对象
         value = convert_to_messages(value)
-        # 如果设置了限制，只保留最后 n 条
+        # 如果设置了限制,只保留最后 n 条
         if self.n_messages:
             value = value[-self.n_messages :]
         return value
@@ -263,7 +273,7 @@ MessagePromptTemplateT = TypeVar(
 class BaseStringMessagePromptTemplate(BaseMessagePromptTemplate, ABC):
     """使用字符串提示模板的消息模板基类。
 
-    这是所有单消息模板的基类，包含一个 StringPromptTemplate。
+    这是所有单消息模板的基类,包含一个 StringPromptTemplate。
     """
 
     prompt: StringPromptTemplate
@@ -389,7 +399,7 @@ class _StringImageMessagePromptTemplate(BaseMessagePromptTemplate):
     SystemMessagePromptTemplate 的基类。
 
     支持两种模板格式:
-    1. 纯字符串模板: "你好，{name}"
+    1. 纯字符串模板: "你好,{name}"
     2. 多模态内容列表: [{"type": "text", "text": "..."}, {"type": "image_url", ...}]
     """
 
@@ -397,7 +407,7 @@ class _StringImageMessagePromptTemplate(BaseMessagePromptTemplate):
         StringPromptTemplate
         | list[StringPromptTemplate | ImagePromptTemplate | DictPromptTemplate]
     )
-    """提示模板，可以是单个字符串模板或多模态内容列表。"""
+    """提示模板,可以是单个字符串模板或多模态内容列表。"""
 
     additional_kwargs: dict = Field(default_factory=dict)
     """传递给消息的额外参数。"""
@@ -418,7 +428,7 @@ class _StringImageMessagePromptTemplate(BaseMessagePromptTemplate):
         """从字符串模板创建实例。
 
         支持两种模板格式:
-        1. 单个字符串: "你好，{name}"
+        1. 单个字符串: "你好,{name}"
         2. 内容列表（多模态）:
            [
                "文本内容",
@@ -519,7 +529,7 @@ class _StringImageMessagePromptTemplate(BaseMessagePromptTemplate):
                     # 字典模板
                     if template_format == "jinja2":
                         msg = (
-                            "jinja2 不安全，不支持表示为字典的模板。"
+                            "jinja2 不安全,不支持表示为字典的模板。"
                             "请使用 'f-string' 或 'mustache' 格式。"
                         )
                         raise ValueError(msg)
@@ -654,7 +664,7 @@ class AIMessagePromptTemplate(_StringImageMessagePromptTemplate):
 class SystemMessagePromptTemplate(_StringImageMessagePromptTemplate):
     """系统消息提示模板。
 
-    系统消息用于设定 AI 的行为和上下文，不直接发送给用户。
+    系统消息用于设定 AI 的行为和上下文,不直接发送给用户。
 
     使用示例:
         >>> template = SystemMessagePromptTemplate.from_template("你是一个{role}")
@@ -682,7 +692,7 @@ class BaseChatPromptTemplate(BasePromptTemplate, ABC):
         return (await self.aformat_prompt(**kwargs)).to_string()
 
     def format_prompt(self, **kwargs: Any) -> ChatPromptValue:
-        """格式化提示，返回 ChatPromptValue。"""
+        """格式化提示,返回 ChatPromptValue。"""
         messages = self.format_messages(**kwargs)
         return ChatPromptValue(messages=messages)
 
@@ -726,7 +736,7 @@ MessageLikeRepresentation = (
 class ChatPromptTemplate(BaseChatPromptTemplate):
     """聊天模型的提示模板。
 
-    这是 LangChain 中最常用的类之一，用于为聊天模型创建灵活的模板化提示。
+    这是 LangChain 中最常用的类之一,用于为聊天模型创建灵活的模板化提示。
 
     消息格式:
     ---------
@@ -747,54 +757,64 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
     ---------
     >>> from langchain_core.prompts import ChatPromptTemplate
     >>>
-    >>> template = ChatPromptTemplate([
-    ...     ("system", "你是一个有用的 AI 助手，名字是 {name}。"),
-    ...     ("human", "你好，你怎么样？"),
-    ...     ("ai", "我很好，谢谢！"),
-    ...     ("human", "{user_input}"),
-    ... ])
+    >>> template = ChatPromptTemplate(
+    ...     [
+    ...         ("system", "你是一个有用的 AI 助手,名字是 {name}。"),
+    ...         ("human", "你好,你怎么样？"),
+    ...         ("ai", "我很好,谢谢！"),
+    ...         ("human", "{user_input}"),
+    ...     ]
+    ... )
     >>>
-    >>> prompt_value = template.invoke({
-    ...     "name": "小助",
-    ...     "user_input": "你叫什么名字？",
-    ... })
+    >>> prompt_value = template.invoke(
+    ...     {
+    ...         "name": "小助",
+    ...         "user_input": "你叫什么名字？",
+    ...     }
+    ... )
     # 输出:
     # ChatPromptValue(messages=[
-    #    SystemMessage(content='你是一个有用的 AI 助手，名字是 小助。'),
-    #    HumanMessage(content='你好，你怎么样？'),
-    #    AIMessage(content="我很好，谢谢！"),
+    #    SystemMessage(content='你是一个有用的 AI 助手,名字是 小助。'),
+    #    HumanMessage(content='你好,你怎么样？'),
+    #    AIMessage(content="我很好,谢谢！"),
     #    HumanMessage(content='你叫什么名字？')
     # ])
 
     使用消息占位符:
     ---------
-    >>> template = ChatPromptTemplate([
-    ...     ("system", "你是一个有用的 AI 助手。"),
-    ...     ("placeholder", "{conversation}"),  # 动态消息列表
-    ... ])
-    >>>
-    >>> prompt_value = template.invoke({
-    ...     "conversation": [
-    ...         ("human", "你好！"),
-    ...         ("ai", "我能帮你什么？"),
+    >>> template = ChatPromptTemplate(
+    ...     [
+    ...         ("system", "你是一个有用的 AI 助手。"),
+    ...         ("placeholder", "{conversation}"),  # 动态消息列表
     ...     ]
-    ... })
+    ... )
+    >>>
+    >>> prompt_value = template.invoke(
+    ...     {
+    ...         "conversation": [
+    ...             ("human", "你好！"),
+    ...             ("ai", "我能帮你什么？"),
+    ...         ]
+    ...     }
+    ... )
 
     单变量模板:
     ---------
-    如果模板只有一个输入变量，可以直接传入值而不是字典:
+    如果模板只有一个输入变量,可以直接传入值而不是字典:
 
-    >>> template = ChatPromptTemplate([
-    ...     ("system", "你是一个有用的助手。"),
-    ...     ("human", "{user_input}"),
-    ... ])
+    >>> template = ChatPromptTemplate(
+    ...     [
+    ...         ("system", "你是一个有用的助手。"),
+    ...         ("human", "{user_input}"),
+    ...     ]
+    ... )
     >>>
     >>> prompt_value = template.invoke("你好！")
     # 等同于: template.invoke({"user_input": "你好！"})
     """
 
     messages: Annotated[list[MessageLike], SkipValidation()]
-    """消息列表，可以是消息模板或消息对象。"""
+    """消息列表,可以是消息模板或消息对象。"""
 
     validate_template: bool = False
     """是否验证模板。"""
@@ -809,7 +829,7 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
         """从多种消息格式创建聊天提示模板。
 
         Args:
-            messages: 消息序列，支持多种格式。
+            messages: 消息序列,支持多种格式。
             template_format: 模板格式。
             **kwargs: 额外参数。
         """
@@ -954,7 +974,7 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
         这是创建 ChatPromptTemplate 的推荐方式。
 
         Args:
-            messages: 消息序列，支持多种格式:
+            messages: 消息序列,支持多种格式:
                 1. BaseMessagePromptTemplate
                 2. BaseMessage
                 3. 2-元组 (消息类型, 模板): ("human", "{user_input}")
@@ -966,10 +986,12 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
             聊天提示模板。
 
         使用示例:
-            >>> template = ChatPromptTemplate.from_messages([
-            ...     ("system", "你是助手"),
-            ...     ("human", "{input}"),
-            ... ])
+            >>> template = ChatPromptTemplate.from_messages(
+            ...     [
+            ...         ("system", "你是助手"),
+            ...         ("human", "{input}"),
+            ...     ]
+            ... )
         """
         return cls(messages, template_format=template_format)
 
@@ -1024,10 +1046,12 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
             新的 ChatPromptTemplate。
 
         使用示例:
-            >>> template = ChatPromptTemplate.from_messages([
-            ...     ("system", "你是 {name} 助手"),
-            ...     ("human", "{input}"),
-            ... ])
+            >>> template = ChatPromptTemplate.from_messages(
+            ...     [
+            ...         ("system", "你是 {name} 助手"),
+            ...         ("human", "{input}"),
+            ...     ]
+            ... )
             >>> template2 = template.partial(name="小助")
             >>> template2.format_messages(input="你好")
         """
@@ -1065,8 +1089,8 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
     def __getitem__(self, index: int | slice) -> MessageLike | ChatPromptTemplate:
         """索引访问消息。
 
-        如果是整数索引，返回该位置的消息。
-        如果是切片，返回包含切片消息的新 ChatPromptTemplate。
+        如果是整数索引,返回该位置的消息。
+        如果是切片,返回包含切片消息的新 ChatPromptTemplate。
         """
         if isinstance(index, slice):
             start, stop, step = index.indices(len(self.messages))
@@ -1080,7 +1104,7 @@ class ChatPromptTemplate(BaseChatPromptTemplate):
 
     @property
     def _prompt_type(self) -> str:
-        """提示类型，用于序列化。"""
+        """提示类型,用于序列化。"""
         return "chat"
 
     def save(self, file_path: Path | str) -> None:
@@ -1126,10 +1150,7 @@ def _create_template_from_message_type(
     elif message_type == "placeholder":
         if isinstance(template, str):
             if template[0] != "{" or template[-1] != "}":
-                msg = (
-                    f"无效的占位符模板: {template}。"
-                    "期望变量名用花括号包围。"
-                )
+                msg = f"无效的占位符模板: {template}。期望变量名用花括号包围。"
                 raise ValueError(msg)
             var_name = template[1:-1]
             message = MessagesPlaceholder(variable_name=var_name, optional=True)
@@ -1145,17 +1166,14 @@ def _create_template_from_message_type(
                 raise ValueError(msg) from e
 
             if not isinstance(is_optional, bool):
-                msg = f"期望 is_optional 是布尔值，得到: {is_optional}"
+                msg = f"期望 is_optional 是布尔值,得到: {is_optional}"
                 raise ValueError(msg)
 
             if not isinstance(var_name_wrapped, str):
-                msg = f"期望变量名是字符串，得到: {var_name_wrapped}"
+                msg = f"期望变量名是字符串,得到: {var_name_wrapped}"
                 raise ValueError(msg)
             if var_name_wrapped[0] != "{" or var_name_wrapped[-1] != "}":
-                msg = (
-                    f"无效的占位符模板: {var_name_wrapped}。"
-                    "期望变量名用花括号包围。"
-                )
+                msg = f"无效的占位符模板: {var_name_wrapped}。期望变量名用花括号包围。"
                 raise ValueError(msg)
             var_name = var_name_wrapped[1:-1]
 
@@ -1206,16 +1224,13 @@ def _convert_to_message_template(
     elif isinstance(message, (tuple, dict)):
         if isinstance(message, dict):
             if set(message.keys()) != {"content", "role"}:
-                msg = (
-                    f"期望字典有 'role' 和 'content' 键。"
-                    f"得到: {message}"
-                )
+                msg = f"期望字典有 'role' 和 'content' 键。得到: {message}"
                 raise ValueError(msg)
             message_type_str = message["role"]
             template = message["content"]
         else:
             if len(message) != 2:
-                msg = f"期望 2-元组 (角色, 模板)，得到 {message}"
+                msg = f"期望 2-元组 (角色, 模板),得到 {message}"
                 raise ValueError(msg)
             message_type_str, template = message
 

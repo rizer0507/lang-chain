@@ -1,15 +1,15 @@
 """Runnable 配置工具模块。
 
 本模块提供 `RunnableConfig` 类型定义和相关的配置管理工具函数。
-配置用于控制 Runnable 的执行行为，包括回调、标签、元数据等。
+配置用于控制 Runnable 的执行行为,包括回调、标签、元数据等。
 
 核心类型:
 ---------
-**RunnableConfig**: Runnable 的配置字典，包含以下字段:
-- tags: 标签列表，用于过滤和追踪
-- metadata: 元数据字典，用于存储额外信息
-- callbacks: 回调处理器，用于监控和日志
-- run_name: 运行名称，用于追踪器
+**RunnableConfig**: Runnable 的配置字典,包含以下字段:
+- tags: 标签列表,用于过滤和追踪
+- metadata: 元数据字典,用于存储额外信息
+- callbacks: 回调处理器,用于监控和日志
+- run_name: 运行名称,用于追踪器
 - max_concurrency: 最大并发数
 - recursion_limit: 递归深度限制
 - configurable: 可配置字段的运行时值
@@ -41,7 +41,7 @@
 
 配置传递:
 ---------
-配置会自动传递给子 Runnable，某些字段（如 tags 和 metadata）会被继承:
+配置会自动传递给子 Runnable,某些字段（如 tags 和 metadata）会被继承:
 
 >>> chain = prompt | llm | parser
 >>> chain.invoke(input, config={"tags": ["test"]})
@@ -52,7 +52,7 @@ from __future__ import annotations
 
 import asyncio
 
-# uuid 不能移到 TYPE_CHECKING 中，因为 RunnableConfig 用于 Pydantic 模型
+# uuid 不能移到 TYPE_CHECKING 中,因为 RunnableConfig 用于 Pydantic 模型
 import uuid  # noqa: TC003
 import warnings
 from collections.abc import Awaitable, Callable, Generator, Iterable, Iterator, Sequence
@@ -87,7 +87,7 @@ if TYPE_CHECKING:
         CallbackManagerForChainRun,
     )
 else:
-    # Pydantic 通过 TypedDict 验证，但回调需要更新前向引用
+    # Pydantic 通过 TypedDict 验证,但回调需要更新前向引用
     Callbacks = list | Any | None
 
 
@@ -98,8 +98,8 @@ class EmptyDict(TypedDict, total=False):
 class RunnableConfig(TypedDict, total=False):
     """Runnable 的配置类型。
 
-    这是一个 TypedDict，定义了所有可用的配置选项。
-    配置用于控制 Runnable 的执行行为，并会自动传递给子 Runnable。
+    这是一个 TypedDict,定义了所有可用的配置选项。
+    配置用于控制 Runnable 的执行行为,并会自动传递给子 Runnable。
 
     使用示例:
         ```python
@@ -130,7 +130,7 @@ class RunnableConfig(TypedDict, total=False):
     metadata: dict[str, Any]
     """此调用及任何子调用的元数据。
 
-    键应为字符串，值应为 JSON 可序列化的。
+    键应为字符串,值应为 JSON 可序列化的。
     元数据会传递给 handle*Start 回调。
     """
 
@@ -152,13 +152,13 @@ class RunnableConfig(TypedDict, total=False):
     max_concurrency: int | None
     """最大并行调用数。
 
-    如果未提供，默认使用 ThreadPoolExecutor 的默认值。
+    如果未提供,默认使用 ThreadPoolExecutor 的默认值。
     """
 
     recursion_limit: int
     """最大递归次数。
 
-    如果未提供，默认为 25。
+    如果未提供,默认为 25。
     这用于防止无限递归。
     """
 
@@ -177,7 +177,7 @@ class RunnableConfig(TypedDict, total=False):
     run_id: uuid.UUID | None
     """此调用的唯一追踪器运行 ID。
 
-    如果未提供，将生成新的 UUID。
+    如果未提供,将生成新的 UUID。
     """
 
 
@@ -211,7 +211,7 @@ var_child_runnable_config: ContextVar[RunnableConfig | None] = ContextVar(
 )
 
 
-# 这个函数在 langgraph 中导入和使用，请勿更改
+# 这个函数在 langgraph 中导入和使用,请勿更改
 def _set_config_context(
     config: RunnableConfig,
 ) -> tuple[Token[RunnableConfig | None], dict[str, Any] | None]:
@@ -227,9 +227,7 @@ def _set_config_context(
     current_context = None
     if (
         (callbacks := config.get("callbacks"))
-        and (
-            parent_run_id := getattr(callbacks, "parent_run_id", None)
-        )  # 是回调管理器
+        and (parent_run_id := getattr(callbacks, "parent_run_id", None))  # 是回调管理器
         and (
             tracer := next(
                 (
@@ -251,7 +249,7 @@ def _set_config_context(
 def set_config_context(config: RunnableConfig) -> Generator[Context, None, None]:
     """设置子 Runnable 配置和追踪上下文。
 
-    这是一个上下文管理器，用于在执行期间设置配置上下文。
+    这是一个上下文管理器,用于在执行期间设置配置上下文。
 
     Args:
         config: 要设置的配置。
@@ -288,14 +286,14 @@ def set_config_context(config: RunnableConfig) -> Generator[Context, None, None]
 def ensure_config(config: RunnableConfig | None = None) -> RunnableConfig:
     """确保配置是包含所有键的字典。
 
-    如果配置为 None 或缺少某些键，将使用默认值填充。
+    如果配置为 None 或缺少某些键,将使用默认值填充。
     还会从上下文变量中继承配置。
 
     Args:
         config: 要确保的配置。
 
     Returns:
-        确保后的配置，包含所有必需的键。
+        确保后的配置,包含所有必需的键。
 
     使用示例:
         ```python
@@ -372,18 +370,18 @@ def get_config_list(
         ValueError: 如果列表长度与输入长度不匹配。
     """
     if length < 0:
-        msg = f"length 必须 >= 0，但得到 {length}"
+        msg = f"length 必须 >= 0,但得到 {length}"
         raise ValueError(msg)
     if isinstance(config, Sequence) and len(config) != length:
         msg = (
-            f"config 必须是与输入长度相同的列表，"
+            f"config 必须是与输入长度相同的列表,"
             f"但得到 {len(config)} 个配置用于 {length} 个输入"
         )
         raise ValueError(msg)
 
     if isinstance(config, Sequence):
         return list(map(ensure_config, config))
-    # 如果提供了 run_id 且长度大于 1，发出警告
+    # 如果提供了 run_id 且长度大于 1,发出警告
     if length > 1 and isinstance(config, dict) and config.get("run_id") is not None:
         warnings.warn(
             "提供的 run_id 仅用于批量的第一个元素。",
@@ -411,7 +409,7 @@ def patch_config(
 ) -> RunnableConfig:
     """用新值更新配置。
 
-    这会创建一个新的配置字典，不会修改原始配置。
+    这会创建一个新的配置字典,不会修改原始配置。
 
     Args:
         config: 要更新的配置。
@@ -426,7 +424,7 @@ def patch_config(
     """
     config = ensure_config(config)
     if callbacks is not None:
-        # 如果替换回调，需要取消设置 run_name
+        # 如果替换回调,需要取消设置 run_name
         # 因为那应该只适用于原始回调的同一运行
         config["callbacks"] = callbacks
         if "run_name" in config:
@@ -526,7 +524,7 @@ def call_func_with_variable_args(
 ) -> Output:
     """调用可能接受 run_manager 和/或 config 的函数。
 
-    这个辅助函数会检查函数签名，只传递它接受的参数。
+    这个辅助函数会检查函数签名,只传递它接受的参数。
 
     Args:
         func: 要调用的函数。
@@ -562,7 +560,7 @@ def acall_func_with_variable_args(
 ) -> Awaitable[Output]:
     """异步调用可能接受 run_manager 和/或 config 的函数。
 
-    与 call_func_with_variable_args 相同，但用于异步函数。
+    与 call_func_with_variable_args 相同,但用于异步函数。
     """
     if accepts_config(func):
         if run_manager is not None:
@@ -615,7 +613,7 @@ T = TypeVar("T")
 class ContextThreadPoolExecutor(ThreadPoolExecutor):
     """将上下文复制到子线程的 ThreadPoolExecutor。
 
-    这确保了在线程池中执行的任务可以访问正确的上下文变量，
+    这确保了在线程池中执行的任务可以访问正确的上下文变量,
     例如配置和追踪信息。
     """
 
@@ -694,11 +692,11 @@ async def run_in_executor(
 ) -> T:
     """在执行器中运行函数。
 
-    这用于在异步上下文中运行同步函数，而不阻塞事件循环。
+    这用于在异步上下文中运行同步函数,而不阻塞事件循环。
 
     Args:
         executor_or_config: 执行器或配置。
-            如果是配置或 None，将使用默认执行器。
+            如果是配置或 None,将使用默认执行器。
         func: 要运行的函数。
         *args: 函数的位置参数。
         **kwargs: 函数的关键字参数。
@@ -728,7 +726,7 @@ async def run_in_executor(
             raise RuntimeError from exc
 
     if executor_or_config is None or isinstance(executor_or_config, dict):
-        # 使用默认执行器，上下文从当前上下文复制
+        # 使用默认执行器,上下文从当前上下文复制
         return await asyncio.get_running_loop().run_in_executor(
             None,
             cast("Callable[..., T]", partial(copy_context().run, wrapper)),

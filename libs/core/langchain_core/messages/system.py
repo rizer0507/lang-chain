@@ -1,7 +1,8 @@
 """System message.
 
 中文翻译:
-系统消息。"""
+系统消息。
+"""
 
 from typing import Any, Literal, cast, overload
 
@@ -28,13 +29,13 @@ class SystemMessage(BaseMessage):
         # 中文: 定义聊天模型并使用消息调用它
         print(model.invoke(messages))
         ```
-    
+
 
     中文翻译:
     用于启动人工智能行为的消息。
     系统消息通常作为序列中的第一条传入
     输入消息。
-    示例：
+    示例:
         ````蟒蛇
         从 langchain_core.messages 导入 HumanMessage、SystemMessage
         消息 = [
@@ -43,7 +44,8 @@ class SystemMessage(BaseMessage):
         ]
         # 定义聊天模型并使用消息调用它
         打印（模型.调用（消息））
-        ````"""
+        ````
+    """
 
     type: Literal["system"] = "system"
     """The type of the message (used for serialization).
@@ -75,7 +77,8 @@ class SystemMessage(BaseMessage):
         """Specify `content` as positional arg or `content_blocks` for typing.
 
         中文翻译:
-        将 `content` 指定为位置参数或用于输入的 `content_blocks`。"""
+        将 `content` 指定为位置参数或用于输入的 `content_blocks`。
+        """
         if content_blocks is not None:
             super().__init__(
                 content=cast("str | list[str | dict]", content_blocks),
@@ -89,10 +92,11 @@ class SystemMessageChunk(SystemMessage, BaseMessageChunk):
     """System Message chunk.
 
     中文翻译:
-    系统消息块。"""
+    系统消息块。
+    """
 
     # Ignoring mypy re-assignment here since we're overriding the value
-    # 中文: 此处忽略 mypy 重新分配，因为我们要覆盖该值
+    # 中文: 此处忽略 mypy 重新分配,因为我们要覆盖该值
     # to make sure that the chunk variant can be discriminated from the
     # 中文: 以确保可以将块变体与
     # non-chunk variant.

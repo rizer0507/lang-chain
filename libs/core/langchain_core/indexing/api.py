@@ -1,7 +1,8 @@
 """Module contains logic for indexing documents into vector stores.
 
 中文翻译:
-模块包含将文档索引到向量存储中的逻辑。"""
+模块包含将文档索引到向量存储中的逻辑。
+"""
 
 from __future__ import annotations
 
@@ -51,7 +52,8 @@ def _hash_string_to_uuid(input_string: str) -> str:
     """Hashes a string and returns the corresponding UUID.
 
     中文翻译:
-    对字符串进行哈希处理并返回相应的 UUID。"""
+    对字符串进行哈希处理并返回相应的 UUID。
+    """
     hash_value = hashlib.sha1(
         input_string.encode("utf-8"), usedforsecurity=False
     ).hexdigest()
@@ -65,7 +67,8 @@ def _warn_about_sha1() -> None:
     """Emit a one-time warning about SHA-1 collision weaknesses.
 
     中文翻译:
-    发出有关 SHA-1 冲突弱点的一次性警告。"""
+    发出有关 SHA-1 冲突弱点的一次性警告。
+    """
     # Global variable OK in this case
     # 中文: 在这种情况下全局变量OK
     global _WARNED_ABOUT_SHA1  # noqa: PLW0603
@@ -89,7 +92,8 @@ def _hash_string(
     """Hash *input_string* to a deterministic UUID using the configured algorithm.
 
     中文翻译:
-    使用配置的算法将 *input_string* 哈希为确定性 UUID。"""
+    使用配置的算法将 *input_string* 哈希为确定性 UUID。
+    """
     if algorithm == "sha1":
         _warn_about_sha1()
     hash_value = _calculate_hash(input_string, algorithm)
@@ -102,7 +106,8 @@ def _hash_nested_dict(
     """Hash a nested dictionary to a UUID using the configured algorithm.
 
     中文翻译:
-    使用配置的算法将嵌套字典哈希为 UUID。"""
+    使用配置的算法将嵌套字典哈希为 UUID。
+    """
     serialized_data = json.dumps(data, sort_keys=True)
     return _hash_string(serialized_data, algorithm=algorithm)
 
@@ -111,7 +116,8 @@ def _batch(size: int, iterable: Iterable[T]) -> Iterator[list[T]]:
     """Utility batching function.
 
     中文翻译:
-    实用的批处理功能。"""
+    实用的批处理功能。
+    """
     it = iter(iterable)
     while True:
         chunk = list(islice(it, size))
@@ -124,7 +130,8 @@ async def _abatch(size: int, iterable: AsyncIterable[T]) -> AsyncIterator[list[T
     """Utility batching function.
 
     中文翻译:
-    实用的批处理功能。"""
+    实用的批处理功能。
+    """
     batch: list[T] = []
     async for element in iterable:
         if len(batch) < size:
@@ -144,7 +151,8 @@ def _get_source_id_assigner(
     """Get the source id from the document.
 
     中文翻译:
-    从文档中获取源 ID。"""
+    从文档中获取源 ID。
+    """
     if source_id_key is None:
         return lambda _doc: None
     if isinstance(source_id_key, str):
@@ -164,13 +172,14 @@ def _deduplicate_in_order(
     """Deduplicate a list of hashed documents while preserving order.
 
     中文翻译:
-    对散列文档列表进行重复数据删除，同时保留顺序。"""
+    对散列文档列表进行重复数据删除,同时保留顺序。
+    """
     seen: set[str] = set()
 
     for hashed_doc in hashed_documents:
         if hashed_doc.id not in seen:
             # At this stage, the id is guaranteed to be a string.
-            # 中文: 在这个阶段，id 保证是一个字符串。
+            # 中文: 在这个阶段,id 保证是一个字符串。
             # Avoiding unnecessary run time checks.
             # 中文: 避免不必要的运行时检查。
             seen.add(cast("str", hashed_doc.id))
@@ -181,7 +190,8 @@ class IndexingException(LangChainException):
     """Raised when an indexing operation fails.
 
     中文翻译:
-    当索引操作失败时引发。"""
+    当索引操作失败时引发。
+    """
 
 
 def _calculate_hash(
@@ -190,7 +200,8 @@ def _calculate_hash(
     """Return a hexadecimal digest of *text* using *algorithm*.
 
     中文翻译:
-    使用*算法*返回*文本*的十六进制摘要。"""
+    使用*算法*返回*文本*的十六进制摘要。
+    """
     if algorithm == "sha1":
         # Calculate the SHA-1 hash and return it as a UUID.
         # 中文: 计算 SHA-1 哈希并将其作为 UUID 返回。
@@ -236,32 +247,33 @@ def _get_document_with_hash(
 
     Returns:
         Document with a unique identifier based on the hash of the content and metadata.
-    
+
 
     中文翻译:
-    计算文档的哈希值，并将其分配给 uid。
-    当使用预定义的哈希算法之一时，计算哈希值
+    计算文档的哈希值,并将其分配给 uid。
+    当使用预定义的哈希算法之一时,计算哈希值
     通过散列文档的内容和元数据。
-    参数：
-        document：要散列的文档。
-        key_encoder：用于对文档进行哈希处理的哈希算法。
-            如果未提供，将使用使用 SHA-1 的默认编码器。
-            SHA-1 不具有抗碰撞性，且攻击者有动机
-            可以制作两个不同的文本，散列到
+    参数:
+        document:要散列的文档。
+        key_encoder:用于对文档进行哈希处理的哈希算法。
+            如果未提供,将使用使用 SHA-1 的默认编码器。
+            SHA-1 不具有抗碰撞性,且攻击者有动机
+            可以制作两个不同的文本,散列到
             相同的缓存键。
             新应用程序应使用替代编码器之一
             或者提供自定义且强大的按键编码器功能来避免这种风险。
-            更改按键编码器时，必须更改
+            更改按键编码器时,必须更改
             索引也可以避免缓存中出现重复的文档。
-    加薪：
+    加薪:
         ValueError: 如果元数据无法使用 json 序列化。
-    返回：
-        具有基于内容和元数据的哈希值的唯一标识符的文档。"""
+    返回:
+        具有基于内容和元数据的哈希值的唯一标识符的文档。
+    """
     metadata: dict[str, Any] = dict(document.metadata or {})
 
     if callable(key_encoder):
         # If key_encoder is a callable, we use it to generate the hash.
-        # 中文: 如果 key_encoder 是可调用的，我们用它来生成哈希。
+        # 中文: 如果 key_encoder 是可调用的,我们用它来生成哈希。
         hash_ = key_encoder(document)
     else:
         # The hashes are calculated separate for the content and the metadata.
@@ -288,7 +300,7 @@ def _get_document_with_hash(
 
 
 # This internal abstraction was imported by the langchain package internally, so
-# 中文: 这个内部抽象是由 langchain 包内部导入的，所以
+# 中文: 这个内部抽象是由 langchain 包内部导入的,所以
 # we keep it here for backwards compatibility.
 # 中文: 我们将其保留在这里是为了向后兼容。
 class _HashedDocument:
@@ -296,7 +308,8 @@ class _HashedDocument:
         """Raise an error if this class is instantiated.
 
         中文翻译:
-        如果实例化此类，则会引发错误。"""
+        如果实例化此类,则会引发错误。
+        """
         msg = (
             "_HashedDocument is an internal abstraction that was deprecated in "
             " langchain-core 0.3.63. This abstraction is marked as private and "
@@ -320,17 +333,18 @@ def _delete(
         IndexingException: If the delete operation fails.
         TypeError: If the `vector_store` is neither a `VectorStore` nor a
             `DocumentIndex`.
-    
+
 
     中文翻译:
     按 ID 从向量存储或文档索引中删除文档。
-    参数：
-        vector_store：要从中删除的向量存储或文档索引。
-        ids：要删除的文档 ID 列表。
-    加薪：
-        IndexingException：如果删除操作失败。
-        类型错误：如果 `vector_store` 既不是 `VectorStore` 也不是
-            `文档索引`。"""
+    参数:
+        vector_store:要从中删除的向量存储或文档索引。
+        ids:要删除的文档 ID 列表。
+    加薪:
+        IndexingException:如果删除操作失败。
+        类型错误:如果 `vector_store` 既不是 `VectorStore` 也不是
+            `文档索引`。
+    """
     if isinstance(vector_store, VectorStore):
         delete_ok = vector_store.delete(ids)
         if delete_ok is not None and delete_ok is False:
@@ -357,7 +371,8 @@ class IndexingResult(TypedDict):
     """Return a detailed a breakdown of the result of the indexing operation.
 
     中文翻译:
-    返回索引操作结果的详细分类。"""
+    返回索引操作结果的详细分类。
+    """
 
     num_added: int
     """Number of added documents.
@@ -490,90 +505,91 @@ def index(
         TypeError: If `vectorstore` is not a `VectorStore` or a DocumentIndex.
         AssertionError: If `source_id` is None when cleanup mode is incremental.
             (should be unreachable code).
-    
+
 
     中文翻译:
     将加载器中的数据索引到向量存储中。
     索引功能使用管理器来跟踪哪些文档
     都在矢量存储中。
     这使我们能够跟踪哪些文档已更新以及哪些文档已更新
-    文档已被删除，应跳过哪些文档。
-    目前，文档使用哈希值进行索引，用户
+    文档已被删除,应跳过哪些文档。
+    目前,文档使用哈希值进行索引,用户
     无法指定文档的 uid。
     !!!警告“‘langchain-core’ 0.3.25 中的行为已更改”
         添加了“scoped_full”清理模式。
     !!!警告
-        * 在完整模式下，加载程序应该返回
-            整个数据集，而不仅仅是数据集的子集。
-            否则，auto_cleanup 将删除不属于它的文档
+        * 在完整模式下,加载程序应该返回
+            整个数据集,而不仅仅是数据集的子集。
+            否则,auto_cleanup 将删除不属于它的文档
             应该。
-        * 在增量模式下，如果文档与特定
-            源id出现在不同的批次中，索引API
+        * 在增量模式下,如果文档与特定
+            源id出现在不同的批次中,索引API
             会做一些多余的工作。这仍然会导致
-            索引的正确结束状态，但不幸的是不是
-            100% 有效。例如，如果给定文档被分成 15 个
-            块，我们使用批量大小 5 对它们进行索引，我们将有 3 个批量
-            全部具有相同的源 ID。一般来说，避免做太多
+            索引的正确结束状态,但不幸的是不是
+            100% 有效。例如,如果给定文档被分成 15 个
+            块,我们使用批量大小 5 对它们进行索引,我们将有 3 个批量
+            全部具有相同的源 ID。一般来说,避免做太多
             冗余工作选择尽可能大的批量大小。
-        * 如果确定合适的批量大小，则适合使用 `scoped_full` 模式
-            具有挑战性，或者如果您的数据加载器无法返回整个数据集
-            一次。此模式会跟踪内存中的源 ID，这应该没问题
-            对于大多数用例。如果您的数据集很大（10M+ 文档），您可能会
+        * 如果确定合适的批量大小,则适合使用 `scoped_full` 模式
+            具有挑战性,或者如果您的数据加载器无法返回整个数据集
+            一次。此模式会跟踪内存中的源 ID,这应该没问题
+            对于大多数用例。如果您的数据集很大（10M+ 文档）,您可能会
             无论如何都需要并行化索引过程。
-    参数：
-        docs_source：要索引的数据加载器或可迭代文档。
-        record_manager：设置时间戳以跟踪哪些文档
+    参数:
+        docs_source:要索引的数据加载器或可迭代文档。
+        record_manager:设置时间戳以跟踪哪些文档
             已更新。
-        vector_store：用于索引文档的“VectorStore”或 DocumentIndex。
-        batch_size：索引时使用的批量大小。
-        cleanup：如何处理文档的清理。
-            - 增量：清理所有尚未更新的文档并且
+        vector_store:用于索引文档的“VectorStore”或 DocumentIndex。
+        batch_size:索引时使用的批量大小。
+        cleanup:如何处理文档的清理。
+            - 增量:清理所有尚未更新的文档并且
                 与索引期间看到的源 ID 关联。
-                在索引过程中不断进行清理，有助于最大限度地减少
+                在索引过程中不断进行清理,有助于最大限度地减少
                 用户看到重复内容的概率。
-            - full：删除加载器未返回的所有文档
+            - full:删除加载器未返回的所有文档
                 在本次索引运行期间。
                 所有文档都建立索引后运行清理。
                 这意味着用户在索引过程中可能会看到重复的内容。
-            -scoped_full：与Full类似，但只删除所有文档
+            -scoped_full:与Full类似,但只删除所有文档
                 尚未更新且关联的
                 在索引过程中看到的源 ID。
-            - 无：不删除任何文档。
-        source_id_key：可选密钥，有助于识别原始来源
+            - 无:不删除任何文档。
+        source_id_key:可选密钥,有助于识别原始来源
             该文件的。
-        cleanup_batch_size：清理文档时使用的批量大小。
-        force_update：强制更新文档，即使它们存在于
-            记录经理。如果您使用更新的嵌入重新索引，则非常有用。
-        key_encoder：用于对文档内容进行哈希处理的哈希算法
+        cleanup_batch_size:清理文档时使用的批量大小。
+        force_update:强制更新文档,即使它们存在于
+            记录经理。如果您使用更新的嵌入重新索引,则非常有用。
+        key_encoder:用于对文档内容进行哈希处理的哈希算法
             元数据。选项包括“blake2b”、“sha256”和“sha512”。
             !!! version-added “在 `langchain-core` 0.3.66 中添加”
-        key_encoder：用于对文档进行哈希处理的哈希算法。
-            如果未提供，将使用使用 SHA-1 的默认编码器。
-            SHA-1 不具有抗碰撞性，且攻击者有动机
-            可以制作两个不同的文本，散列到
+        key_encoder:用于对文档进行哈希处理的哈希算法。
+            如果未提供,将使用使用 SHA-1 的默认编码器。
+            SHA-1 不具有抗碰撞性,且攻击者有动机
+            可以制作两个不同的文本,散列到
             相同的缓存键。
             新应用程序应使用替代编码器之一
             或者提供自定义且强大的按键编码器功能来避免这种风险。
-            更改按键编码器时，必须更改
+            更改按键编码器时,必须更改
             索引也可以避免缓存中出现重复的文档。
-        upsert_kwargs：传递给 add_documents 的附加关键字参数
+        upsert_kwargs:传递给 add_documents 的附加关键字参数
             `VectorStore` 的方法或 DocumentIndex 的 upsert 方法。
-            例如，您可以使用它来指定自定义向量字段：
+            例如,您可以使用它来指定自定义向量字段:
             upsert_kwargs={"vector_field": "嵌入"}!!! version-added “在 `langchain-core` 0.3.10 中添加”
-    返回：
+    返回:
         索引结果包含有关多少文档的信息
         被添加、更新、删除或跳过。
-    加薪：
-        ValueError：如果清理模式不是“增量”、“完整”或“无”之一
-        ValueError：如果清理模式为增量且 source_id_key 为 None。
-        ValueError：如果 `VectorStore` 没有
+    加薪:
+        ValueError:如果清理模式不是“增量”、“完整”或“无”之一
+        ValueError:如果清理模式为增量且 source_id_key 为 None。
+        ValueError:如果 `VectorStore` 没有
             “delete”和“add_documents”必需的方法。
-        ValueError：如果 source_id_key 不是 None，但不是字符串或可调用。
-        类型错误：如果“vectorstore”不是“VectorStore”或 DocumentIndex。
-        AssertionError：当清理模式为增量时，如果 `source_id` 为 None。
-            （应该是无法访问的代码）。"""
+        ValueError:如果 source_id_key 不是 None,但不是字符串或可调用。
+        类型错误:如果“vectorstore”不是“VectorStore”或 DocumentIndex。
+        AssertionError:当清理模式为增量时,如果 `source_id` 为 None。
+            （应该是无法访问的代码）。
+    """
     # Behavior is deprecated, but we keep it for backwards compatibility.
-    # 中文: 该行为已被弃用，但我们保留它是为了向后兼容。
+    # 中文: 该行为已被弃用,但我们保留它是为了向后兼容。
     # # Warn only once per process.
     # 中文: # 每个进程仅警告一次。
     if key_encoder == "sha1":
@@ -595,7 +611,7 @@ def index(
     destination = vector_store  # Renaming internally for clarity
 
     # If it's a vectorstore, let's check if it has the required methods.
-    # 中文: 如果它是一个向量存储，让我们检查它是否具有所需的方法。
+    # 中文: 如果它是一个向量存储,让我们检查它是否具有所需的方法。
     if isinstance(destination, VectorStore):
         # Check that the Vectorstore has required methods implemented
         # 中文: 检查 Vectorstore 是否已实现所需的方法
@@ -680,7 +696,7 @@ def index(
                 if cleanup == "scoped_full":
                     scoped_full_cleanup_source_ids.add(source_id)
             # Source IDs cannot be None after for loop above.
-            # 中文: 在上面的 for 循环之后，源 ID 不能为 None。
+            # 中文: 在上面的 for 循环之后,源 ID 不能为 None。
             source_ids = cast("Sequence[str]", source_ids)
 
         exists_batch = record_manager.exists(
@@ -734,7 +750,7 @@ def index(
         # And only then update the record store.
         # 中文: 然后才更新记录存储。
         # Update ALL records, even if they already exist since we want to refresh
-        # 中文: 更新所有记录，即使它们已经存在，因为我们要刷新
+        # 中文: 更新所有记录,即使它们已经存在,因为我们要刷新
         # their timestamp.
         # 中文: 他们的时间戳。
         record_manager.update(
@@ -744,14 +760,14 @@ def index(
         )
 
         # If source IDs are provided, we can do the deletion incrementally!
-        # 中文: 如果提供了源 ID，我们可以增量删除！
+        # 中文: 如果提供了源 ID,我们可以增量删除！
         if cleanup == "incremental":
             # Get the uids of the documents that were not returned by the loader.
             # 中文: 获取加载器未返回的文档的 uid。
             # mypy isn't good enough to determine that source IDs cannot be None
             # 中文: mypy 不足以确定源 ID 不能为 None
             # here due to a check that's happening above, so we check again.
-            # 中文: 由于上面发生了检查，所以我们再次检查。
+            # 中文: 由于上面发生了检查,所以我们再次检查。
             for source_id in source_ids:
                 if source_id is None:
                     msg = (
@@ -804,7 +820,8 @@ async def _to_async_iterator(iterator: Iterable[T]) -> AsyncIterator[T]:
     """Convert an iterable to an async iterator.
 
     中文翻译:
-    将可迭代器转换为异步迭代器。"""
+    将可迭代器转换为异步迭代器。
+    """
     for item in iterator:
         yield item
 
@@ -940,90 +957,91 @@ async def aindex(
         TypeError: If `vector_store` is not a `VectorStore` or DocumentIndex.
         AssertionError: If `source_id_key` is None when cleanup mode is
             incremental or `scoped_full` (should be unreachable).
-    
+
 
     中文翻译:
     将异步索引数据从加载器加载到向量存储中。
     索引功能使用管理器来跟踪哪些文档
     都在矢量存储中。
     这使我们能够跟踪哪些文档已更新以及哪些文档已更新
-    文档已被删除，应跳过哪些文档。
-    目前，文档使用哈希值进行索引，用户
+    文档已被删除,应跳过哪些文档。
+    目前,文档使用哈希值进行索引,用户
     无法指定文档的 uid。
     ！！！警告“‘langchain-core’ 0.3.25 中的行为已更改”
         添加了“scoped_full”清理模式。
     ！！！警告
-        * 在完整模式下，加载程序应该返回
-            整个数据集，而不仅仅是数据集的子集。
-            否则，auto_cleanup 将删除不属于它的文档
+        * 在完整模式下,加载程序应该返回
+            整个数据集,而不仅仅是数据集的子集。
+            否则,auto_cleanup 将删除不属于它的文档
             应该。
-        * 在增量模式下，如果文档与特定
-            源id出现在不同的批次中，索引API
+        * 在增量模式下,如果文档与特定
+            源id出现在不同的批次中,索引API
             会做一些多余的工作。这仍然会导致
-            索引的正确结束状态，但不幸的是不是
-            100% 有效。例如，如果给定文档被分成 15 个
-            块，我们使用批量大小 5 对它们进行索引，我们将有 3 个批量
-            全部具有相同的源 ID。一般来说，避免做太多
+            索引的正确结束状态,但不幸的是不是
+            100% 有效。例如,如果给定文档被分成 15 个
+            块,我们使用批量大小 5 对它们进行索引,我们将有 3 个批量
+            全部具有相同的源 ID。一般来说,避免做太多
             冗余工作选择尽可能大的批量大小。
-        * 如果确定合适的批量大小，则适合使用 `scoped_full` 模式
-            具有挑战性，或者如果您的数据加载器无法返回整个数据集
-            一次。此模式会跟踪内存中的源 ID，这应该没问题
-            对于大多数用例。如果您的数据集很大（10M+ 文档），您可能会
+        * 如果确定合适的批量大小,则适合使用 `scoped_full` 模式
+            具有挑战性,或者如果您的数据加载器无法返回整个数据集
+            一次。此模式会跟踪内存中的源 ID,这应该没问题
+            对于大多数用例。如果您的数据集很大（10M+ 文档）,您可能会
             无论如何都需要并行化索引过程。
-    参数：
-        docs_source：要索引的数据加载器或可迭代文档。
-        record_manager：设置时间戳以跟踪哪些文档
+    参数:
+        docs_source:要索引的数据加载器或可迭代文档。
+        record_manager:设置时间戳以跟踪哪些文档
             已更新。
-        vector_store：用于索引文档的“VectorStore”或 DocumentIndex。
-        batch_size：索引时使用的批量大小。
-        cleanup：如何处理文档的清理。
-            - 增量：清理所有尚未更新的文档并且
+        vector_store:用于索引文档的“VectorStore”或 DocumentIndex。
+        batch_size:索引时使用的批量大小。
+        cleanup:如何处理文档的清理。
+            - 增量:清理所有尚未更新的文档并且
                 与索引期间看到的源 ID 关联。
-                在索引过程中不断进行清理，有助于最大限度地减少
+                在索引过程中不断进行清理,有助于最大限度地减少
                 用户看到重复内容的概率。
-            - full：删除加载器未返回的所有文档
+            - full:删除加载器未返回的所有文档
                 在本次索引运行期间。
                 所有文档都建立索引后运行清理。
                 这意味着用户在索引过程中可能会看到重复的内容。
-            -scoped_full：与Full类似，但只删除所有文档
+            -scoped_full:与Full类似,但只删除所有文档
                 尚未更新且关联的
                 在索引过程中看到的源 ID。
-            - 无：不删除任何文档。
-        source_id_key：可选密钥，有助于识别原始来源
+            - 无:不删除任何文档。
+        source_id_key:可选密钥,有助于识别原始来源
             该文件的。
-        cleanup_batch_size：清理文档时使用的批量大小。
-        force_update：强制更新文档，即使它们存在于
-            记录经理。如果您使用更新的嵌入重新索引，则非常有用。
-        key_encoder：用于对文档内容进行哈希处理的哈希算法
+        cleanup_batch_size:清理文档时使用的批量大小。
+        force_update:强制更新文档,即使它们存在于
+            记录经理。如果您使用更新的嵌入重新索引,则非常有用。
+        key_encoder:用于对文档内容进行哈希处理的哈希算法
             元数据。选项包括“blake2b”、“sha256”和“sha512”。
             ！！！ version-added “在 `langchain-core` 0.3.66 中添加”
-        key_encoder：用于对文档进行哈希处理的哈希算法。
-            如果未提供，将使用使用 SHA-1 的默认编码器。
-            SHA-1 不具有抗碰撞性，且攻击者有动机
-            可以制作两个不同的文本，散列到
+        key_encoder:用于对文档进行哈希处理的哈希算法。
+            如果未提供,将使用使用 SHA-1 的默认编码器。
+            SHA-1 不具有抗碰撞性,且攻击者有动机
+            可以制作两个不同的文本,散列到
             相同的缓存键。
             新应用程序应使用替代编码器之一
             或者提供自定义且强大的按键编码器功能来避免这种风险。
-            更改按键编码器时，必须更改
+            更改按键编码器时,必须更改
             索引也可以避免缓存中出现重复的文档。
-        upsert_kwargs：传递给 add_documents 的附加关键字参数
+        upsert_kwargs:传递给 add_documents 的附加关键字参数
             `VectorStore` 的方法或 DocumentIndex 的 upsert 方法。
-            例如，您可以使用它来指定自定义向量字段：
+            例如,您可以使用它来指定自定义向量字段:
             upsert_kwargs={"vector_field": "嵌入"}！！！ version-added “在 `langchain-core` 0.3.10 中添加”
-    返回：
+    返回:
         索引结果包含有关多少文档的信息
         被添加、更新、删除或跳过。
-    加薪：
-        ValueError：如果清理模式不是“增量”、“完整”或“无”之一
-        ValueError：如果清理模式为增量且 source_id_key 为 None。
-        ValueError：如果 `VectorStore` 没有
+    加薪:
+        ValueError:如果清理模式不是“增量”、“完整”或“无”之一
+        ValueError:如果清理模式为增量且 source_id_key 为 None。
+        ValueError:如果 `VectorStore` 没有
             “adelete”和“aadd_documents”必需方法。
-        ValueError：如果 source_id_key 不是 None，但不是字符串或可调用。
-        类型错误：如果“vector_store”不是“VectorStore”或 DocumentIndex。
-        AssertionError：当清理模式为“source_id_key”时，如果“source_id_key”为 None
-            增量或“scoped_full”（应该无法访问）。"""
+        ValueError:如果 source_id_key 不是 None,但不是字符串或可调用。
+        类型错误:如果“vector_store”不是“VectorStore”或 DocumentIndex。
+        AssertionError:当清理模式为“source_id_key”时,如果“source_id_key”为 None
+            增量或“scoped_full”（应该无法访问）。
+    """
     # Behavior is deprecated, but we keep it for backwards compatibility.
-    # 中文: 该行为已被弃用，但我们保留它是为了向后兼容。
+    # 中文: 该行为已被弃用,但我们保留它是为了向后兼容。
     # # Warn only once per process.
     # 中文: # 每个进程仅警告一次。
     if key_encoder == "sha1":
@@ -1045,7 +1063,7 @@ async def aindex(
     destination = vector_store  # Renaming internally for clarity
 
     # If it's a vectorstore, let's check if it has the required methods.
-    # 中文: 如果它是一个向量存储，让我们检查它是否具有所需的方法。
+    # 中文: 如果它是一个向量存储,让我们检查它是否具有所需的方法。
     if isinstance(destination, VectorStore):
         # Check that the Vectorstore has required methods implemented
         # 中文: 检查 Vectorstore 是否已实现所需的方法
@@ -1090,7 +1108,7 @@ async def aindex(
             # * The default implementation of lazy_load raises NotImplementedError.
             # 中文: *lazy_load 的默认实现会引发 NotImplementedError。
             # In such a case, we use the load method and convert it to an async
-            # 中文: 在这种情况下，我们使用 load 方法并将其转换为异步方法
+            # 中文: 在这种情况下,我们使用 load 方法并将其转换为异步方法
             # iterator.
             # 中文: 迭代器。
             async_doc_iterator = _to_async_iterator(docs_source.load())
@@ -1133,7 +1151,7 @@ async def aindex(
 
         if cleanup in {"incremental", "scoped_full"}:
             # If the cleanup mode is incremental, source IDs are required.
-            # 中文: 如果清理模式是增量的，则需要源ID。
+            # 中文: 如果清理模式是增量的,则需要源ID。
             for source_id, hashed_doc in zip(source_ids, hashed_docs, strict=False):
                 if source_id is None:
                     msg = (
@@ -1147,7 +1165,7 @@ async def aindex(
                 if cleanup == "scoped_full":
                     scoped_full_cleanup_source_ids.add(source_id)
             # Source IDs cannot be None after for loop above.
-            # 中文: 在上面的 for 循环之后，源 ID 不能为 None。
+            # 中文: 在上面的 for 循环之后,源 ID 不能为 None。
             source_ids = cast("Sequence[str]", source_ids)
 
         exists_batch = await record_manager.aexists(
@@ -1200,7 +1218,7 @@ async def aindex(
         # And only then update the record store.
         # 中文: 然后才更新记录存储。
         # Update ALL records, even if they already exist since we want to refresh
-        # 中文: 更新所有记录，即使它们已经存在，因为我们要刷新
+        # 中文: 更新所有记录,即使它们已经存在,因为我们要刷新
         # their timestamp.
         # 中文: 他们的时间戳。
         await record_manager.aupdate(
@@ -1210,7 +1228,7 @@ async def aindex(
         )
 
         # If source IDs are provided, we can do the deletion incrementally!
-        # 中文: 如果提供了源 ID，我们可以增量删除！
+        # 中文: 如果提供了源 ID,我们可以增量删除！
 
         if cleanup == "incremental":
             # Get the uids of the documents that were not returned by the loader.
@@ -1219,7 +1237,7 @@ async def aindex(
             # mypy isn't good enough to determine that source IDs cannot be None
             # 中文: mypy 不足以确定源 ID 不能为 None
             # here due to a check that's happening above, so we check again.
-            # 中文: 由于上面发生了检查，所以我们再次检查。
+            # 中文: 由于上面发生了检查,所以我们再次检查。
             for source_id in source_ids:
                 if source_id is None:
                     msg = (

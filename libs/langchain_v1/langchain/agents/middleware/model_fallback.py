@@ -18,7 +18,7 @@
 >>> from langchain.agents.middleware import ModelFallbackMiddleware
 >>>
 >>> fallback = ModelFallbackMiddleware(
-...     "openai:gpt-4o-mini",      # 第一个备用
+...     "openai:gpt-4o-mini",  # 第一个备用
 ...     "anthropic:claude-sonnet-4-5-20250929",  # 第二个备用
 ... )
 >>>
@@ -27,7 +27,7 @@
 ...     middleware=[fallback],
 ... )
 >>>
->>> # 如果主模型失败，依次尝试 gpt-4o-mini, claude-sonnet
+>>> # 如果主模型失败,依次尝试 gpt-4o-mini, claude-sonnet
 >>> result = agent.invoke({"messages": [...]})
 """
 
@@ -71,16 +71,16 @@ class ModelFallbackMiddleware(AgentMiddleware):
         )
 
         # If primary fails: tries gpt-4o-mini, then claude-sonnet-4-5-20250929
-        # 中文: 如果主要失败：尝试 gpt-4o-mini，然后尝试 claude-sonnet-4-5-20250929
+        # 中文: 如果主要失败:尝试 gpt-4o-mini,然后尝试 claude-sonnet-4-5-20250929
         result = await agent.invoke({"messages": [HumanMessage("Hello")]})
         ```
-    
+
 
     中文翻译:
     出现错误时自动回退到替代模型。
-    按顺序使用替代模型重试失败的模型调用，直到
+    按顺序使用替代模型重试失败的模型调用,直到
     成功或所有模型都用尽。在`create_agent`中指定的主要模型。
-    示例：
+    示例:
         ````蟒蛇
         从 langchain.agents.middleware.model_fallback 导入 ModelFallbackMiddleware
         从 langchain.agents 导入 create_agent
@@ -92,9 +92,10 @@ class ModelFallbackMiddleware(AgentMiddleware):
             model="openai:gpt-4o", # 主要模型
             中间件=[后备],
         ）
-        # 如果主节点失败：尝试 gpt-4o-mini，然后是 claude-sonnet-4-5-20250929
+        # 如果主节点失败:尝试 gpt-4o-mini,然后是 claude-sonnet-4-5-20250929
         结果=等待agent.invoke({"messages": [HumanMessage("Hello")]})
-        ````"""
+        ````
+    """
 
     def __init__(
         self,
@@ -106,13 +107,14 @@ class ModelFallbackMiddleware(AgentMiddleware):
         Args:
             first_model: First fallback model (string name or instance).
             *additional_models: Additional fallbacks in order.
-        
+
 
         中文翻译:
         初始化模型后备中间件。
-        参数：
-            first_model：第一个后备模型（字符串名称或实例）。
-            *additional_models：按顺序附加后备。"""
+        参数:
+            first_model:第一个后备模型（字符串名称或实例）。
+            *additional_models:按顺序附加后备。
+        """
         super().__init__()
 
         # Initialize all fallback models
@@ -141,17 +143,18 @@ class ModelFallbackMiddleware(AgentMiddleware):
 
         Raises:
             Exception: If all models fail, re-raises last exception.
-        
+
 
         中文翻译:
         在出现错误时按顺序尝试后备模型。
-        参数：
-            请求：初始模型请求。
-            handler：执行模型的回调。
-        返回：
+        参数:
+            请求:初始模型请求。
+            handler:执行模型的回调。
+        返回:
             来自成功模型调用的 AIMessage。
-        加薪：
-            异常：如果所有模型都失败，则重新引发最后一个异常。"""
+        加薪:
+            异常:如果所有模型都失败,则重新引发最后一个异常。
+        """
         # Try primary model first
         # 中文: 首先尝试主要模型
         last_exception: Exception
@@ -187,17 +190,18 @@ class ModelFallbackMiddleware(AgentMiddleware):
 
         Raises:
             Exception: If all models fail, re-raises last exception.
-        
+
 
         中文翻译:
         在出现错误时按顺序尝试回退模型（异步版本）。
-        参数：
-            请求：初始模型请求。
-            handler：执行模型的异步回调。
-        返回：
+        参数:
+            请求:初始模型请求。
+            handler:执行模型的异步回调。
+        返回:
             来自成功模型调用的 AIMessage。
-        加薪：
-            异常：如果所有模型都失败，则重新引发最后一个异常。"""
+        加薪:
+            异常:如果所有模型都失败,则重新引发最后一个异常。
+        """
         # Try primary model first
         # 中文: 首先尝试主要模型
         last_exception: Exception

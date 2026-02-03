@@ -1,10 +1,10 @@
 """上下文编辑中间件模块。
 
-本模块提供对话上下文的自动修剪功能，当 token 数量超过阈值时
+本模块提供对话上下文的自动修剪功能,当 token 数量超过阈值时
 清除旧的工具调用结果以控制上下文长度。
 
-此实现模仿了 Anthropic 的上下文编辑功能：当对话超过配置的 token
-阈值时，自动清除较早的工具调用结果。
+此实现模仿了 Anthropic 的上下文编辑功能:当对话超过配置的 token
+阈值时,自动清除较早的工具调用结果。
 
 核心类:
 --------
@@ -62,7 +62,8 @@ class ContextEdit(Protocol):
     """Protocol describing a context editing strategy.
 
     中文翻译:
-    描述上下文编辑策略的协议。"""
+    描述上下文编辑策略的协议。
+    """
 
     def apply(
         self,
@@ -73,7 +74,8 @@ class ContextEdit(Protocol):
         """Apply an edit to the message list in place.
 
         中文翻译:
-        将编辑应用于适当的消息列表。"""
+        将编辑应用于适当的消息列表。
+        """
         ...
 
 
@@ -82,7 +84,8 @@ class ClearToolUsesEdit(ContextEdit):
     """Configuration for clearing tool outputs when token limits are exceeded.
 
     中文翻译:
-    用于在超出令牌限制时清除工具输出的配置。"""
+    用于在超出令牌限制时清除工具输出的配置。
+    """
 
     trigger: int = 100_000
     """Token count that triggers the edit.
@@ -129,7 +132,8 @@ class ClearToolUsesEdit(ContextEdit):
         """Apply the clear-tool-uses strategy.
 
         中文翻译:
-        应用明确工具使用策略。"""
+        应用明确工具使用策略。
+        """
         tokens = count_tokens(messages)
 
         if tokens <= self.trigger:
@@ -239,14 +243,15 @@ class ContextEditingMiddleware(AgentMiddleware):
 
     Currently the `ClearToolUsesEdit` strategy is supported, aligning with Anthropic's
     `clear_tool_uses_20250919` behavior [(read more)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool).
-    
+
 
     中文翻译:
     自动修剪工具结果以管理上下文大小。
-    当输入令牌总数超过时，中间件将应用一系列编辑
+    当输入令牌总数超过时,中间件将应用一系列编辑
     配置的阈值。
-    目前支持“ClearToolUsesEdit”策略，与 Anthropic 的策略保持一致
-    `clear_tool_uses_20250919` 行为 [(阅读更多)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)。"""
+    目前支持“ClearToolUsesEdit”策略,与 Anthropic 的策略保持一致
+    `clear_tool_uses_20250919` 行为 [(阅读更多)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)。
+    """
 
     edits: list[ContextEdit]
     token_count_method: Literal["approximate", "model"]
@@ -266,16 +271,17 @@ class ContextEditingMiddleware(AgentMiddleware):
             token_count_method: Whether to use approximate token counting
                 (faster, less accurate) or exact counting implemented by the
                 chat model (potentially slower, more accurate).
-        
+
 
         中文翻译:
         初始化上下文编辑中间件的实例。
-        参数：
-            编辑：要应用的编辑策略的顺序。
+        参数:
+            编辑:要应用的编辑策略的顺序。
                 默认为单个“ClearToolUsesEdit”镜像 Anthropic 默认值。
-            token_count_method：是否使用近似令牌计数
-                （更快，不太准确）或由
-                聊天模型（可能更慢，更准确）。"""
+            token_count_method:是否使用近似令牌计数
+                （更快,不太准确）或由
+                聊天模型（可能更慢,更准确）。
+        """
         super().__init__()
         self.edits = list(edits or (ClearToolUsesEdit(),))
         self.token_count_method = token_count_method
@@ -288,7 +294,8 @@ class ContextEditingMiddleware(AgentMiddleware):
         """Apply context edits before invoking the model via handler.
 
         中文翻译:
-        在通过处理程序调用模型之前应用上下文编辑。"""
+        在通过处理程序调用模型之前应用上下文编辑。
+        """
         if not request.messages:
             return handler(request)
 
@@ -319,7 +326,8 @@ class ContextEditingMiddleware(AgentMiddleware):
         """Apply context edits before invoking the model via handler (async version).
 
         中文翻译:
-        在通过处理程序（异步版本）调用模型之前应用上下文编辑。"""
+        在通过处理程序（异步版本）调用模型之前应用上下文编辑。
+        """
         if not request.messages:
             return await handler(request)
 

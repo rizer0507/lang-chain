@@ -1,7 +1,8 @@
 """Derivations of standard content blocks from OpenAI content.
 
 中文翻译:
-来自 OpenAI 内容的标准内容块的派生。"""
+来自 OpenAI 内容的标准内容块的派生。
+"""
 
 from __future__ import annotations
 
@@ -33,17 +34,18 @@ def convert_to_openai_image_block(block: dict[str, Any]) -> dict:
 
     Returns:
         The formatted image content block.
-    
+
 
     中文翻译:
     将“ImageContentBlock”转换为 OpenAI 聊天完成所需的格式。
-    参数：
-        block：要转换的图像内容块。
-    加薪：
-        ValueError：如果缺少所需的键。
-        ValueError：如果源类型不受支持。
-    返回：
-        格式化的图像内容块。"""
+    参数:
+        block:要转换的图像内容块。
+    加薪:
+        ValueError:如果缺少所需的键。
+        ValueError:如果源类型不受支持。
+    返回:
+        格式化的图像内容块。
+    """
     if "url" in block:
         return {
             "type": "image_url",
@@ -86,21 +88,22 @@ def convert_to_openai_data_block(
 
     Returns:
         The formatted content block.
-    
+
 
     中文翻译:
     将标准数据内容块格式化为 OpenAI 期望的格式。
     “标准数据内容区块”可以包含旧式LangChain v0区块
     （URLContentBlock、Base64ContentBlock、IDContentBlock）或新的。
-    参数：
-        block：要转换的内容块。
-        api：目标 OpenAI API。 “聊天/完成”或“回复”。
-    加薪：
-        ValueError：如果缺少所需的键。
-        ValueError：如果文件 URL 与聊天完成 API 一起使用。
-        ValueError：如果块类型不受支持。
-    返回：
-        格式化的内容块。"""
+    参数:
+        block:要转换的内容块。
+        api:目标 OpenAI API。 “聊天/完成”或“回复”。
+    加薪:
+        ValueError:如果缺少所需的键。
+        ValueError:如果文件 URL 与聊天完成 API 一起使用。
+        ValueError:如果块类型不受支持。
+    返回:
+        格式化的内容块。
+    """
     if block["type"] == "image":
         chat_completions_block = convert_to_openai_image_block(block)
         if api == "responses":
@@ -187,7 +190,8 @@ def _convert_to_v1_from_chat_completions(
     """Mutate a Chat Completions message to v1 format.
 
     中文翻译:
-    将聊天完成消息更改为 v1 格式。"""
+    将聊天完成消息更改为 v1 格式。
+    """
     content_blocks: list[types.ContentBlock] = []
     if isinstance(message.content, str):
         if message.content:
@@ -225,19 +229,20 @@ def _convert_to_v1_from_chat_completions_input(
 
     Returns:
         Updated list with OpenAI blocks converted to v1 format.
-    
+
 
     中文翻译:
     将 OpenAI 聊天完成格式块转换为 v1 格式。
-    在 `content_blocks` 解析过程中，我们包装未被识别为 v1 的块
-    块作为“非标准”块，原始块存储在“值”中
+    在 `content_blocks` 解析过程中,我们包装未被识别为 v1 的块
+    块作为“非标准”块,原始块存储在“值”中
     场。该函数尝试解压这些块并转换任何块
     可能是 v1 ContentBlocks 的 OpenAI 格式。
-    如果转换失败，该块将保留为“non_standard”块。
-    参数：
-        content：要处理的内容块列表。
-    返回：
-        更新了 OpenAI 块转换为 v1 格式的列表。"""
+    如果转换失败,该块将保留为“non_standard”块。
+    参数:
+        content:要处理的内容块列表。
+    返回:
+        更新了 OpenAI 块转换为 v1 格式的列表。
+    """
     from langchain_core.messages import content as types  # noqa: PLC0415
 
     converted_blocks = []
@@ -255,7 +260,7 @@ def _convert_to_v1_from_chat_completions_input(
         } and is_openai_data_block(block):
             converted_block = _convert_openai_format_to_data_block(block)
             # If conversion succeeded, use it; otherwise keep as non_standard
-            # 中文: 如果转换成功，则使用；否则保持为non_standard
+            # 中文: 如果转换成功,则使用；否则保持为non_standard
             if (
                 isinstance(converted_block, dict)
                 and converted_block.get("type") in types.KNOWN_BLOCK_TYPES
@@ -277,7 +282,8 @@ def _convert_to_v1_from_chat_completions_chunk(
     """Mutate a Chat Completions chunk to v1 format.
 
     中文翻译:
-    将聊天完成块更改为 v1 格式。"""
+    将聊天完成块更改为 v1 格式。
+    """
     content_blocks: list[types.ContentBlock] = []
     if isinstance(chunk.content, str):
         if chunk.content:
@@ -315,7 +321,8 @@ def _convert_from_v1_to_chat_completions(message: AIMessage) -> AIMessage:
     """Convert a v1 message to the Chat Completions format.
 
     中文翻译:
-    将 v1 消息转换为聊天完成格式。"""
+    将 v1 消息转换为聊天完成格式。
+    """
     if isinstance(message.content, list):
         new_content: list = []
         for block in message.content:
@@ -345,7 +352,8 @@ def _convert_from_v03_ai_message(message: AIMessage) -> AIMessage:
     """Convert v0 AIMessage into `output_version="responses/v1"` format.
 
     中文翻译:
-    将 v0 AIMessage 转换为 `output_version="responses/v1"` 格式。"""
+    将 v0 AIMessage 转换为 `output_version="responses/v1"` 格式。
+    """
     from langchain_core.messages import AIMessageChunk  # noqa: PLC0415
 
     # Only update ChatOpenAI v0.3 AIMessages
@@ -386,7 +394,7 @@ def _convert_from_v03_ai_message(message: AIMessage) -> AIMessage:
         "mcp_list_tools",
         "mcp_approval_request",
         # N. B. "web_search_call" and "file_search_call" were not passed back in
-        # 中文: 注意：“web_search_call”和“file_search_call”没有传回
+        # 中文: 注意:“web_search_call”和“file_search_call”没有传回
         # in v0.3
         # 中文: 在 v0.3 中
     ]
@@ -507,17 +515,18 @@ def _convert_openai_format_to_data_block(
     - Audio -> `AudioContentBlock`
     - File -> `FileContentBlock`
 
-    
+
 
     中文翻译:
     将 OpenAI 图像/音频/文件内容块转换为相应的 v1 多模态块。
     我们期望传入的区块被验证为在 OpenAI 聊天完成中
     格式。
-    如果解析失败，则原封不动地通过块。
-    映射（聊天完成到 LangChain v1）：
+    如果解析失败,则原封不动地通过块。
+    映射（聊天完成到 LangChain v1）:
     - 图像 -> `ImageContentBlock`
     - 音频 -> `AudioContentBlock`
-    - 文件 -> `FileContentBlock`"""
+    - 文件 -> `FileContentBlock`
+    """
 
     # Extract extra keys to put them in `extras`
     # 中文: 提取额外的密钥并将其放入“extras”中
@@ -525,7 +534,8 @@ def _convert_openai_format_to_data_block(
         """Extract unknown keys from block to preserve as extras.
 
         中文翻译:
-        从块中提取未知密钥以保存为额外内容。"""
+        从块中提取未知密钥以保存为额外内容。
+        """
         return {k: v for k, v in block_dict.items() if k not in known_keys}
 
     # base64-style image block
@@ -552,7 +562,7 @@ def _convert_openai_format_to_data_block(
 
         return types.create_image_block(
             # Even though this is labeled as `url`, it can be base64-encoded
-            # 中文: 即使它被标记为“url”，它也可以进行 base64 编码
+            # 中文: 即使它被标记为“url”,它也可以进行 base64 编码
             base64=parsed["data"],
             mime_type=parsed["mime_type"],
             **all_extras,
@@ -584,7 +594,7 @@ def _convert_openai_format_to_data_block(
     # base64-style audio block
     # 中文: Base64 风格的音频块
     # audio is only represented via raw data, no url or ID option
-    # 中文: 音频仅通过原始数据表示，没有 url 或 ID 选项
+    # 中文: 音频仅通过原始数据表示,没有 url 或 ID 选项
     if block["type"] == "input_audio":
         known_keys = {"type", "input_audio"}
         extras = _extract_extras(block, known_keys)
@@ -729,7 +739,7 @@ def _explode_reasoning(block: dict[str, Any]) -> Iterable[types.ReasoningContent
         return
 
     # Common part for every exploded line, except 'summary'
-    # 中文: 除“摘要”外，每个分解行的公共部分
+    # 中文: 除“摘要”外,每个分解行的公共部分
     common = {k: v for k, v in block.items() if k in known_fields}
 
     # Optional keys that must appear only in the first exploded item
@@ -753,7 +763,8 @@ def _convert_to_v1_from_responses(message: AIMessage) -> list[types.ContentBlock
     """Convert a Responses message to v1 format.
 
     中文翻译:
-    将响应消息转换为 v1 格式。"""
+    将响应消息转换为 v1 格式。
+    """
 
     def _iter_blocks() -> Iterable[types.ContentBlock]:
         for raw_block in message.content:
@@ -862,7 +873,7 @@ def _convert_to_v1_from_responses(message: AIMessage) -> list[types.ContentBlock
                 yield cast("types.ServerToolCall", web_search_call)
 
                 # If .content already has web_search_result, don't add
-                # 中文: 如果 .content 已经有 web_search_result，则不要添加
+                # 中文: 如果 .content 已经有 web_search_result,则不要添加
                 if not any(
                     isinstance(other_block, dict)
                     and other_block.get("type") == "web_search_result"
@@ -1104,14 +1115,15 @@ def translate_content(message: AIMessage) -> list[types.ContentBlock]:
 
     Returns:
         The derived content blocks.
-    
+
 
     中文翻译:
     从包含 OpenAI 内容的消息中派生标准内容块。
-    参数：
-        message：要翻译的消息。
-    返回：
-        派生的内容块。"""
+    参数:
+        message:要翻译的消息。
+    返回:
+        派生的内容块。
+    """
     if isinstance(message.content, str):
         return _convert_to_v1_from_chat_completions(message)
     message = _convert_from_v03_ai_message(message)
@@ -1126,14 +1138,15 @@ def translate_content_chunk(message: AIMessageChunk) -> list[types.ContentBlock]
 
     Returns:
         The derived content blocks.
-    
+
 
     中文翻译:
     从包含 OpenAI 内容的消息块中派生标准内容块。
-    参数：
-        message：要翻译的消息块。
-    返回：
-        派生的内容块。"""
+    参数:
+        message:要翻译的消息块。
+    返回:
+        派生的内容块。
+    """
     if isinstance(message.content, str):
         return _convert_to_v1_from_chat_completions_chunk(message)
     message = _convert_from_v03_ai_message(message)  # type: ignore[assignment]
@@ -1144,11 +1157,12 @@ def _register_openai_translator() -> None:
     """Register the OpenAI translator with the central registry.
 
     Run automatically when the module is imported.
-    
+
 
     中文翻译:
     向中央注册表注册 OpenAI 翻译器。
-    导入模块时自动运行。"""
+    导入模块时自动运行。
+    """
     from langchain_core.messages.block_translators import (  # noqa: PLC0415
         register_translator,
     )

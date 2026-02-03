@@ -26,16 +26,17 @@ def test_tool_invocation_error_excludes_injected_state() -> None:
     the LLM receives relevant context to correct its mistakes, without being
     distracted by system-injected parameters it has no control over.
     This test uses create_agent to ensure the behavior works in a full agent context.
-    
+
 
     中文翻译:
     测试工具调用错误仅包含 LLM 可控参数。
     当工具具有 InjectedState 参数并且 LLM 做出错误的
-    调用（例如，缺少必需的参数），错误消息应该只
+    调用（例如,缺少必需的参数）,错误消息应该只
     包含 LLM 控制的工具调用的参数。这确保了
-    法学硕士收到相关背景信息以纠正其错误，而无需
+    法学硕士收到相关背景信息以纠正其错误,而无需
     被它无法控制的系统注入参数分散了注意力。
-    此测试使用 create_agent 来确保该行为在完整的代理上下文中运行。"""
+    此测试使用 create_agent 来确保该行为在完整的代理上下文中运行。
+    """
 
     # Define a custom state schema with injected data
     # 中文: 使用注入的数据定义自定义状态模式
@@ -50,11 +51,12 @@ def test_tool_invocation_error_excludes_injected_state() -> None:
         """Tool that uses injected state.
 
         中文翻译:
-        使用注入状态的工具。"""
+        使用注入状态的工具。
+        """
         return f"some_val: {some_val}"
 
     # Create a fake model that makes an incorrect tool call (missing 'some_val')
-    # 中文: 创建一个虚假模型，该模型进行不正确的工具调用（缺少“some_val”）
+    # 中文: 创建一个虚假模型,该模型进行不正确的工具调用（缺少“some_val”）
     # Then returns no tool calls on the second iteration to end the loop
     # 中文: 然后在第二次迭代时不返回任何工具调用来结束循环
     model = FakeToolCallingModel(
@@ -112,13 +114,14 @@ async def test_tool_invocation_error_excludes_injected_state_async() -> None:
     This test verifies that the async execution path (_execute_tool_async and _arun_one)
     properly filters validation errors to exclude system-injected arguments, ensuring
     the LLM receives only relevant context for correction.
-    
+
 
     中文翻译:
     测试异步工具调用错误是否仅包含 LLM 可控参数。
     此测试验证异步执行路径（_execute_tool_async 和 _arun_one）
-    正确过滤验证错误以排除系统注入的参数，确保
-    法学硕士仅收到相关上下文以供纠正。"""
+    正确过滤验证错误以排除系统注入的参数,确保
+    法学硕士仅收到相关上下文以供纠正。
+    """
 
     # Define a custom state schema
     # 中文: 定义自定义状态模式
@@ -134,11 +137,12 @@ async def test_tool_invocation_error_excludes_injected_state_async() -> None:
         """Async tool that uses injected state.
 
         中文翻译:
-        使用注入状态的异步工具。"""
+        使用注入状态的异步工具。
+        """
         return f"query: {query}, max_results: {max_results}"
 
     # Create a fake model that makes an incorrect tool call
-    # 中文: 创建一个虚假模型，导致错误的工具调用
+    # 中文: 创建一个虚假模型,导致错误的工具调用
     # - query has wrong type (int instead of str)
     # 中文: - 查询的类型错误（int 而不是 str）
     # - max_results is missing
@@ -200,7 +204,7 @@ async def test_tool_invocation_error_excludes_injected_state_async() -> None:
     # Verify only LLM-controlled parameters are in the error list
     # 中文: 验证错误列表中仅包含 LLM 控制的参数
     # Should see "query" and "max_results" errors, but not "state"
-    # 中文: 应该看到“query”和“max_results”错误，但看不到“state”
+    # 中文: 应该看到“query”和“max_results”错误,但看不到“state”
     lines = content.split("\n")
     error_lines = [line.strip() for line in lines if line.strip()]
     # Find lines that look like field names (single words at start of line)
@@ -235,17 +239,18 @@ async def test_create_agent_error_content_with_multiple_params() -> None:
     3. Does NOT contain values from system-injected parameters
     4. Properly formats the validation errors for LLM correction
     This ensures the LLM receives focused, actionable feedback.
-    
+
 
     中文翻译:
     测试错误消息仅包含 LLM 控制的参数错误。
     使用 create_agent 来验证当一个工具同时具有 LLM 控制时
-    并且系统注入的参数接收到无效参数，错误消息：
+    并且系统注入的参数接收到无效参数,错误消息:
     1.包含LLM控制的参数错误的详细信息（查询、限制）
     2. 不包含系统注入的参数名称（状态、存储、运行时）
     3. 不包含系统注入参数的值
     4. 正确格式化 LLM 更正的验证错误
-    这确保了法学硕士收到有针对性的、可操作的反馈。"""
+    这确保了法学硕士收到有针对性的、可操作的反馈。
+    """
 
     class TestState(AgentState):
         user_id: str
@@ -268,23 +273,24 @@ async def test_create_agent_error_content_with_multiple_params() -> None:
             state: The graph state (injected).
             store: The persistent store (injected).
             runtime: The tool runtime context (injected).
-        
+
 
         中文翻译:
         具有多个注入和非注入参数的复杂工具。
-        参数：
-            查询：搜索查询字符串。
-            limit：返回结果的最大数量。
-            state：图状态（注入）。
-            store：持久存储（注入）。
-            运行时：工具运行时上下文（注入）。"""
+        参数:
+            查询:搜索查询字符串。
+            limit:返回结果的最大数量。
+            state:图状态（注入）。
+            store:持久存储（注入）。
+            运行时:工具运行时上下文（注入）。
+        """
         # Access injected params to verify they work in normal execution
         # 中文: 访问注入的参数以验证它们在正常执行中工作
         user = state.get("user_id", "unknown")
         return f"Results for '{query}' (limit={limit}, user={user})"
 
     # Create a model that makes an incorrect tool call with multiple errors:
-    # 中文: 创建一个模型，该模型会进行不正确的工具调用并出现多个错误：
+    # 中文: 创建一个模型,该模型会进行不正确的工具调用并出现多个错误:
     # - query is wrong type (int instead of str)
     # 中文: - 查询类型错误（int 而不是 str）
     # - limit is missing
@@ -311,7 +317,7 @@ async def test_create_agent_error_content_with_multiple_params() -> None:
     # Create an agent with the complex tool and custom state
     # 中文: 使用复杂的工具和自定义状态创建代理
     # Need to provide a store since the tool uses InjectedStore
-    # 中文: 需要提供一个商店，因为该工具使用 InjectedStore
+    # 中文: 需要提供一个商店,因为该工具使用 InjectedStore
     agent = create_agent(
         model=model,
         tools=[complex_tool],
@@ -354,7 +360,7 @@ async def test_create_agent_error_content_with_multiple_params() -> None:
     # Verify NO system-injected parameter names appear in error
     # 中文: 验证系统注入的参数名称是否出现错误
     # These are not controlled by the LLM and should be excluded
-    # 中文: 这些不受法学硕士控制，应排除在外
+    # 中文: 这些不受法学硕士控制,应排除在外
     assert "state" not in content.lower(), "Error should NOT mention 'state' (system-injected)"
     assert "store" not in content.lower(), "Error should NOT mention 'store' (system-injected)"
     assert "runtime" not in content.lower(), "Error should NOT mention 'runtime' (system-injected)"
@@ -362,7 +368,7 @@ async def test_create_agent_error_content_with_multiple_params() -> None:
     # Verify NO values from system-injected parameters appear in error
     # 中文: 验证系统注入参数中的值是否出现错误
     # The LLM doesn't control these, so they shouldn't distract from the actual issues
-    # 中文: 法学硕士不控制这些，所以它们不应该分散对实际问题的注意力
+    # 中文: 法学硕士不控制这些,所以它们不应该分散对实际问题的注意力
     assert "user_12345" not in content, "Error should NOT contain user_id value (from state)"
     assert "sk-secret-key" not in content, "Error should NOT contain api_key value (from state)"
     assert "secret_session_token" not in content, (
@@ -389,13 +395,14 @@ async def test_create_agent_error_only_model_controllable_params() -> None:
     Focused test ensuring that validation errors for LLM-controlled parameters
     are clearly reported, while system-injected parameters remain completely
     absent from error messages. This provides focused feedback to the LLM.
-    
+
 
     中文翻译:
     测试错误仅包括 LLM 可控参数问题。
     集中测试确保LLM控制参数的验证错误
-    被清楚地报告，而系统注入的参数完全保留
-    错误消息中不存在。这为法学硕士提供了集中的反馈。"""
+    被清楚地报告,而系统注入的参数完全保留
+    错误消息中不存在。这为法学硕士提供了集中的反馈。
+    """
 
     class StateWithSecrets(AgentState):
         password: str  # Example of data not controlled by LLM
@@ -412,14 +419,15 @@ async def test_create_agent_error_only_model_controllable_params() -> None:
             username: The username (3-20 chars).
             email: The email address.
             state: State with password (system-injected).
-        
+
 
         中文翻译:
         验证用户凭据的工具。
-        参数：
-            用户名：用户名（3-20 个字符）。
-            电子邮件：电子邮件地址。
-            state：带有密码的状态（系统注入）。"""
+        参数:
+            用户名:用户名（3-20 个字符）。
+            电子邮件:电子邮件地址。
+            state:带有密码的状态（系统注入）。
+        """
         return f"Validated {username} with email {email}"
 
     # LLM provides invalid username (too short) and invalid email
@@ -460,7 +468,7 @@ async def test_create_agent_error_only_model_controllable_params() -> None:
     # The error should mention LLM-controlled parameters
     # 中文: 错误应该提到LLM控制的参数
     # Note: Pydantic's default validation may or may not catch format issues,
-    # 中文: 注意：Pydantic 的默认验证可能会也可能不会捕获格式问题，
+    # 中文: 注意:Pydantic 的默认验证可能会也可能不会捕获格式问题,
     # but the parameters themselves should be present in error messages
     # 中文: 但参数本身应该出现在错误消息中
     assert "username" in content.lower() or "email" in content.lower(), (
@@ -468,9 +476,9 @@ async def test_create_agent_error_only_model_controllable_params() -> None:
     )
 
     # Password is system-injected and should not appear
-    # 中文: 密码是系统注入的，不应出现
+    # 中文: 密码是系统注入的,不应出现
     # The LLM doesn't control it, so it shouldn't distract from the actual errors
-    # 中文: LLM 无法控制它，因此它不应该分散对实际错误的注意力
+    # 中文: LLM 无法控制它,因此它不应该分散对实际错误的注意力
     assert "password" not in content.lower(), (
         "Error should NOT mention 'password' (system-injected parameter)"
     )

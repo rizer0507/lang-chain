@@ -1,10 +1,10 @@
 """管理聊天消息历史的 Runnable 模块。
 
-本模块提供 `RunnableWithMessageHistory`，用于自动管理对话历史。
+本模块提供 `RunnableWithMessageHistory`,用于自动管理对话历史。
 
 核心功能:
 ---------
-自动读取、更新和持久化聊天消息历史，使 LLM 能够记住之前的对话内容。
+自动读取、更新和持久化聊天消息历史,使 LLM 能够记住之前的对话内容。
 
 常用场景:
 ---------
@@ -40,8 +40,7 @@
 >>>
 >>> # 调用时指定 session_id
 >>> with_history.invoke(
-...     {"question": "你好！"},
-...     config={"configurable": {"session_id": "user-123"}}
+...     {"question": "你好！"}, config={"configurable": {"session_id": "user-123"}}
 ... )
 """
 
@@ -97,7 +96,7 @@ class RunnableWithMessageHistory(RunnableBindingBase):  # type: ignore[no-redef]
     调用要求:
     ---------
     必须在调用时提供包含会话工厂参数的配置。
-    默认情况下，需要一个名为 `session_id` 的字符串参数。
+    默认情况下,需要一个名为 `session_id` 的字符串参数。
 
     调用示例:
         `with_history.invoke(..., config={"configurable": {"session_id": "bar"}})`
@@ -133,11 +132,13 @@ class RunnableWithMessageHistory(RunnableBindingBase):  # type: ignore[no-redef]
         from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
         from langchain_core.runnables.history import RunnableWithMessageHistory
 
-        prompt = ChatPromptTemplate.from_messages([
-            ("system", "你是一个擅长{ability}的助手"),
-            MessagesPlaceholder(variable_name="history"),
-            ("human", "{question}"),
-        ])
+        prompt = ChatPromptTemplate.from_messages(
+            [
+                ("system", "你是一个擅长{ability}的助手"),
+                MessagesPlaceholder(variable_name="history"),
+                ("human", "{question}"),
+            ]
+        )
 
         chain = prompt | ChatAnthropic(model="claude-3-haiku")
 
@@ -161,6 +162,7 @@ class RunnableWithMessageHistory(RunnableBindingBase):  # type: ignore[no-redef]
             if key not in store:
                 store[key] = InMemoryHistory()
             return store[key]
+
 
         with_message_history = RunnableWithMessageHistory(
             chain,

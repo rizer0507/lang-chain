@@ -1,7 +1,8 @@
 """**Embeddings** interface.
 
 中文翻译:
-**嵌入**接口。"""
+**嵌入**接口。
+"""
 
 from abc import ABC, abstractmethod
 
@@ -34,7 +35,7 @@ class Embeddings(ABC):
     By default, the asynchronous methods are implemented using the synchronous methods;
     however, implementations may choose to override the asynchronous methods with
     an async native implementation for performance reasons.
-    
+
 
     中文翻译:
     嵌入模型的接口。
@@ -46,15 +47,16 @@ class Embeddings(ABC):
     在这个空间中测量的“距离”取决于具体的嵌入模型。
     该抽象包含一个用于嵌入文档列表的方法和一个方法
     用于嵌入查询文本。查询文本的嵌入预计是单个
-    向量，而文档列表的嵌入预计是一个列表
+    向量,而文档列表的嵌入预计是一个列表
     向量。
-    通常查询嵌入与文档嵌入相同，但是
+    通常查询嵌入与文档嵌入相同,但是
     抽象允许独立地处理它们。
-    除了同步方法外，该接口还提供异步方法
+    除了同步方法外,该接口还提供异步方法
     方法的版本。
-    默认情况下，异步方法是使用同步方法实现的；
-    然而，实现可以选择用以下方式覆盖异步方法
-    出于性能原因，采用异步本机实现。"""
+    默认情况下,异步方法是使用同步方法实现的；
+    然而,实现可以选择用以下方式覆盖异步方法
+    出于性能原因,采用异步本机实现。
+    """
 
     @abstractmethod
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
@@ -65,14 +67,15 @@ class Embeddings(ABC):
 
         Returns:
             List of embeddings.
-        
+
 
         中文翻译:
         嵌入搜索文档。
-        参数：
-            texts：要嵌入的文本列表。
-        返回：
-            嵌入列表。"""
+        参数:
+            texts:要嵌入的文本列表。
+        返回:
+            嵌入列表。
+        """
 
     @abstractmethod
     def embed_query(self, text: str) -> list[float]:
@@ -83,14 +86,15 @@ class Embeddings(ABC):
 
         Returns:
             Embedding.
-        
+
 
         中文翻译:
         嵌入查询文本。
-        参数：
-            文本：要嵌入的文本。
-        返回：
-            嵌入。"""
+        参数:
+            文本:要嵌入的文本。
+        返回:
+            嵌入。
+        """
 
     async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
         """Asynchronous Embed search docs.
@@ -100,14 +104,15 @@ class Embeddings(ABC):
 
         Returns:
             List of embeddings.
-        
+
 
         中文翻译:
         异步嵌入搜索文档。
-        参数：
-            texts：要嵌入的文本列表。
-        返回：
-            嵌入列表。"""
+        参数:
+            texts:要嵌入的文本列表。
+        返回:
+            嵌入列表。
+        """
         return await run_in_executor(None, self.embed_documents, texts)
 
     async def aembed_query(self, text: str) -> list[float]:
@@ -118,12 +123,13 @@ class Embeddings(ABC):
 
         Returns:
             Embedding.
-        
+
 
         中文翻译:
         异步嵌入查询文本。
-        参数：
-            文本：要嵌入的文本。
-        返回：
-            嵌入。"""
+        参数:
+            文本:要嵌入的文本。
+        返回:
+            嵌入。
+        """
         return await run_in_executor(None, self.embed_query, text)

@@ -1,10 +1,10 @@
 """RunnablePassthrough 实现模块。
 
-本模块提供直通类 Runnable，用于传递输入或添加额外的键值对。
+本模块提供直通类 Runnable,用于传递输入或添加额外的键值对。
 
 核心类:
 --------
-**RunnablePassthrough**: 直通输入，可选地添加额外键
+**RunnablePassthrough**: 直通输入,可选地添加额外键
 **RunnableAssign**: 向字典输入添加新键值对
 **RunnablePick**: 从字典中选择指定的键
 
@@ -26,9 +26,7 @@
 >>> chain.invoke(5)  # {'original': 5, 'doubled': 10}
 >>>
 >>> # 使用 assign 向输出添加新键
->>> chain = {"a": lambda x: x + 1} | RunnablePassthrough.assign(
-...     b=lambda d: d["a"] * 2
-... )
+>>> chain = {"a": lambda x: x + 1} | RunnablePassthrough.assign(b=lambda d: d["a"] * 2)
 >>> chain.invoke(1)  # {'a': 2, 'b': 4}
 """
 
@@ -104,9 +102,9 @@ async def aidentity(x: Other) -> Other:
 
 
 class RunnablePassthrough(RunnableSerializable[Other, Other]):
-    """直通输入的 Runnable，可选地添加额外键。
+    """直通输入的 Runnable,可选地添加额外键。
 
-    这个 Runnable 的行为几乎像恒等函数，但如果输入是字典，
+    这个 Runnable 的行为几乎像恒等函数,但如果输入是字典,
     可以配置为向输出添加额外的键。
 
     主要用途:
@@ -118,9 +116,9 @@ class RunnablePassthrough(RunnableSerializable[Other, Other]):
     属性:
     -----
     func : Callable | None
-        可选的同步函数，在传递输入时被调用（用于副作用）
+        可选的同步函数,在传递输入时被调用（用于副作用）
     afunc : Callable | None
-        可选的异步函数，在传递输入时被调用
+        可选的异步函数,在传递输入时被调用
     input_type : type | None
         输入类型
 
@@ -138,8 +136,10 @@ class RunnablePassthrough(RunnableSerializable[Other, Other]):
 
         runnable.invoke(1)  # {'origin': 1, 'modified': 2}
 
+
         def fake_llm(prompt: str) -> str:  # 示例用的假 LLM
             return "completion"
+
 
         chain = RunnableLambda(fake_llm) | {
             "original": RunnablePassthrough(),  # 原始 LLM 输出
@@ -153,8 +153,10 @@ class RunnablePassthrough(RunnableSerializable[Other, Other]):
         ```python
         from langchain_core.runnables import RunnablePassthrough
 
+
         def fake_llm(prompt: str) -> str:
             return "completion"
+
 
         runnable = {
             "llm1": fake_llm,
@@ -388,10 +390,10 @@ _graph_passthrough: RunnablePassthrough = RunnablePassthrough()
 class RunnableAssign(RunnableSerializable[dict[str, Any], dict[str, Any]]):
     """向 `dict[str, Any]` 输入添加键值对的 Runnable。
 
-    `RunnableAssign` 类接收输入字典，通过 `RunnableParallel` 实例应用转换，
-    然后将结果与原始数据合并，根据 mapper 的逻辑引入新的键值对。
+    `RunnableAssign` 类接收输入字典,通过 `RunnableParallel` 实例应用转换,
+    然后将结果与原始数据合并,根据 mapper 的逻辑引入新的键值对。
 
-    这通常通过 `RunnablePassthrough.assign()` 方法创建，
+    这通常通过 `RunnablePassthrough.assign()` 方法创建,
     而不是直接实例化。
 
     工作原理:
@@ -409,8 +411,10 @@ class RunnableAssign(RunnableSerializable[dict[str, Any], dict[str, Any]]):
         )
         from langchain_core.runnables.base import RunnableLambda
 
+
         def add_ten(x: dict[str, int]) -> dict[str, int]:
             return {"added": x["input"] + 10}
+
 
         mapper = RunnableParallel(
             {
@@ -718,10 +722,10 @@ class RunnablePick(RunnableSerializable[dict[str, Any], Any]):
 
     返回类型行为:
     -------------
-    返回类型取决于 `keys` 参数：
+    返回类型取决于 `keys` 参数:
 
-    - 当 `keys` 是 `str` 时：返回该键关联的单个值
-    - 当 `keys` 是 `list` 时：返回仅包含所选键的字典
+    - 当 `keys` 是 `str` 时:返回该键关联的单个值
+    - 当 `keys` 是 `list` 时:返回仅包含所选键的字典
 
     使用示例:
         ```python
@@ -747,7 +751,7 @@ class RunnablePick(RunnableSerializable[dict[str, Any], Any]):
     """
 
     keys: str | list[str]
-    """要从输入字典中选择的键，可以是单个字符串或字符串列表。"""
+    """要从输入字典中选择的键,可以是单个字符串或字符串列表。"""
 
     def __init__(self, keys: str | list[str], **kwargs: Any) -> None:
         """Create a `RunnablePick`.

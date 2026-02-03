@@ -1,6 +1,6 @@
 """Runnable 基类和工具模块。
 
-本模块是 LangChain 表达式语言 (LCEL) 的核心，定义了所有可组合组件的基础接口。
+本模块是 LangChain 表达式语言 (LCEL) 的核心,定义了所有可组合组件的基础接口。
 
 ===============================================================================
                             LCEL 核心概念
@@ -8,8 +8,8 @@
 
 什么是 Runnable?
 -----------------
-`Runnable` 是 LangChain 中所有可执行组件的基类抽象。它定义了一个统一的接口，
-任何组件只要实现这个接口，就可以：
+`Runnable` 是 LangChain 中所有可执行组件的基类抽象。它定义了一个统一的接口,
+任何组件只要实现这个接口,就可以:
 
 1. **调用** (invoke/ainvoke): 将单个输入转换为输出
 2. **批量处理** (batch/abatch): 高效处理多个输入
@@ -23,7 +23,7 @@
 1. **统一接口**: 所有组件共享相同的调用方式
 2. **自动并行**: batch 自动使用线程池并行处理
 3. **原生异步**: 所有方法都有对应的异步版本
-4. **流式优先**: 内置流式支持，提升用户体验
+4. **流式优先**: 内置流式支持,提升用户体验
 5. **可观察性**: 自动集成追踪和回调系统
 
 核心类层次:
@@ -56,7 +56,7 @@ Runnable[Input, Output]          # 抽象基类
 >>> add_one = RunnableLambda(lambda x: x + 1)
 >>> mul_two = RunnableLambda(lambda x: x * 2)
 >>>
->>> # 串联: 先加1，再乘2
+>>> # 串联: 先加1,再乘2
 >>> chain = add_one | mul_two
 >>> chain.invoke(5)  # (5 + 1) * 2 = 12
 12
@@ -277,14 +277,14 @@ class Runnable(ABC, Generic[Input, Output]):
 
     内置优化:
 
-    - **批处理**: 默认情况下，batch 使用线程池并行执行 invoke()。
+    - **批处理**: 默认情况下,batch 使用线程池并行执行 invoke()。
       子类可以重写以优化批处理。
 
-    - **异步**: 带 'a' 后缀的方法是异步的。默认情况下，
+    - **异步**: 带 'a' 后缀的方法是异步的。默认情况下,
       它们使用 asyncio 的线程池执行同步版本。
       重写以实现原生异步。
 
-    所有方法接受可选的 config 参数，可用于配置执行、
+    所有方法接受可选的 config 参数,可用于配置执行、
     添加用于追踪和调试的标签和元数据等。
 
     Runnable 通过 `input_schema`、`output_schema` 属性和 `config_schema` 方法
@@ -299,11 +299,11 @@ class Runnable(ABC, Generic[Input, Output]):
 
     主要的组合原语是 `RunnableSequence` 和 `RunnableParallel`:
 
-    **`RunnableSequence`** 顺序调用一系列 Runnable，
+    **`RunnableSequence`** 顺序调用一系列 Runnable,
     一个 Runnable 的输出作为下一个的输入。
     使用 `|` 运算符或将 Runnable 列表传递给 RunnableSequence 来构造。
 
-    **`RunnableParallel`** 并发调用 Runnable，为每个 Runnable 提供相同的输入。
+    **`RunnableParallel`** 并发调用 Runnable,为每个 Runnable 提供相同的输入。
     在序列中使用字典字面量或将字典传递给 RunnableParallel 来构造。
 
     使用示例:
@@ -327,10 +327,10 @@ class Runnable(ABC, Generic[Input, Output]):
     标准方法
     ========
 
-    所有 Runnable 都暴露额外的方法，可用于修改其行为
-    （例如，添加重试策略、添加生命周期监听器、使其可配置等）。
+    所有 Runnable 都暴露额外的方法,可用于修改其行为
+    （例如,添加重试策略、添加生命周期监听器、使其可配置等）。
 
-    这些方法适用于任何 Runnable，包括由其他 Runnable 组合而成的链。
+    这些方法适用于任何 Runnable,包括由其他 Runnable 组合而成的链。
     详见各方法的文档。
 
     重要方法:
@@ -347,23 +347,25 @@ class Runnable(ABC, Generic[Input, Output]):
     调试和追踪
     ==========
 
-    当链变长时，能够查看中间结果来调试和追踪链是很有用的。
+    当链变长时,能够查看中间结果来调试和追踪链是很有用的。
 
-    可以将全局调试标志设置为 True 以启用所有链的调试输出：
+    可以将全局调试标志设置为 True 以启用所有链的调试输出:
 
         ```python
         from langchain_core.globals import set_debug
+
         set_debug(True)
         ```
 
-    或者，可以将现有或自定义回调传递给任何链：
+    或者,可以将现有或自定义回调传递给任何链:
 
         ```python
         from langchain_core.tracers import ConsoleCallbackHandler
+
         chain.invoke(..., config={"callbacks": [ConsoleCallbackHandler()]})
         ```
 
-    对于 UI（以及更多功能），请查看 LangSmith: https://docs.langchain.com/langsmith
+    对于 UI（以及更多功能）,请查看 LangSmith: https://docs.langchain.com/langsmith
     """
 
     name: str | None
@@ -2950,9 +2952,9 @@ _RUNNABLE_SEQUENCE_MIN_STEPS = 2
 
 
 class RunnableSequence(RunnableSerializable[Input, Output]):
-    """顺序执行的 Runnable 序列，前一个的输出是后一个的输入。
+    """顺序执行的 Runnable 序列,前一个的输出是后一个的输入。
 
-    **`RunnableSequence`** 是 LangChain 中最重要的组合运算符，
+    **`RunnableSequence`** 是 LangChain 中最重要的组合运算符,
     几乎在每个链中都会使用。
 
     创建方式:
@@ -2963,30 +2965,33 @@ class RunnableSequence(RunnableSerializable[Input, Output]):
     特性:
     -----
     - 任何 RunnableSequence 自动支持同步、异步和批处理
-    - 批处理使用线程池/asyncio.gather 并行执行，对 IO 密集型操作更高效
+    - 批处理使用线程池/asyncio.gather 并行执行,对 IO 密集型操作更高效
     - 批处理通过按顺序在每个组件上调用 batch 方法实现
     - 保留组件的流式特性
 
     流式处理说明:
     -------------
-    如果序列中的所有组件都实现了 `transform` 方法（将流式输入映射到流式输出），
+    如果序列中的所有组件都实现了 `transform` 方法（将流式输入映射到流式输出）,
     则序列将能够流式处理输入到输出。
 
-    如果序列中的任何组件不实现 transform，流式处理将只在该组件运行后开始。
-    如果有多个阻塞组件，流式处理在最后一个之后开始。
+    如果序列中的任何组件不实现 transform,流式处理将只在该组件运行后开始。
+    如果有多个阻塞组件,流式处理在最后一个之后开始。
 
     注意: RunnableLambda 默认不支持 transform！
-    如果需要任意逻辑且需要流式处理，可以继承 Runnable 并实现 transform。
+    如果需要任意逻辑且需要流式处理,可以继承 Runnable 并实现 transform。
 
     使用示例:
         ```python
         from langchain_core.runnables import RunnableLambda
 
+
         def add_one(x: int) -> int:
             return x + 1
 
+
         def mul_two(x: int) -> int:
             return x * 2
+
 
         runnable_1 = RunnableLambda(add_one)
         runnable_2 = RunnableLambda(mul_two)
@@ -3009,9 +3014,7 @@ class RunnableSequence(RunnableSerializable[Input, Output]):
         from langchain_core.output_parsers.json import SimpleJsonOutputParser
         from langchain_openai import ChatOpenAI
 
-        prompt = PromptTemplate.from_template(
-            "以 JSON 格式，给我一个 {topic} 列表..."
-        )
+        prompt = PromptTemplate.from_template("以 JSON 格式,给我一个 {topic} 列表...")
 
         model = ChatOpenAI()
         chain = prompt | model | SimpleJsonOutputParser()
@@ -3021,8 +3024,8 @@ class RunnableSequence(RunnableSerializable[Input, Output]):
         ```
     """
 
-    # 步骤分为 first、middle 和 last，仅用于类型检查目的
-    # 这允许在第一个类型上指定 Input，在最后一个类型上指定 Output
+    # 步骤分为 first、middle 和 last,仅用于类型检查目的
+    # 这允许在第一个类型上指定 Input,在最后一个类型上指定 Output
     first: Runnable[Input, Any]
     """序列中的第一个 Runnable。"""
     middle: list[Runnable[Any, Any]] = Field(default_factory=list)

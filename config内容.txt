@@ -1,5 +1,5 @@
 (vLLM) root@k8smaster:~# find /root/.cache/huggingface/hub/models--Qwen--Qwen2-VL-7B-Instruct -name config.json -maxdepth 4
-find: 警告：您在参数 -name 之后指定了全局选项 -maxdepth，但全局选项不是位置选项，也就是说，-maxdepth 对在它之前和之后指定的测试均有效。请在其他参数之前指定全局选项。
+find: 警告:您在参数 -name 之后指定了全局选项 -maxdepth,但全局选项不是位置选项,也就是说,-maxdepth 对在它之前和之后指定的测试均有效。请在其他参数之前指定全局选项。
 /root/.cache/huggingface/hub/models--Qwen--Qwen2-VL-7B-Instruct/snapshots/eed13092ef92e448dd6875b2a00151bd3f7db0ac/config.json
 (vLLM) root@k8smaster:~# cat /root/.cache/huggingface/hub/models--Qwen--Qwen2-VL-7B-Instruct/snapshots/eed13092ef92e448dd6875b2a00151bd3f7db0ac/config.json
 {

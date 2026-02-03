@@ -58,12 +58,12 @@ def force_tool_choice_middleware(request, handler):
     """强制设置 tool_choice 以避免 vLLM 的 'auto' 限制。
 
     vLLM 在未开启 --enable-auto-tool-choice 时不接受 tool_choice="auto"。
-    这个 middleware 会根据当前对话状态动态设置 tool_choice：
+    这个 middleware 会根据当前对话状态动态设置 tool_choice:
 
-    - 如果还没调用过 message_save：强制调用 message_save
-    - 如果已经调用过 message_save：禁止工具调用（tool_choice="none"）
+    - 如果还没调用过 message_save:强制调用 message_save
+    - 如果已经调用过 message_save:禁止工具调用（tool_choice="none"）
 
-    这样保证整个 agent loop 只调用一次工具，然后返回最终回答。
+    这样保证整个 agent loop 只调用一次工具,然后返回最终回答。
     """
     # 检查是否已经执行过 message_save 工具
     has_saved = any(
@@ -72,15 +72,12 @@ def force_tool_choice_middleware(request, handler):
     )
 
     if has_saved:
-        # 已经保存过，不再调用工具
+        # 已经保存过,不再调用工具
         new_request = request.override(tool_choice="none")
     else:
-        # 还没保存，强制调用 message_save
+        # 还没保存,强制调用 message_save
         new_request = request.override(
-            tool_choice={
-                "type": "function",
-                "function": {"name": "message_save"}
-            }
+            tool_choice={"type": "function", "function": {"name": "message_save"}}
         )
 
     return handler(new_request)
@@ -109,14 +106,14 @@ def main():
     # 2. After tool returns, output the same answer to user
     system_prompt = """你是一个有用的助手。你会通过 message_save 工具保存答案到文件。
 
-工作流程：
-1. 当你第一次回答用户问题时，生成完整的中文答案，并将其作为 prompt 参数传递给 message_save 工具
+工作流程:
+1. 当你第一次回答用户问题时,生成完整的中文答案,并将其作为 prompt 参数传递给 message_save 工具
 2. message_save 工具会将答案保存到文件并返回确认信息
-3. 看到工具返回后，将同样的答案直接输出给用户
+3. 看到工具返回后,将同样的答案直接输出给用户
 
-注意：
+注意:
 - 第一次输出时将完整答案放在 message_save 的 prompt 参数中
-- 工具返回后，直接输出答案内容给用户（不要再次调用工具）"""
+- 工具返回后,直接输出答案内容给用户（不要再次调用工具）"""
 
     # Create agent with the tool and middleware
     agent = create_agent(
@@ -128,11 +125,11 @@ def main():
     )
 
     # Sample input: Ask a simple question
-    user_question = "请用中文简单介绍一下人工智能的历史，控制在100字以内。"
+    user_question = "请用中文简单介绍一下人工智能的历史,控制在100字以内。"
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"用户问题: {user_question}")
-    print(f"{'='*60}\n")
+    print(f"{'=' * 60}\n")
 
     # Invoke the agent
     result = agent.invoke({"messages": [HumanMessage(content=user_question)]})
@@ -154,7 +151,9 @@ def main():
         if hasattr(msg, "tool_calls") and msg.tool_calls:
             print(f"  Tool Calls: {len(msg.tool_calls)}")
             for tc in msg.tool_calls:
-                print(f"    - {tc['name']}(prompt={tc['args'].get('prompt', '')[:50]}...)")
+                print(
+                    f"    - {tc['name']}(prompt={tc['args'].get('prompt', '')[:50]}...)"
+                )
 
         if msg_type == "ToolMessage":
             print(f"  Tool Result: {msg.content}")
@@ -166,13 +165,12 @@ def main():
             final_answer = msg.content
             break
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print("最终回答:")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     print(final_answer)
-    print(f"{'='*60}\n")
+    print(f"{'=' * 60}\n")
 
 
 if __name__ == "__main__":
     main()
-

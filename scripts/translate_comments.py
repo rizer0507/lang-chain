@@ -7,10 +7,10 @@ Python代码注释翻译脚本
 功能特性:
 - 处理 # 单行注释
 - 处理 ''' ''' 和 \"\"\" \"\"\" 多行文档字符串
-- 保留原英文注释，在下方添加中文翻译
+- 保留原英文注释,在下方添加中文翻译
 - 跳过 >>> 代码示例
 - 批量处理指定目录下的所有 .py 文件
-- 免费使用，无需API Key
+- 免费使用,无需API Key
 
 使用方法:
     python translate_comments.py --dir <目标目录>
@@ -21,7 +21,6 @@ Python代码注释翻译脚本
 """
 
 import argparse
-import os
 import re
 import sys
 import time
@@ -44,12 +43,12 @@ class GoogleTransTranslator:
         初始化翻译器
 
         Args:
-            target_lang: 目标语言代码，默认为简体中文 (zh-CN)
+            target_lang: 目标语言代码,默认为简体中文 (zh-CN)
         """
-        self.translator = GoogleTranslator(source='auto', target=target_lang)
+        self.translator = GoogleTranslator(source="auto", target=target_lang)
         self._request_count = 0
         self._last_request_time = 0
-        self._cache = {} # 简单内存缓存
+        self._cache = {}  # 简单内存缓存
 
     def translate(self, text: str) -> str:
         """
@@ -73,7 +72,7 @@ class GoogleTransTranslator:
 
         try:
             # Google Translate API有长度限制（约5000字符）
-            # 我们设定一个较安全的限制，例如4500字符
+            # 我们设定一个较安全的限制,例如4500字符
             MAX_LENGTH = 4500
 
             if len(text) <= MAX_LENGTH:
@@ -81,15 +80,15 @@ class GoogleTransTranslator:
                 self._cache[text] = result
                 return result
 
-            # 长文本处理：按行切分
-            print(f"    [提示] 文本过长 ({len(text)} 字符)，正在分段翻译...")
+            # 长文本处理:按行切分
+            print(f"    [提示] 文本过长 ({len(text)} 字符),正在分段翻译...")
             lines = text.splitlines(keepends=True)
             parts = []
             current_chunk = []
             current_length = 0
 
             for line in lines:
-                # 如果当前块加上新行超过限制，先翻译当前块
+                # 如果当前块加上新行超过限制,先翻译当前块
                 if current_length + len(line) > MAX_LENGTH:
                     if current_chunk:
                         chunk_text = "".join(current_chunk)
@@ -119,11 +118,11 @@ class GoogleTransTranslator:
             return text
 
     def _rate_limit(self):
-        """速率限制，避免API调用过快"""
+        """速率限制,避免API调用过快"""
         self._request_count += 1
         current_time = time.time()
 
-        # 每1个请求等待0.2秒，避免太快
+        # 每1个请求等待0.2秒,避免太快
         elapsed = current_time - self._last_request_time
         if elapsed < 0.2:
             time.sleep(0.2 - elapsed)
@@ -135,22 +134,16 @@ class CommentExtractor:
     """注释提取与处理类"""
 
     # 匹配多行文档字符串
-    DOCSTRING_PATTERN = re.compile(
-        r'([ \t]*)(\"\"\"|\'\'\')(.*?)\2',
-        re.DOTALL
-    )
+    DOCSTRING_PATTERN = re.compile(r"([ \t]*)(\"\"\"|\'\'\')(.*?)\2", re.DOTALL)
 
     # 匹配单行注释
-    SINGLE_COMMENT_PATTERN = re.compile(
-        r'^([ \t]*)(#\s*)(.+)$',
-        re.MULTILINE
-    )
+    SINGLE_COMMENT_PATTERN = re.compile(r"^([ \t]*)(#\s*)(.+)$", re.MULTILINE)
 
     # 中文字符检测
-    CHINESE_PATTERN = re.compile(r'[\u4e00-\u9fff]')
+    CHINESE_PATTERN = re.compile(r"[\u4e00-\u9fff]")
 
     # 代码示例模式
-    CODE_EXAMPLE_PATTERN = re.compile(r'^\s*>>>')
+    CODE_EXAMPLE_PATTERN = re.compile(r"^\s*>>>")
 
     def __init__(self, translator: GoogleTransTranslator):
         """
@@ -183,12 +176,12 @@ class CommentExtractor:
         quote = match.group(2)
         content = match.group(3)
 
-        # 如果已包含中文，跳过
+        # 如果已包含中文,跳过
         if self.has_chinese(content):
             return match.group(0)
 
         # 分离代码示例和普通文本
-        lines = content.split('\n')
+        lines = content.split("\n")
         text_parts = []
         example_ranges = []
 
@@ -199,12 +192,21 @@ class CommentExtractor:
                 # 标记代码示例范围
                 start = i
                 while i < len(lines) and (
-                    self.is_code_example(lines[i]) or
-                    (lines[i].strip() and not lines[i].strip().startswith(('Args:', 'Returns:', 'Raises:', 'Example:', 'Note:')))
+                    self.is_code_example(lines[i])
+                    or (
+                        lines[i].strip()
+                        and not lines[i]
+                        .strip()
+                        .startswith(
+                            ("Args:", "Returns:", "Raises:", "Example:", "Note:")
+                        )
+                    )
                 ):
                     # 检查是否是代码示例的延续行
                     if not self.is_code_example(lines[i]) and lines[i].strip():
-                        if not lines[i].startswith('    ...') and not lines[i].strip().startswith('...'):
+                        if not lines[i].startswith("    ...") and not lines[
+                            i
+                        ].strip().startswith("..."):
                             break
                     i += 1
                 example_ranges.append((start, i))
@@ -224,7 +226,7 @@ class CommentExtractor:
             return match.group(0)
 
         # 翻译收集的文本
-        text_to_translate = '\n'.join(translatable_lines)
+        text_to_translate = "\n".join(translatable_lines)
         if not text_to_translate.strip():
             return match.group(0)
 
@@ -232,8 +234,10 @@ class CommentExtractor:
         translated = self.translator.translate(text_to_translate)
 
         # 构建新的docstring
-        if content.endswith('\n'):
-            new_content = f"{content}\n{indent}中文翻译:\n{indent}{translated}\n{indent}"
+        if content.endswith("\n"):
+            new_content = (
+                f"{content}\n{indent}中文翻译:\n{indent}{translated}\n{indent}"
+            )
         else:
             new_content = f"{content}\n\n{indent}中文翻译:\n{indent}{translated}"
 
@@ -254,12 +258,23 @@ class CommentExtractor:
         content = match.group(3)
         stripped_content = content.strip()
 
-        # 如果已包含中文，跳过
+        # 如果已包含中文,跳过
         if self.has_chinese(content):
             return match.group(0)
 
         # 跳过特殊注释 (type hints, noqa, etc.)
-        skip_patterns = ['type:', 'noqa', 'pylint:', 'pragma:', '...', 'fmt:', 'TODO', 'FIXME', 'XXX', 'NOTE']
+        skip_patterns = [
+            "type:",
+            "noqa",
+            "pylint:",
+            "pragma:",
+            "...",
+            "fmt:",
+            "TODO",
+            "FIXME",
+            "XXX",
+            "NOTE",
+        ]
         if any(pattern in content for pattern in skip_patterns):
             return match.group(0)
 
@@ -278,7 +293,9 @@ class CommentExtractor:
 class FileProcessor:
     """文件处理类"""
 
-    def __init__(self, extractor: CommentExtractor, dry_run: bool = False, backup: bool = False):
+    def __init__(
+        self, extractor: CommentExtractor, dry_run: bool = False, backup: bool = False
+    ):
         """
         初始化文件处理器
 
@@ -304,7 +321,7 @@ class FileProcessor:
             是否成功处理
         """
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
+            with open(filepath, "r", encoding="utf-8") as f:
                 original_content = f.read()
         except UnicodeDecodeError:
             print(f"跳过 (编码错误): {filepath}")
@@ -317,20 +334,18 @@ class FileProcessor:
 
         print(f"正在处理: {filepath}")
 
-        # 1. 先处理docstrings (因为它们包含多行，且不用#开头，容易从整体提取)
-        # 注意：这里有个策略问题。如果先处理#，可能会影响"""内部的内容吗？通常不会，因为"""里不应该有#开头的独立行（除非是代码示例）。
-        # 最好的方式是分别处理，但要注意重叠。
-        # 简单起见，按顺序处理。Docstring通常是结构化的，先处理比较安全。
+        # 1. 先处理docstrings (因为它们包含多行,且不用#开头,容易从整体提取)
+        # 注意:这里有个策略问题。如果先处理#,可能会影响"""内部的内容吗？通常不会,因为"""里不应该有#开头的独立行（除非是代码示例）。
+        # 最好的方式是分别处理,但要注意重叠。
+        # 简单起见,按顺序处理。Docstring通常是结构化的,先处理比较安全。
 
         new_content = self.extractor.DOCSTRING_PATTERN.sub(
-            self.extractor.process_docstring,
-            original_content
+            self.extractor.process_docstring, original_content
         )
 
         # 2. 处理单行注释
         new_content = self.extractor.SINGLE_COMMENT_PATTERN.sub(
-            self.extractor.process_single_comment,
-            new_content
+            self.extractor.process_single_comment, new_content
         )
 
         # 检查是否有变化
@@ -338,7 +353,7 @@ class FileProcessor:
             return True
 
         if self.dry_run:
-            print(f"  [预览] 检测到可翻译内容")
+            print("  [预览] 检测到可翻译内容")
             # 简单展示点差异
             # diff = '\n'.join(list(difflib.unified_diff(original_content.splitlines(), new_content.splitlines())))
             # print(diff[:500] + '...')
@@ -346,16 +361,16 @@ class FileProcessor:
 
         # 备份原文件
         if self.backup:
-            backup_path = filepath.with_suffix('.py.bak')
-            with open(backup_path, 'w', encoding='utf-8') as f:
+            backup_path = filepath.with_suffix(".py.bak")
+            with open(backup_path, "w", encoding="utf-8") as f:
                 f.write(original_content)
 
         # 写入新内容
         try:
-            with open(filepath, 'w', encoding='utf-8') as f:
+            with open(filepath, "w", encoding="utf-8") as f:
                 f.write(new_content)
             self.modified_count += 1
-            print(f"  => 已保存修改")
+            print("  => 已保存修改")
             return True
         except Exception as e:
             print(f"  => 写入失败: {e}")
@@ -371,7 +386,7 @@ class FileProcessor:
         """
         exclude = exclude or []
 
-        files = list(directory.rglob('*.py'))
+        files = list(directory.rglob("*.py"))
         print(f"找到 {len(files)} 个Python文件")
 
         for filepath in files:
@@ -408,45 +423,32 @@ def main():
   python translate_comments.py --file ./script.py
   python translate_comments.py --dir ./libs --dry-run
   python translate_comments.py --dir ./project --backup
-        """
+        """,
     )
 
-    # 创建互斥组，必须指定 --dir 或 --file 其中之一
+    # 创建互斥组,必须指定 --dir 或 --file 其中之一
     group = parser.add_mutually_exclusive_group(required=True)
 
-    group.add_argument(
-        '--dir', '-d',
-        help='目标目录路径'
-    )
+    group.add_argument("--dir", "-d", help="目标目录路径")
 
-    group.add_argument(
-        '--file', '-f',
-        help='目标文件路径'
+    group.add_argument("--file", "-f", help="目标文件路径")
+
+    parser.add_argument(
+        "--dry-run", action="store_true", help="仅预览将要修改的文件,不实际修改"
     )
 
     parser.add_argument(
-        '--dry-run',
-        action='store_true',
-        help='仅预览将要修改的文件，不实际修改'
+        "--backup", action="store_true", help="修改前备份原文件 (.py.bak)"
     )
 
     parser.add_argument(
-        '--backup',
-        action='store_true',
-        help='修改前备份原文件 (.py.bak)'
-    )
-
-    parser.add_argument(
-        '--exclude', '-e',
-        nargs='+',
-        default=[],
-        help='排除的文件或目录模式'
+        "--exclude", "-e", nargs="+", default=[], help="排除的文件或目录模式"
     )
 
     args = parser.parse_args()
 
     # 初始化组件
-    print(f"初始化 Google 翻译器...")
+    print("初始化 Google 翻译器...")
     translator = GoogleTransTranslator(target_lang="zh-CN")
 
     extractor = CommentExtractor(translator)

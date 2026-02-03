@@ -1,14 +1,14 @@
 """提示模板的基类模块。
 
 本模块定义了 LangChain 中所有提示模板的基础抽象类 `BasePromptTemplate`。
-提示模板是 LangChain 框架的核心组件之一，用于动态生成发送给语言模型的提示。
+提示模板是 LangChain 框架的核心组件之一,用于动态生成发送给语言模型的提示。
 
 核心概念:
 ---------
-1. 提示模板 (Prompt Template): 包含占位符变量的模板字符串，可以在运行时填充
+1. 提示模板 (Prompt Template): 包含占位符变量的模板字符串,可以在运行时填充
 2. 输入变量 (Input Variables): 需要用户在调用时提供的变量
-3. 部分变量 (Partial Variables): 预先填充的变量，不需要每次调用时都提供
-4. PromptValue: 格式化后的提示值，可以是字符串或聊天消息列表
+3. 部分变量 (Partial Variables): 预先填充的变量,不需要每次调用时都提供
+4. PromptValue: 格式化后的提示值,可以是字符串或聊天消息列表
 
 继承关系:
 ---------
@@ -69,17 +69,17 @@ if TYPE_CHECKING:
     from langchain_core.documents import Document
 
 
-# 定义格式化输出的类型变量，用于泛型支持
-# 不同的模板子类可能返回不同类型：字符串、字典等
+# 定义格式化输出的类型变量,用于泛型支持
+# 不同的模板子类可能返回不同类型:字符串、字典等
 FormatOutputType = TypeVar("FormatOutputType")
 
 
 class BasePromptTemplate(
     RunnableSerializable[dict, PromptValue], ABC, Generic[FormatOutputType]
 ):
-    """所有提示模板的基类，返回一个提示。
+    """所有提示模板的基类,返回一个提示。
 
-    这是 LangChain 中所有提示模板的抽象基类。它继承自 `RunnableSerializable`，
+    这是 LangChain 中所有提示模板的抽象基类。它继承自 `RunnableSerializable`,
     这意味着它可以作为 LCEL（LangChain Expression Language）管道的一部分使用。
 
     关键特性:
@@ -117,18 +117,18 @@ class BasePromptTemplate(
     """必需输入变量的名称列表。
 
     这些变量必须在调用 `format()` 或 `invoke()` 时提供值。
-    如果缺少任何一个，将抛出 KeyError。
+    如果缺少任何一个,将抛出 KeyError。
 
     示例:
-        template = "你好，{name}！今天是{day}。"
+        template = "你好,{name}！今天是{day}。"
         input_variables = ["name", "day"]  # 必须提供这两个变量
     """
 
     optional_variables: list[str] = Field(default=[])
-    """可选变量的名称列表，用于占位符或 `MessagesPlaceholder`。
+    """可选变量的名称列表,用于占位符或 `MessagesPlaceholder`。
 
-    这些变量会从提示模板中自动推断出来，用户不必提供它们。
-    如果不提供，这些变量会使用默认值（通常是空列表或 None）。
+    这些变量会从提示模板中自动推断出来,用户不必提供它们。
+    如果不提供,这些变量会使用默认值（通常是空列表或 None）。
 
     典型用例:
         - MessagesPlaceholder 中的历史消息
@@ -138,8 +138,8 @@ class BasePromptTemplate(
     input_types: typing.Dict[str, Any] = Field(default_factory=dict, exclude=True)  # noqa: UP006
     """提示模板期望的变量类型字典。
 
-    如果未提供，所有变量都假定为字符串类型。
-    这用于生成 Pydantic 输入模式，帮助进行类型验证。
+    如果未提供,所有变量都假定为字符串类型。
+    这用于生成 Pydantic 输入模式,帮助进行类型验证。
 
     示例:
         input_types = {
@@ -150,16 +150,16 @@ class BasePromptTemplate(
     """
 
     output_parser: BaseOutputParser | None = None
-    """输出解析器，用于解析在此格式化提示上调用 LLM 的输出。
+    """输出解析器,用于解析在此格式化提示上调用 LLM 的输出。
 
-    虽然可以在提示模板中设置，但通常在链中单独配置更常见。
+    虽然可以在提示模板中设置,但通常在链中单独配置更常见。
     这个字段主要用于某些旧版 API 的兼容性。
     """
 
     partial_variables: Mapping[str, Any] = Field(default_factory=dict)
     """提示模板携带的部分变量字典。
 
-    部分变量会预先填充到模板中，这样你就不需要在每次调用提示时都传入它们。
+    部分变量会预先填充到模板中,这样你就不需要在每次调用提示时都传入它们。
     这对于需要在多次调用之间保持不变的值非常有用。
 
     示例:
@@ -176,14 +176,14 @@ class BasePromptTemplate(
         ```
 
     注意:
-        部分变量可以是普通值，也可以是无参数的可调用对象（函数）。
-        如果是可调用对象，每次格式化时都会调用它获取最新值。
+        部分变量可以是普通值,也可以是无参数的可调用对象（函数）。
+        如果是可调用对象,每次格式化时都会调用它获取最新值。
     """
 
     metadata: typing.Dict[str, Any] | None = None  # noqa: UP006
     """用于追踪的元数据。
 
-    这些元数据会被添加到 LangSmith 追踪中，帮助调试和监控。
+    这些元数据会被添加到 LangSmith 追踪中,帮助调试和监控。
 
     示例:
         metadata = {
@@ -196,7 +196,7 @@ class BasePromptTemplate(
     tags: list[str] | None = None
     """用于追踪的标签列表。
 
-    标签会被添加到 LangSmith 追踪中，可用于过滤和搜索追踪记录。
+    标签会被添加到 LangSmith 追踪中,可用于过滤和搜索追踪记录。
 
     示例:
         tags = ["production", "v2", "customer-facing"]
@@ -208,7 +208,7 @@ class BasePromptTemplate(
     def validate_variable_names(self) -> Self:
         """验证变量名称不包含受限名称。
 
-        这个验证器在模型初始化后自动运行，确保:
+        这个验证器在模型初始化后自动运行,确保:
         1. 'stop' 不能作为输入变量名（因为它在内部用于控制生成）
         2. 'stop' 不能作为部分变量名
         3. 输入变量和部分变量之间没有重叠
@@ -217,28 +217,22 @@ class BasePromptTemplate(
             ValueError: 如果包含受限变量名或变量名重叠
         """
         # 检查 'stop' 是否被用作输入变量名
-        # 'stop' 是 LLM 调用中的保留参数，用于指定停止序列
+        # 'stop' 是 LLM 调用中的保留参数,用于指定停止序列
         if "stop" in self.input_variables:
-            msg = (
-                "不能使用 'stop' 作为输入变量名，因为它在内部被使用，"
-                "请重命名。"
-            )
+            msg = "不能使用 'stop' 作为输入变量名,因为它在内部被使用,请重命名。"
             raise ValueError(
                 create_message(message=msg, error_code=ErrorCode.INVALID_PROMPT_INPUT)
             )
 
         # 检查 'stop' 是否被用作部分变量名
         if "stop" in self.partial_variables:
-            msg = (
-                "不能使用 'stop' 作为部分变量名，因为它在内部被使用，"
-                "请重命名。"
-            )
+            msg = "不能使用 'stop' 作为部分变量名,因为它在内部被使用,请重命名。"
             raise ValueError(
                 create_message(message=msg, error_code=ErrorCode.INVALID_PROMPT_INPUT)
             )
 
         # 检查输入变量和部分变量是否有重叠
-        # 如果一个变量同时出现在两个地方，会导致歧义
+        # 如果一个变量同时出现在两个地方,会导致歧义
         overall = set(self.input_variables).intersection(self.partial_variables)
         if overall:
             msg = f"发现输入变量和部分变量重叠: {overall}"
@@ -262,7 +256,7 @@ class BasePromptTemplate(
 
     @classmethod
     def is_lc_serializable(cls) -> bool:
-        """返回 `True`，表示此类是可序列化的。
+        """返回 `True`,表示此类是可序列化的。
 
         这意味着可以使用 `dumpd()` 和 `load()` 函数进行序列化和反序列化。
         """
@@ -270,20 +264,20 @@ class BasePromptTemplate(
 
     # Pydantic 模型配置
     model_config = ConfigDict(
-        arbitrary_types_allowed=True,  # 允许任意类型，因为我们可能有复杂的自定义类型
+        arbitrary_types_allowed=True,  # 允许任意类型,因为我们可能有复杂的自定义类型
     )
 
     @cached_property
     def _serialized(self) -> dict[str, Any]:
         """缓存的序列化表示。
 
-        使用 cached_property 确保只序列化一次，提高性能。
-        在 invoke() 调用中使用，用于追踪。
+        使用 cached_property 确保只序列化一次,提高性能。
+        在 invoke() 调用中使用,用于追踪。
 
         内部说明:
-            self 在这种情况下总是一个 Serializable 对象，因此结果
-            保证是一个字典，因为 dumpd 使用默认回调，它使用
-            obj.to_json，该方法总是返回 TypedDict 子类。
+            self 在这种情况下总是一个 Serializable 对象,因此结果
+            保证是一个字典,因为 dumpd 使用默认回调,它使用
+            obj.to_json,该方法总是返回 TypedDict 子类。
         """
         return cast("dict[str, Any]", dumpd(self))
 
@@ -308,14 +302,14 @@ class BasePromptTemplate(
         这对于自动生成 API 文档、验证输入等非常有用。
 
         Args:
-            config: 提示的配置（目前未使用，保留用于未来扩展）。
+            config: 提示的配置（目前未使用,保留用于未来扩展）。
 
         Returns:
             描述提示输入的 Pydantic BaseModel 类。
 
         示例:
             ```python
-            prompt = PromptTemplate.from_template("你好 {name}，今年 {age} 岁")
+            prompt = PromptTemplate.from_template("你好 {name},今年 {age} 岁")
             schema = prompt.get_input_schema()
             # schema 类似于:
             # class PromptInput(BaseModel):
@@ -324,7 +318,7 @@ class BasePromptTemplate(
             ```
         """
         # 为必需变量创建字段定义
-        # 元组形式: (类型, 默认值)，... 表示必需字段
+        # 元组形式: (类型, 默认值),... 表示必需字段
         required_input_variables = {
             k: (self.input_types.get(k, str), ...) for k in self.input_variables
         }
@@ -341,11 +335,11 @@ class BasePromptTemplate(
     def _validate_input(self, inner_input: Any) -> dict:
         """验证输入并转换为字典格式。
 
-        这是一个内部方法，用于在格式化之前验证用户输入。
+        这是一个内部方法,用于在格式化之前验证用户输入。
 
         验证规则:
-        1. 如果输入不是字典且只有一个输入变量，自动包装为字典
-        2. 如果输入不是字典且有多个输入变量，抛出 TypeError
+        1. 如果输入不是字典且只有一个输入变量,自动包装为字典
+        2. 如果输入不是字典且有多个输入变量,抛出 TypeError
         3. 检查是否缺少必需的输入变量
 
         Args:
@@ -370,7 +364,7 @@ class BasePromptTemplate(
             ```
         """
         if not isinstance(inner_input, dict):
-            # 如果只有一个输入变量，允许直接传值而不是字典
+            # 如果只有一个输入变量,允许直接传值而不是字典
             if len(self.input_variables) == 1:
                 var_name = self.input_variables[0]
                 inner_input_ = {var_name: inner_input}
@@ -397,11 +391,11 @@ class BasePromptTemplate(
                 f"期望的变量: {self.input_variables}"
                 f"收到的变量: {list(inner_input_.keys())}"
             )
-            # 提供有用的提示：如果用户想要字面量的花括号，需要转义
+            # 提供有用的提示:如果用户想要字面量的花括号,需要转义
             example_key = missing.pop()
             msg += (
                 f"\n提示: 如果你想让 {{{example_key}}} 成为字符串的一部分"
-                "而不是变量，请使用双花括号进行转义，如: "
+                "而不是变量,请使用双花括号进行转义,如: "
                 f"'{{{{{example_key}}}}}'。"
             )
             raise KeyError(
@@ -412,7 +406,7 @@ class BasePromptTemplate(
     def _format_prompt_with_error_handling(self, inner_input: dict) -> PromptValue:
         """带错误处理的提示格式化方法。
 
-        这是 invoke() 内部使用的方法，先验证输入再格式化。
+        这是 invoke() 内部使用的方法,先验证输入再格式化。
 
         Args:
             inner_input: 输入字典。
@@ -443,12 +437,12 @@ class BasePromptTemplate(
     ) -> PromptValue:
         """调用提示模板。
 
-        这是 Runnable 接口的核心方法，用于执行提示格式化。
-        它会自动进行输入验证、添加追踪元数据，并返回格式化结果。
+        这是 Runnable 接口的核心方法,用于执行提示格式化。
+        它会自动进行输入验证、添加追踪元数据,并返回格式化结果。
 
         Args:
             input: 提示的输入字典。
-            config: 可选的运行配置，包含回调、标签等。
+            config: 可选的运行配置,包含回调、标签等。
             **kwargs: 额外的关键字参数（目前未使用）。
 
         Returns:
@@ -456,11 +450,11 @@ class BasePromptTemplate(
 
         使用示例:
             ```python
-            prompt = PromptTemplate.from_template("你好，{name}！")
+            prompt = PromptTemplate.from_template("你好,{name}！")
 
             # 基本调用
             result = prompt.invoke({"name": "世界"})
-            print(result.to_string())  # "你好，世界！"
+            print(result.to_string())  # "你好,世界！"
 
             # 在 LCEL 管道中使用
             chain = prompt | llm | output_parser
@@ -478,7 +472,7 @@ class BasePromptTemplate(
         if self.tags:
             config["tags"] += self.tags
 
-        # 使用基类的 _call_with_config 方法执行，这会自动处理追踪
+        # 使用基类的 _call_with_config 方法执行,这会自动处理追踪
         return self._call_with_config(
             self._format_prompt_with_error_handling,
             input,
@@ -493,7 +487,7 @@ class BasePromptTemplate(
     ) -> PromptValue:
         """异步调用提示模板。
 
-        这是 invoke() 的异步版本，用于在异步上下文中执行。
+        这是 invoke() 的异步版本,用于在异步上下文中执行。
 
         Args:
             input: 提示的输入字典。
@@ -505,7 +499,7 @@ class BasePromptTemplate(
 
         使用示例:
             ```python
-            prompt = PromptTemplate.from_template("你好，{name}！")
+            prompt = PromptTemplate.from_template("你好,{name}！")
             result = await prompt.ainvoke({"name": "世界"})
             ```
         """
@@ -528,7 +522,7 @@ class BasePromptTemplate(
     def format_prompt(self, **kwargs: Any) -> PromptValue:
         """创建 PromptValue 对象。
 
-        这是一个抽象方法，必须由子类实现。不同的子类返回不同类型的 PromptValue:
+        这是一个抽象方法,必须由子类实现。不同的子类返回不同类型的 PromptValue:
         - StringPromptTemplate -> StringPromptValue
         - BaseChatPromptTemplate -> ChatPromptValue
 
@@ -555,7 +549,7 @@ class BasePromptTemplate(
     def partial(self, **kwargs: str | Callable[[], str]) -> BasePromptTemplate:
         """返回提示模板的部分填充版本。
 
-        部分填充允许你预先设置模板中的某些变量，创建一个新的模板，
+        部分填充允许你预先设置模板中的某些变量,创建一个新的模板,
         该模板需要更少的输入变量。
 
         Args:
@@ -564,16 +558,14 @@ class BasePromptTemplate(
                 - 无参可调用对象（每次格式化时调用获取值）
 
         Returns:
-            一个新的提示模板，其中指定的变量已被部分填充。
+            一个新的提示模板,其中指定的变量已被部分填充。
 
         使用示例:
             ```python
             from datetime import datetime
 
             # 原始模板
-            prompt = PromptTemplate.from_template(
-                "日期: {date}\n问题: {question}"
-            )
+            prompt = PromptTemplate.from_template("日期: {date}\n问题: {question}")
 
             # 使用静态值部分填充
             prompt1 = prompt.partial(date="2024-01-01")
@@ -598,7 +590,7 @@ class BasePromptTemplate(
     def _merge_partial_and_user_variables(self, **kwargs: Any) -> dict[str, Any]:
         """合并部分变量和用户提供的变量。
 
-        这是内部方法，在格式化时调用。它会:
+        这是内部方法,在格式化时调用。它会:
         1. 获取所有部分变量的值（如果是可调用对象则调用它）
         2. 将用户变量与部分变量合并（用户变量优先）
 
@@ -608,19 +600,19 @@ class BasePromptTemplate(
         Returns:
             合并后的变量字典。
         """
-        # 获取部分变量的值，如果是可调用对象则调用
+        # 获取部分变量的值,如果是可调用对象则调用
         partial_kwargs = {
             k: v if not callable(v) else v() for k, v in self.partial_variables.items()
         }
-        # 用户变量优先级更高，会覆盖同名的部分变量
+        # 用户变量优先级更高,会覆盖同名的部分变量
         return {**partial_kwargs, **kwargs}
 
     @abstractmethod
     def format(self, **kwargs: Any) -> FormatOutputType:
         """用输入变量格式化提示。
 
-        这是另一个抽象方法，必须由子类实现。
-        与 format_prompt() 不同，此方法返回原始格式化结果，而不是 PromptValue 包装。
+        这是另一个抽象方法,必须由子类实现。
+        与 format_prompt() 不同,此方法返回原始格式化结果,而不是 PromptValue 包装。
 
         Args:
             **kwargs: 要传递给提示模板的参数。
@@ -630,9 +622,9 @@ class BasePromptTemplate(
 
         使用示例:
             ```python
-            prompt = PromptTemplate.from_template("你好，{name}！")
+            prompt = PromptTemplate.from_template("你好,{name}！")
             result = prompt.format(name="世界")
-            print(result)  # "你好，世界！"
+            print(result)  # "你好,世界！"
             ```
         """
 
@@ -660,7 +652,7 @@ class BasePromptTemplate(
     def _prompt_type(self) -> str:
         """返回提示类型标识键。
 
-        这个属性用于序列化，标识提示模板的类型，以便反序列化时能正确恢复。
+        这个属性用于序列化,标识提示模板的类型,以便反序列化时能正确恢复。
         子类应该覆盖此方法返回唯一的类型标识。
 
         常见类型:
@@ -682,7 +674,7 @@ class BasePromptTemplate(
             提示的字典表示。
         """
         prompt_dict = super().model_dump(**kwargs)
-        # 尝试添加类型标识，如果子类未实现则忽略
+        # 尝试添加类型标识,如果子类未实现则忽略
         with contextlib.suppress(NotImplementedError):
             prompt_dict["_type"] = self._prompt_type
         return prompt_dict
@@ -702,7 +694,7 @@ class BasePromptTemplate(
 
         使用示例:
             ```python
-            prompt = PromptTemplate.from_template("你好，{name}！")
+            prompt = PromptTemplate.from_template("你好,{name}！")
 
             # 保存为 YAML
             prompt.save("my_prompt.yaml")
@@ -712,11 +704,12 @@ class BasePromptTemplate(
 
             # 之后可以使用 load_prompt 加载
             from langchain_core.prompts import load_prompt
+
             loaded_prompt = load_prompt("my_prompt.yaml")
             ```
         """
         # 检查是否有部分变量
-        # 部分变量可能包含函数或复杂对象，无法序列化
+        # 部分变量可能包含函数或复杂对象,无法序列化
         if self.partial_variables:
             msg = "无法保存包含部分变量的提示模板。"
             raise ValueError(msg)
@@ -748,10 +741,11 @@ class BasePromptTemplate(
 
 # ==================== 辅助函数 ====================
 
+
 def _get_document_info(doc: Document, prompt: BasePromptTemplate[str]) -> dict:
     """从文档中提取提示模板所需的信息。
 
-    这是一个内部辅助函数，用于 format_document()。
+    这是一个内部辅助函数,用于 format_document()。
 
     Args:
         doc: 要处理的文档。
@@ -763,7 +757,7 @@ def _get_document_info(doc: Document, prompt: BasePromptTemplate[str]) -> dict:
     Raises:
         ValueError: 如果文档缺少必需的元数据字段。
     """
-    # 创建基础信息字典，包含页面内容和所有元数据
+    # 创建基础信息字典,包含页面内容和所有元数据
     base_info = {"page_content": doc.page_content, **doc.metadata}
 
     # 检查是否缺少模板所需的元数据
@@ -788,25 +782,25 @@ def _get_document_info(doc: Document, prompt: BasePromptTemplate[str]) -> dict:
 def format_document(doc: Document, prompt: BasePromptTemplate[str]) -> str:
     """根据提示模板将文档格式化为字符串。
 
-    这个函数是 RAG（检索增强生成）流程中的常用工具，用于将检索到的文档
+    这个函数是 RAG（检索增强生成）流程中的常用工具,用于将检索到的文档
     格式化为 LLM 可以理解的字符串格式。
 
     工作流程:
     ---------
-    首先，从两个来源提取文档信息:
+    首先,从两个来源提取文档信息:
 
     1. `page_content`:
-        从 `document.page_content` 获取信息，并将其分配给名为
+        从 `document.page_content` 获取信息,并将其分配给名为
         `page_content` 的变量。
     2. `metadata`:
-        从 `document.metadata` 获取信息，并将其分配给同名的变量。
+        从 `document.metadata` 获取信息,并将其分配给同名的变量。
 
-    然后，这些变量被传入 `prompt` 以生成格式化的字符串。
+    然后,这些变量被传入 `prompt` 以生成格式化的字符串。
 
     Args:
-        doc: Document 对象，其 `page_content` 和 `metadata` 将用于
+        doc: Document 对象,其 `page_content` 和 `metadata` 将用于
             创建最终字符串。
-        prompt: BasePromptTemplate 对象，用于将 `page_content` 和
+        prompt: BasePromptTemplate 对象,用于将 `page_content` 和
             `metadata` 格式化为最终字符串。
 
     Returns:
@@ -819,14 +813,11 @@ def format_document(doc: Document, prompt: BasePromptTemplate[str]) -> str:
 
         # 创建一个文档
         doc = Document(
-            page_content="这是一个笑话",
-            metadata={"page": "1", "source": "笑话集"}
+            page_content="这是一个笑话", metadata={"page": "1", "source": "笑话集"}
         )
 
         # 创建格式化模板
-        prompt = PromptTemplate.from_template(
-            "第 {page} 页 ({source}): {page_content}"
-        )
+        prompt = PromptTemplate.from_template("第 {page} 页 ({source}): {page_content}")
 
         # 格式化文档
         result = format_document(doc, prompt)
@@ -858,24 +849,24 @@ def format_document(doc: Document, prompt: BasePromptTemplate[str]) -> str:
 async def aformat_document(doc: Document, prompt: BasePromptTemplate[str]) -> str:
     """异步版本的文档格式化函数。
 
-    功能与 format_document() 相同，但支持异步执行。
+    功能与 format_document() 相同,但支持异步执行。
 
     工作流程:
     ---------
-    首先，从两个来源提取文档信息:
+    首先,从两个来源提取文档信息:
 
     1. `page_content`:
-        从 `document.page_content` 获取信息，并将其分配给名为
+        从 `document.page_content` 获取信息,并将其分配给名为
         `page_content` 的变量。
     2. `metadata`:
-        从 `document.metadata` 获取信息，并将其分配给同名的变量。
+        从 `document.metadata` 获取信息,并将其分配给同名的变量。
 
-    然后，这些变量被传入 `prompt` 以生成格式化的字符串。
+    然后,这些变量被传入 `prompt` 以生成格式化的字符串。
 
     Args:
-        doc: Document 对象，其 `page_content` 和 `metadata` 将用于
+        doc: Document 对象,其 `page_content` 和 `metadata` 将用于
             创建最终字符串。
-        prompt: BasePromptTemplate 对象，用于将 `page_content` 和
+        prompt: BasePromptTemplate 对象,用于将 `page_content` 和
             `metadata` 格式化为最终字符串。
 
     Returns:

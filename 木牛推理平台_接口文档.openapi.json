@@ -2,7 +2,7 @@
   "openapi": "3.0.1",
   "info": {
     "title": "木牛推理平台_接口文档",
-    "description": "描述：木牛AI推理平台",
+    "description": "描述:木牛AI推理平台",
     "version": "1.0.0"
   },
   "tags": [
@@ -467,12 +467,12 @@
           {
             "name": "childList",
             "in": "query",
-            "description": "子服务列表（复合类型时，该值必填）",
+            "description": "子服务列表（复合类型时,该值必填）",
             "required": false,
             "example": "",
             "schema": {
               "type": "string",
-              "description": "子服务列表（复合类型时，该值必填）"
+              "description": "子服务列表（复合类型时,该值必填）"
             }
           },
           {
@@ -3613,9 +3613,9 @@
         "security": []
       },
       "get": {
-        "summary": "访问首页，提示语",
+        "summary": "访问首页,提示语",
         "deprecated": false,
-        "description": "访问首页，提示语",
+        "description": "访问首页,提示语",
         "operationId": "index",
         "tags": [
           "首页"
@@ -7370,12 +7370,12 @@
           {
             "name": "dataScope",
             "in": "query",
-            "description": "数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：仅本人数据权限 6：部门及以下或本人数据权限）",
+            "description": "数据范围（1:全部数据权限 2:自定数据权限 3:本部门数据权限 4:本部门及以下数据权限 5:仅本人数据权限 6:部门及以下或本人数据权限）",
             "required": false,
             "example": "",
             "schema": {
               "type": "string",
-              "description": "数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：仅本人数据权限 6：部门及以下或本人数据权限）"
+              "description": "数据范围（1:全部数据权限 2:自定数据权限 3:本部门数据权限 4:本部门及以下数据权限 5:仅本人数据权限 6:部门及以下或本人数据权限）"
             }
           },
           {
@@ -7718,12 +7718,12 @@
           {
             "name": "dataScope",
             "in": "query",
-            "description": "数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：仅本人数据权限 6：部门及以下或本人数据权限）",
+            "description": "数据范围（1:全部数据权限 2:自定数据权限 3:本部门数据权限 4:本部门及以下数据权限 5:仅本人数据权限 6:部门及以下或本人数据权限）",
             "required": false,
             "example": "",
             "schema": {
               "type": "string",
-              "description": "数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：仅本人数据权限 6：部门及以下或本人数据权限）"
+              "description": "数据范围（1:全部数据权限 2:自定数据权限 3:本部门数据权限 4:本部门及以下数据权限 5:仅本人数据权限 6:部门及以下或本人数据权限）"
             }
           },
           {
@@ -22243,7 +22243,7 @@
           },
           "childList": {
             "type": "string",
-            "description": "子服务列表（复合类型时，该值必填）"
+            "description": "子服务列表（复合类型时,该值必填）"
           },
           "childListObj": {
             "type": "array",
@@ -22557,7 +22557,7 @@
           },
           "childList": {
             "type": "string",
-            "description": "子服务列表（复合类型时，该值必填）\n JSON格式字符串，例如: \"[1, 2, 3]\""
+            "description": "子服务列表（复合类型时,该值必填）\n JSON格式字符串,例如: \"[1, 2, 3]\""
           },
           "description": {
             "type": "string",
@@ -23710,7 +23710,7 @@
           },
           "dataScope": {
             "type": "string",
-            "description": "数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：仅本人数据权限 6：部门及以下或本人数据权限）"
+            "description": "数据范围（1:全部数据权限 2:自定数据权限 3:本部门数据权限 4:本部门及以下数据权限 5:仅本人数据权限 6:部门及以下或本人数据权限）"
           },
           "menuCheckStrictly": {
             "type": "boolean",
@@ -25198,7 +25198,7 @@
           },
           "accessType": {
             "type": "string",
-            "description": "接入类型 视频流：0 图片：1",
+            "description": "接入类型 视频流:0 图片:1",
             "enum": [
               "0",
               "1",
@@ -25216,15 +25216,15 @@
           },
           "custom": {
             "type": "string",
-            "description": "自定义参数，不做处理，回调时原样返回"
+            "description": "自定义参数,不做处理,回调时原样返回"
           },
           "isMask": {
             "type": "boolean",
-            "description": "是否开启掩码，0 不开启，1 开启；默认为0"
+            "description": "是否开启掩码,0 不开启,1 开启；默认为0"
           },
           "isPoly": {
             "type": "boolean",
-            "description": "是否开启多边形，0 不开启，1 开启；默认为0"
+            "description": "是否开启多边形,0 不开启,1 开启；默认为0"
           },
           "enable": {
             "type": "boolean",
@@ -25249,7 +25249,7 @@
           },
           "analyzeTimeList": {
             "type": "string",
-            "description": "分析时间段，格式：[{\"startTime\":\"00:00\",\"endTime\":\"23:59\"}] - 视频流类型摄像头必需"
+            "description": "分析时间段,格式:[{\"startTime\":\"00:00\",\"endTime\":\"23:59\"}] - 视频流类型摄像头必需"
           },
           "condition": {
             "$ref": "#/components/schemas/CameraCondition",
@@ -25455,7 +25455,7 @@
           },
           "province": {
             "type": "string",
-            "description": "省\n <p>\n 级联下拉，仅判断是否选了"
+            "description": "省\n <p>\n 级联下拉,仅判断是否选了"
           },
           "provinceId": {
             "type": "integer",
@@ -26190,7 +26190,7 @@
           },
           "dataScope": {
             "type": "string",
-            "description": "数据范围（1：全部数据权限 2：自定数据权限 3：本部门数据权限 4：本部门及以下数据权限 5：仅本人数据权限 6：部门及以下或本人数据权限）"
+            "description": "数据范围（1:全部数据权限 2:自定数据权限 3:本部门数据权限 4:本部门及以下数据权限 5:仅本人数据权限 6:部门及以下或本人数据权限）"
           },
           "menuCheckStrictly": {
             "type": "boolean",
@@ -26643,11 +26643,11 @@
           "expireIn": {
             "type": "integer",
             "format": "int32",
-            "description": "用户的授权令牌的有效期，部分平台可能没有"
+            "description": "用户的授权令牌的有效期,部分平台可能没有"
           },
           "refreshToken": {
             "type": "string",
-            "description": "刷新令牌，部分平台可能没有"
+            "description": "刷新令牌,部分平台可能没有"
           },
           "openId": {
             "type": "string",
@@ -26671,7 +26671,7 @@
           },
           "accessCode": {
             "type": "string",
-            "description": "平台的授权信息，部分平台可能没有"
+            "description": "平台的授权信息,部分平台可能没有"
           },
           "unionId": {
             "type": "string",
@@ -26679,35 +26679,35 @@
           },
           "scope": {
             "type": "string",
-            "description": "授予的权限，部分平台可能没有"
+            "description": "授予的权限,部分平台可能没有"
           },
           "tokenType": {
             "type": "string",
-            "description": "个别平台的授权信息，部分平台可能没有"
+            "description": "个别平台的授权信息,部分平台可能没有"
           },
           "idToken": {
             "type": "string",
-            "description": "id token，部分平台可能没有"
+            "description": "id token,部分平台可能没有"
           },
           "macAlgorithm": {
             "type": "string",
-            "description": "小米平台用户的附带属性，部分平台可能没有"
+            "description": "小米平台用户的附带属性,部分平台可能没有"
           },
           "macKey": {
             "type": "string",
-            "description": "小米平台用户的附带属性，部分平台可能没有"
+            "description": "小米平台用户的附带属性,部分平台可能没有"
           },
           "code": {
             "type": "string",
-            "description": "用户的授权code，部分平台可能没有"
+            "description": "用户的授权code,部分平台可能没有"
           },
           "oauthToken": {
             "type": "string",
-            "description": "Twitter平台用户的附带属性，部分平台可能没有"
+            "description": "Twitter平台用户的附带属性,部分平台可能没有"
           },
           "oauthTokenSecret": {
             "type": "string",
-            "description": "Twitter平台用户的附带属性，部分平台可能没有"
+            "description": "Twitter平台用户的附带属性,部分平台可能没有"
           },
           "createTime": {
             "type": "string",
@@ -27125,11 +27125,11 @@
           },
           "icon": {
             "type": "string",
-            "description": "设置该路由的图标，对应路径src/assets/icons/svg"
+            "description": "设置该路由的图标,对应路径src/assets/icons/svg"
           },
           "noCache": {
             "type": "boolean",
-            "description": "设置为true，则不会被 <keep-alive>缓存"
+            "description": "设置为true,则不会被 <keep-alive>缓存"
           },
           "link": {
             "type": "string",
@@ -27170,11 +27170,11 @@
           },
           "hidden": {
             "type": "boolean",
-            "description": "是否隐藏路由，当设置 true 的时候该路由不会再侧边栏出现"
+            "description": "是否隐藏路由,当设置 true 的时候该路由不会再侧边栏出现"
           },
           "redirect": {
             "type": "string",
-            "description": "重定向地址，当设置 noRedirect 的时候该路由在面包屑导航中不可被点击"
+            "description": "重定向地址,当设置 noRedirect 的时候该路由在面包屑导航中不可被点击"
           },
           "component": {
             "type": "string",
@@ -27182,11 +27182,11 @@
           },
           "query": {
             "type": "string",
-            "description": "路由参数：如 {\"id\": 1, \"name\": \"ry\"}"
+            "description": "路由参数:如 {\"id\": 1, \"name\": \"ry\"}"
           },
           "alwaysShow": {
             "type": "boolean",
-            "description": "当你一个路由下面的 children 声明的路由大于1个时，自动会变成嵌套的模式--如组件页面"
+            "description": "当你一个路由下面的 children 声明的路由大于1个时,自动会变成嵌套的模式--如组件页面"
           },
           "meta": {
             "$ref": "#/components/schemas/MetaVo",
@@ -28171,7 +28171,7 @@
           },
           "accessType": {
             "type": "string",
-            "description": "接入类型 视频流：VIDEO_STREAM 图片：IMAGE",
+            "description": "接入类型 视频流:VIDEO_STREAM 图片:IMAGE",
             "enum": [
               "0",
               "1",
@@ -28217,7 +28217,7 @@
           },
           "analyzeTimeList": {
             "type": "string",
-            "description": "分析时间段，格式：[{\"startTime\":\"00:00\",\"endTime\":\"23:59\"}]"
+            "description": "分析时间段,格式:[{\"startTime\":\"00:00\",\"endTime\":\"23:59\"}]"
           },
           "custom": {
             "type": "string",

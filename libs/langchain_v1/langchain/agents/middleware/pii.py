@@ -134,45 +134,45 @@ class PIIMiddleware(AgentMiddleware):
             ],
         )
         ```
-    
+
 
     中文翻译:
     检测并处理对话中的个人身份信息 (PII)。
     该中间件检测常见的 PII 类型并应用可配置策略
     来处理它们。它可以检测电子邮件、信用卡、IP 地址、MAC 地址和
     用户输入和代理输出中的 URL。
-    内置 PII 类型：
-    - `电子邮件`：电子邮件地址
-    - `credit_card`：信用卡号（使用 Luhn 算法验证）
-    - `ip`：IP 地址（使用 stdlib 验证）
+    内置 PII 类型:
+    - `电子邮件`:电子邮件地址
+    - `credit_card`:信用卡号（使用 Luhn 算法验证）
+    - `ip`:IP 地址（使用 stdlib 验证）
     - `mac_address`: MAC 地址
-    - `url`：URL（`http`/`https` 和裸 URL）
-    策略：
-    - `block`：检测到 PII 时引发异常
-    - `redact`：将 PII 替换为 `[REDACTED_TYPE]` 占位符
-    - `mask`：部分屏蔽 PII（例如信用卡的 `****-****-****-1234`）
-    - `hash`：用确定性哈希替换 PII（例如，`<email_hash:a1b2c3d4>`）
-    策略选择指南：
+    - `url`:URL（`http`/`https` 和裸 URL）
+    策略:
+    - `block`:检测到 PII 时引发异常
+    - `redact`:将 PII 替换为 `[REDACTED_TYPE]` 占位符
+    - `mask`:部分屏蔽 PII（例如信用卡的 `****-****-****-1234`）
+    - `hash`:用确定性哈希替换 PII（例如,`<email_hash:a1b2c3d4>`）
+    策略选择指南:
     |战略|保留身份？ |最适合 |
     | -------- | ------------------- | --------------------------------------- |
     | `块` |不适用 |完全避免 PII |
-    | `编辑` |没有 |一般合规性，日志清理 |
+    | `编辑` |没有 |一般合规性,日志清理 |
     | `面具` |没有 |人类可读性、客户服务用户界面 |
     | `哈希` |是（化名）|分析、调试 |
-    示例：
+    示例:
         ````蟒蛇
         从 langchain.agents.middleware 导入 PIIMiddleware
         从 langchain.agents 导入 create_agent
         # 编辑用户输入中的所有电子邮件
         代理=创建_代理（
-            “openai：gpt-5”，
+            “openai:gpt-5”,
             中间件=[
-                PIIMiddleware（“电子邮件”，策略=“redact”），
+                PIIMiddleware（“电子邮件”,策略=“redact”）,
             ],
         ）
         # 针对不同的 PII 类型使用不同的策略
         代理=创建_代理（
-            “openai：gpt-4o”，
+            “openai:gpt-4o”,
             中间件=[
                 PIIMiddleware(“credit_card”,策略=“掩码”),
                 PIIMiddleware(“url”,策略=“redact”),
@@ -181,19 +181,20 @@ class PIIMiddleware(AgentMiddleware):
         ）
         # 使用正则表达式自定义 PII 类型
         代理=创建_代理（
-            “openai：gpt-5”，
+            “openai:gpt-5”,
             中间件=[
                 PIIMiddleware("api_key", detector=r"sk-[a-zA-Z0-9]{32}", Strategy="block"),
             ],
         ）
-        ````"""
+        ````
+    """
 
     def __init__(
         self,
         # From a typing point of view, the literals are covered by 'str'.
-        # 中文: 从打字的角度来看，文字被“str”覆盖。
+        # 中文: 从打字的角度来看,文字被“str”覆盖。
         # Nonetheless, we escape PYI051 to keep hints and autocompletion for the caller.
-        # 中文: 尽管如此，我们还是转义了 PYI051 来为调用者保留提示和自动完成功能。
+        # 中文: 尽管如此,我们还是转义了 PYI051 来为调用者保留提示和自动完成功能。
         pii_type: Literal["email", "credit_card", "ip", "mac_address", "url"] | str,  # noqa: PYI051
         *,
         strategy: Literal["block", "redact", "mask", "hash"] = "redact",
@@ -230,30 +231,31 @@ class PIIMiddleware(AgentMiddleware):
 
         Raises:
             ValueError: If `pii_type` is not built-in and no detector is provided.
-        
+
 
         中文翻译:
         初始化PII检测中间件。
-        参数：
-            pii_type：要检测的 PII 类型。
+        参数:
+            pii_type:要检测的 PII 类型。
                 可以是内置类型（`email`、`credit_card`、`ip`、`mac_address`、
                 `url`) 或自定义类型名称。
-            策略：如何处理检测到的 PII。
-                选项：
+            策略:如何处理检测到的 PII。
+                选项:
                 * `block`: 当检测到 PII 时引发 `PIIDetectionError`
-                * `redact`：替换为 `[REDACTED_TYPE]` 占位符
-                * `mask`：部分屏蔽 PII（显示最后几个字符）
-                * `hash`：替换为确定性哈希（格式：`<type_hash:digest>`）
-            detector：自定义检测器函数或正则表达式模式。
+                * `redact`:替换为 `[REDACTED_TYPE]` 占位符
+                * `mask`:部分屏蔽 PII（显示最后几个字符）
+                * `hash`:替换为确定性哈希（格式:`<type_hash:digest>`）
+            detector:自定义检测器函数或正则表达式模式。
                 * If `Callable`: 接受内容字符串并返回的函数
                     `PIIMatch` 对象列表
                 * If `str`: 匹配 PII 的正则表达式模式
-                * 如果“无”：使用内置检测器检测“pii_type”
-            apply_to_input：模型调用前是否检查用户消息。
-            apply_to_output：模型调用后是否检查AI消息。
-            apply_to_tool_results：工具执行后是否检查工具结果消息。
-        加薪：
-            ValueError：如果“pii_type”不是内置的并且未提供检测器。"""
+                * 如果“无”:使用内置检测器检测“pii_type”
+            apply_to_input:模型调用前是否检查用户消息。
+            apply_to_output:模型调用后是否检查AI消息。
+            apply_to_tool_results:工具执行后是否检查工具结果消息。
+        加薪:
+            ValueError:如果“pii_type”不是内置的并且未提供检测器。
+        """
         super().__init__()
 
         self.apply_to_input = apply_to_input
@@ -274,14 +276,16 @@ class PIIMiddleware(AgentMiddleware):
         """Name of the middleware.
 
         中文翻译:
-        中间件的名称。"""
+        中间件的名称。
+        """
         return f"{self.__class__.__name__}[{self.pii_type}]"
 
     def _process_content(self, content: str) -> tuple[str, list[PIIMatch]]:
         """Apply the configured redaction rule to the provided content.
 
         中文翻译:
-        将配置的密文规则应用于提供的内容。"""
+        将配置的密文规则应用于提供的内容。
+        """
         matches = self.detector(content)
         if not matches:
             return content, []
@@ -307,18 +311,19 @@ class PIIMiddleware(AgentMiddleware):
 
         Raises:
             PIIDetectionError: If PII is detected and strategy is `'block'`.
-        
+
 
         中文翻译:
         在模型调用之前检查 PII 的用户消息和工具结果。
-        参数：
-            状态：当前代理状态。
-            运行时：语言图运行时。
-        返回：
-            根据策略处理 PII 的更新状态，如果没有 PII，则为“无”
+        参数:
+            状态:当前代理状态。
+            运行时:语言图运行时。
+        返回:
+            根据策略处理 PII 的更新状态,如果没有 PII,则为“无”
                 检测到。
-        加薪：
-            PIIDetectionError：如果检测到 PII 并且策略为“阻止”。"""
+        加薪:
+            PIIDetectionError:如果检测到 PII 并且策略为“阻止”。
+        """
         if not self.apply_to_input and not self.apply_to_tool_results:
             return None
 
@@ -362,7 +367,7 @@ class PIIMiddleware(AgentMiddleware):
         # 中文: 检查工具结果（如果启用）
         if self.apply_to_tool_results:
             # Find the last AIMessage, then process all `ToolMessage` objects after it
-            # 中文: 找到最后一个AIMessage，然后处理它后面的所有`ToolMessage`对象
+            # 中文: 找到最后一个AIMessage,然后处理它后面的所有`ToolMessage`对象
             last_ai_idx = None
             for i in range(len(messages) - 1, -1, -1):
                 if isinstance(messages[i], AIMessage):
@@ -420,18 +425,19 @@ class PIIMiddleware(AgentMiddleware):
 
         Raises:
             PIIDetectionError: If PII is detected and strategy is `'block'`.
-        
+
 
         中文翻译:
         在模型调用之前异步检查 PII 的用户消息和工具结果。
-        参数：
-            状态：当前代理状态。
-            运行时：语言图运行时。
-        返回：
-            根据策略处理 PII 的更新状态，如果没有 PII，则为“无”
+        参数:
+            状态:当前代理状态。
+            运行时:语言图运行时。
+        返回:
+            根据策略处理 PII 的更新状态,如果没有 PII,则为“无”
                 检测到。
-        加薪：
-            PIIDetectionError：如果检测到 PII 并且策略为“阻止”。"""
+        加薪:
+            PIIDetectionError:如果检测到 PII 并且策略为“阻止”。
+        """
         return self.before_model(state, runtime)
 
     @override
@@ -452,18 +458,19 @@ class PIIMiddleware(AgentMiddleware):
 
         Raises:
             PIIDetectionError: If PII is detected and strategy is `'block'`.
-        
+
 
         中文翻译:
         模型调用后检查 PII 的 AI 消息。
-        参数：
-            状态：当前代理状态。
-            运行时：语言图运行时。
-        返回：
-            根据策略处理 PII 的更新状态，如果没有 PII，则为 None
+        参数:
+            状态:当前代理状态。
+            运行时:语言图运行时。
+        返回:
+            根据策略处理 PII 的更新状态,如果没有 PII,则为 None
                 检测到。
-        加薪：
-            PIIDetectionError：如果检测到 PII 并且策略为“阻止”。"""
+        加薪:
+            PIIDetectionError:如果检测到 PII 并且策略为“阻止”。
+        """
         if not self.apply_to_output:
             return None
 
@@ -526,18 +533,19 @@ class PIIMiddleware(AgentMiddleware):
 
         Raises:
             PIIDetectionError: If PII is detected and strategy is `'block'`.
-        
+
 
         中文翻译:
         模型调用后异步检查 PII 的 AI 消息。
-        参数：
-            状态：当前代理状态。
-            运行时：语言图运行时。
-        返回：
-            根据策略处理 PII 的更新状态，如果没有 PII，则为 None
+        参数:
+            状态:当前代理状态。
+            运行时:语言图运行时。
+        返回:
+            根据策略处理 PII 的更新状态,如果没有 PII,则为 None
                 检测到。
-        加薪：
-            PIIDetectionError：如果检测到 PII 并且策略为“阻止”。"""
+        加薪:
+            PIIDetectionError:如果检测到 PII 并且策略为“阻止”。
+        """
         return self.after_model(state, runtime)
 
 

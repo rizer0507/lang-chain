@@ -1,13 +1,13 @@
 """根据条件选择执行分支的 Runnable 模块。
 
-本模块提供 `RunnableBranch`，它根据条件函数的求值结果选择要执行的分支。
+本模块提供 `RunnableBranch`,它根据条件函数的求值结果选择要执行的分支。
 
 核心概念:
 ---------
-RunnableBranch 类似于编程语言中的 if-elif-else 语句：
+RunnableBranch 类似于编程语言中的 if-elif-else 语句:
 1. 依次求值每个条件
 2. 执行第一个条件为 True 的分支
-3. 如果所有条件都为 False，执行默认分支
+3. 如果所有条件都为 False,执行默认分支
 
 与 RouterRunnable 的区别:
 ---------
@@ -31,9 +31,9 @@ RunnableBranch 类似于编程语言中的 if-elif-else 语句：
 ... )
 >>>
 >>> branch.invoke("hello")  # "HELLO"
->>> branch.invoke(5)        # 6
->>> branch.invoke(3.14)     # 6.28
->>> branch.invoke(None)     # "默认输出"
+>>> branch.invoke(5)  # 6
+>>> branch.invoke(3.14)  # 6.28
+>>> branch.invoke(None)  # "默认输出"
 
 实际应用示例:
 ---------
@@ -107,7 +107,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
     1. 按顺序求值每个条件
     2. 选择第一个求值为 True 的条件对应的 Runnable
     3. 用输入调用该 Runnable
-    4. 如果所有条件都为 False，则运行默认分支
+    4. 如果所有条件都为 False,则运行默认分支
 
     属性:
     -----
@@ -128,7 +128,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
         )
 
         branch.invoke("hello")  # "HELLO"
-        branch.invoke(None)     # "goodbye"
+        branch.invoke(None)  # "goodbye"
         ```
     """
 
@@ -156,7 +156,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
         参数格式: (条件1, 分支1), (条件2, 分支2), ..., 默认分支
 
         Args:
-            *branches: `(条件, Runnable)` 对的列表，最后一个是默认分支。
+            *branches: `(条件, Runnable)` 对的列表,最后一个是默认分支。
                 条件可以是返回布尔值的 Runnable、Callable 或异步 Callable。
                 分支可以是 RunnableLike（Runnable、Callable 或 Mapping）。
 
@@ -169,9 +169,9 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
         使用示例:
             ```python
             branch = RunnableBranch(
-                (条件1, 分支1),  # 如果条件1为True，执行分支1
-                (条件2, 分支2),  # 否则如果条件2为True，执行分支2
-                默认分支,        # 否则执行默认分支
+                (条件1, 分支1),  # 如果条件1为True,执行分支1
+                (条件2, 分支2),  # 否则如果条件2为True,执行分支2
+                默认分支,  # 否则执行默认分支
             )
             ```
         """
@@ -197,15 +197,12 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
 
         for branch in branches[:-1]:
             if not isinstance(branch, (tuple, list)):
-                msg = (
-                    f"RunnableBranch 的分支必须是元组或列表，"
-                    f"而不是 {type(branch)}"
-                )
+                msg = f"RunnableBranch 的分支必须是元组或列表,而不是 {type(branch)}"
                 raise TypeError(msg)
 
             if len(branch) != _MIN_BRANCHES:
                 msg = (
-                    f"RunnableBranch 的分支必须是长度为 2 的元组或列表，"
+                    f"RunnableBranch 的分支必须是长度为 2 的元组或列表,"
                     f"而不是 {len(branch)}"
                 )
                 raise ValueError(msg)
@@ -225,7 +222,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
 
     @classmethod
     def is_lc_serializable(cls) -> bool:
-        """返回 True，表示此类可序列化。"""
+        """返回 True,表示此类可序列化。"""
         return True
 
     @classmethod
@@ -277,12 +274,12 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
     def invoke(
         self, input: Input, config: RunnableConfig | None = None, **kwargs: Any
     ) -> Output:
-        """首先求值条件，然后执行 True 或默认分支。
+        """首先求值条件,然后执行 True 或默认分支。
 
         工作流程:
         1. 依次求值每个条件
-        2. 如果条件为 True，执行对应的分支并返回
-        3. 如果所有条件都为 False，执行默认分支
+        2. 如果条件为 True,执行对应的分支并返回
+        3. 如果所有条件都为 False,执行默认分支
 
         Args:
             input: 传递给 Runnable 的输入。
@@ -314,7 +311,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
                     ),
                 )
 
-                # 如果条件为 True，执行对应分支
+                # 如果条件为 True,执行对应分支
                 if expression_value:
                     output = runnable.invoke(
                         input,
@@ -326,7 +323,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
                     )
                     break
             else:
-                # 所有条件都为 False，执行默认分支
+                # 所有条件都为 False,执行默认分支
                 output = self.default.invoke(
                     input,
                     config=patch_config(
@@ -396,7 +393,7 @@ class RunnableBranch(RunnableSerializable[Input, Output]):
         config: RunnableConfig | None = None,
         **kwargs: Any | None,
     ) -> Iterator[Output]:
-        """首先求值条件，然后流式执行选中的分支。
+        """首先求值条件,然后流式执行选中的分支。
 
         Args:
             input: 传递给 Runnable 的输入。

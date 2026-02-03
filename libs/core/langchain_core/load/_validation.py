@@ -12,7 +12,7 @@ During serialization, plain dicts (user data) that contain an `'lc'` key are wra
 ```python
 {"lc": 1, ...}  # user data that looks like LC object
 # becomes:
-# 中文: 变成：
+# 中文: 变成:
 {"__lc_escaped__": {"lc": 1, ...}}
 ```
 
@@ -21,17 +21,17 @@ NOT instantiated as LC objects.
 
 中文翻译:
 LangChain 序列化的验证实用程序。
-提供基于转义的保护，防止序列化对象中的注入攻击。的
-方法使用白名单设计：仅由以下人员明确生成的字典
-在反序列化过程中，`Serialized.to_json()` 被视为 LC 对象。
+提供基于转义的保护,防止序列化对象中的注入攻击。的
+方法使用白名单设计:仅由以下人员明确生成的字典
+在反序列化过程中,`Serialized.to_json()` 被视为 LC 对象。
 ## 转义是如何进行的
-在序列化期间，包含“lc”键的普通字典（用户数据）被包装：
+在序列化期间,包含“lc”键的普通字典（用户数据）被包装:
 ````蟒蛇
 {"lc": 1, ...} # 看起来像 LC 对象的用户数据
-# 变为：
-{“__lc_escaped__”：{“lc”：1，...}}
+# 变为:
+{“__lc_escaped__”:{“lc”:1,...}}
 ````
-在反序列化期间，转义的字典被解开并作为普通字典返回，
+在反序列化期间,转义的字典被解开并作为普通字典返回,
 未实例化为 LC 对象。
 """
 
@@ -45,7 +45,7 @@ we wrap it as {"__lc_escaped__": {...original...}}.
 
 中文翻译:
 Sentinel key 用于在序列化期间标记转义的用户字典。
-当普通字典包含“lc”键（可能与 LC 对象混淆）时，
+当普通字典包含“lc”键（可能与 LC 对象混淆）时,
 我们将其包装为 {"__lc_escaped__": {...original...}}。
 """
 
@@ -57,13 +57,14 @@ def _needs_escaping(obj: dict[str, Any]) -> bool:
 
     1. It has an `'lc'` key (could be confused with LC serialization format)
     2. It has only the escape key (would be mistaken for an escaped dict)
-    
+
 
     中文翻译:
     检查字典是否需要转义以防止与 LC 对象混淆。
-    如果出现以下情况，则需要转义字典：
+    如果出现以下情况,则需要转义字典:
     1.它有一个“lc”密钥（可能与 LC 序列化格式混淆）
-    2.它只有转义键（会被误认为是转义字典）"""
+    2.它只有转义键（会被误认为是转义字典）
+    """
     return "lc" in obj or (len(obj) == 1 and _LC_ESCAPED_KEY in obj)
 
 
@@ -74,14 +75,15 @@ def _escape_dict(obj: dict[str, Any]) -> dict[str, Any]:
         ```python
         {"key": "value"}  # becomes {"__lc_escaped__": {"key": "value"}}
         ```
-    
+
 
     中文翻译:
     在转义标记中包含一个字典。
-    示例：
+    示例:
         ````蟒蛇
         {"key": "value"} # 变为 {"__lc_escaped__": {"key": "value"}}
-        ````"""
+        ````
+    """
     return {_LC_ESCAPED_KEY: obj}
 
 
@@ -92,14 +94,15 @@ def _is_escaped_dict(obj: dict[str, Any]) -> bool:
         ```python
         {"__lc_escaped__": {...}}  # is an escaped dict
         ```
-    
+
 
     中文翻译:
     检查字典是否是转义的用户字典。
-    示例：
+    示例:
         ````蟒蛇
         {"__lc_escaped__": {...}} # 是一个转义字典
-        ````"""
+        ````
+    """
     return len(obj) == 1 and _LC_ESCAPED_KEY in obj
 
 
@@ -114,16 +117,17 @@ def _serialize_value(obj: Any) -> Any:
 
     Returns:
         The serialized value with user dicts escaped as needed.
-    
+
 
     中文翻译:
     通过转义用户字典来序列化一个值。
-    对 kwarg 值进行递归调用，以避免任何可能混淆的普通字典
+    对 kwarg 值进行递归调用,以避免任何可能混淆的普通字典
     与 LC 对象。
-    参数：
-        obj：要序列化的值。
-    返回：
-        带有用户字典的序列化值根据需要进行转义。"""
+    参数:
+        obj:要序列化的值。
+    返回:
+        带有用户字典的序列化值根据需要进行转义。
+    """
     from langchain_core.load.serializable import (  # noqa: PLC0415
         Serializable,
         to_json_not_implemented,
@@ -141,7 +145,7 @@ def _serialize_value(obj: Any) -> Any:
         # Check if dict needs escaping BEFORE recursing into values.
         # 中文: 检查 dict 是否需要在递归到值之前转义。
         # If it needs escaping, wrap it as-is - the contents are user data that
-        # 中文: 如果需要转义，请按原样包装它 - 内容是用户数据
+        # 中文: 如果需要转义,请按原样包装它 - 内容是用户数据
         # will be returned as-is during deserialization (no instantiation).
         # 中文: 将在反序列化期间按原样返回（无实例化）。
         # This prevents re-escaping of already-escaped nested content.
@@ -165,7 +169,8 @@ def _is_lc_secret(obj: Any) -> bool:
     """Check if an object is a LangChain secret marker.
 
     中文翻译:
-    检查一个对象是否是LangChain秘密标记。"""
+    检查一个对象是否是LangChain秘密标记。
+    """
     expected_num_keys = 3
     return (
         isinstance(obj, dict)
@@ -189,18 +194,19 @@ def _serialize_lc_object(obj: Any) -> dict[str, Any]:
         Kwargs values are processed with `_serialize_value` to escape user data (like
         metadata) that contains `'lc'` keys. Secret fields (from `lc_secrets`) are
         skipped because `to_json()` replaces their values with secret markers.
-    
+
 
     中文翻译:
     通过在 kwargs 中转义用户数据来序列化“可序列化”对象。
-    参数：
-        obj：要序列化的“可序列化”对象。
-    返回：
+    参数:
+        obj:要序列化的“可序列化”对象。
+    返回:
         带有 kwargs 格式的用户数据的序列化字典根据需要进行转义。
-    注意：
+    注意:
         Kwargs 值使用 `_serialize_value` 进行处理以转义用户数据（例如
         元数据）包含“lc”键。秘密字段（来自“lc_secrets”）是
-        跳过，因为 `to_json()` 用秘密标记替换它们的值。"""
+        跳过,因为 `to_json()` 用秘密标记替换它们的值。
+    """
     from langchain_core.load.serializable import Serializable  # noqa: PLC0415
 
     if not isinstance(obj, Serializable):
@@ -236,24 +242,25 @@ def _unescape_value(obj: Any) -> Any:
 
     Returns:
         The unescaped value.
-    
+
 
     中文翻译:
-    对值进行取消转义，处理字典值和列表中的转义标记。
-    当遇到转义字典时（`{"__lc_escaped__": ...}`），它是
-    拆开包装，内容按原样返回（无需进一步处理）。
+    对值进行取消转义,处理字典值和列表中的转义标记。
+    当遇到转义字典时（`{"__lc_escaped__": ...}`）,它是
+    拆开包装,内容按原样返回（无需进一步处理）。
     这些内容代表不应修改的用户数据。
-    对于常规字典和列表，我们递归查找任何嵌套的转义标记。
-    参数：
-        obj：要取消转义的值。
-    返回：
-        未转义的值。"""
+    对于常规字典和列表,我们递归查找任何嵌套的转义标记。
+    参数:
+        obj:要取消转义的值。
+    返回:
+        未转义的值。
+    """
     if isinstance(obj, dict):
         if _is_escaped_dict(obj):
             # Unwrap and return the user data as-is (no further unescaping).
             # 中文: 解开并按原样返回用户数据（不再进一步转义）。
             # The contents are user data that may contain more escape keys,
-            # 中文: 内容是可能包含更多转义键的用户数据，
+            # 中文: 内容是可能包含更多转义键的用户数据,
             # but those are part of the user's actual data.
             # 中文: 但这些是用户实际数据的一部分。
             return obj[_LC_ESCAPED_KEY]

@@ -27,7 +27,7 @@ CREATE TABLE `ai_server`  (
   `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '服务名称',
   `rgb` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '绘制颜色',
   `type` tinyint NOT NULL DEFAULT 0 COMMENT '服务类型（0单服务 1复合服务）',
-  `child_list` json NULL COMMENT '子服务列表（复合类型时，该值必填）',
+  `child_list` json NULL COMMENT '子服务列表（复合类型时,该值必填）',
   `description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '服务描述',
   `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态（0停用 1启用）',
   `create_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '创建者',

@@ -1,12 +1,12 @@
 """消息提示模板基类模块。
 
-本模块定义了 `BaseMessagePromptTemplate`，这是所有消息提示模板的抽象基类。
+本模块定义了 `BaseMessagePromptTemplate`,这是所有消息提示模板的抽象基类。
 消息提示模板用于在 ChatPromptTemplate 中生成聊天消息。
 
 核心概念:
 ---------
-在 LangChain 的聊天模型中，消息分为几种类型：
-- SystemMessage: 系统消息，用于设定 AI 的行为
+在 LangChain 的聊天模型中,消息分为几种类型:
+- SystemMessage: 系统消息,用于设定 AI 的行为
 - HumanMessage: 用户消息
 - AIMessage: AI 的回复
 - ChatMessage: 自定义角色的消息
@@ -57,7 +57,7 @@ if TYPE_CHECKING:
 class BaseMessagePromptTemplate(Serializable, ABC):
     """消息提示模板的基类。
 
-    这是一个抽象基类，定义了消息提示模板的标准接口。
+    这是一个抽象基类,定义了消息提示模板的标准接口。
     所有消息提示模板都必须实现 `format_messages()` 方法和 `input_variables` 属性。
 
     与 StringPromptTemplate 的区别:
@@ -77,15 +77,15 @@ class BaseMessagePromptTemplate(Serializable, ABC):
     ---------
     >>> from langchain_core.prompts.chat import HumanMessagePromptTemplate
     >>>
-    >>> template = HumanMessagePromptTemplate.from_template("你好，{name}！")
+    >>> template = HumanMessagePromptTemplate.from_template("你好,{name}！")
     >>> messages = template.format_messages(name="世界")
     >>> messages[0].content
-    "你好，世界！"
+    "你好,世界！"
     """
 
     @classmethod
     def is_lc_serializable(cls) -> bool:
-        """返回 True，表示此类可序列化。
+        """返回 True,表示此类可序列化。
 
         这使得消息模板可以被保存和加载。
         """
@@ -102,9 +102,9 @@ class BaseMessagePromptTemplate(Serializable, ABC):
 
     @abstractmethod
     def format_messages(self, **kwargs: Any) -> list[BaseMessage]:
-        """从关键字参数格式化消息，返回 BaseMessage 对象列表。
+        """从关键字参数格式化消息,返回 BaseMessage 对象列表。
 
-        这是消息模板的核心方法，必须由子类实现。
+        这是消息模板的核心方法,必须由子类实现。
 
         Args:
             **kwargs: 用于格式化的关键字参数。

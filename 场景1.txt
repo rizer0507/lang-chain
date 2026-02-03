@@ -1,0 +1,27 @@
+你是一个数据分析师，你的老板让你：“把这周的销售数据跑一下，把增长最差的那个品类找出来，发个邮件给对应的负责人骂一顿（开玩笑，提醒一下）。”
+
+现在的 Agent 是怎么处理这个流程的？
+
+Step 1: 感知与意图识别 (The Input) 用户输入这句指令。Agent 的 Gateway（网关）首先拦截。 网关判断：这是个复杂任务，不是简单的闲聊。 于是，Router（路由）把任务丢给 Planner Agent（规划专员）。
+
+Step 2: 任务拆解 (The Decomposition) Planner Agent（通常是一个由强力模型微调过的 Agent）开始碎碎念（Internal Monologue）：
+
+“老板要分析数据，我需要先拿到数据。-> 调用数据库工具。” “老板要找增长最差的。-> 调用代码解释器，写个 Pandas 脚本算一下环比增长。” “老板要发邮件。-> 我得先查这个品类的负责人是谁。-> 调用企业通讯录工具。” “最后发邮件。-> 调用 Outlook 工具。”
+
+它生成了一个 DAG（有向无环图）的任务链。
+
+Step 3: 执行循环 (The Execution Loop - 也是坑最多的地方)
+
+回合一： Agent 伸手去调数据库。
+
+系统报错： Access Denied。 2023年的Agent： 两手一摊，告诉用户“我挂了”。 2025年的Agent： 触发 Error Handling 机制。它会自我反思：“哎哟，权限不够。那我能不能换个方式？比如让用户上传 CSV 文件？” 它反馈给用户：“主公，数据库连不上，您手头有 Excel 表吗？” 用户上传 Excel。
+
+回合二： Agent 拿到 Excel，扔给 Code Interpreter（代码解释器）。 它自动写了一段 Python 代码：df = pd.read_excel(‘data.xlsx’); result = df.sort_values(‘growth’)。
+
+代码报错： KeyError: ‘growth’。 Agent 再看一眼 Excel 表头：“哦，原来叫 ‘MoM_Growth’，不叫 ‘growth’。” Self-Correction（自我修正）： 修改代码，重跑。成功！算出“拖鞋”品类增长最差，-20%。
+
+回合三： Agent 去查通讯录：“谁管拖鞋？”
+
+工具返回：“张三”。 Agent 再去查张三的邮箱。
+
+回合四： Agent 撰写邮件草稿。 这里有个关键点：Human-in-the-loop（人类在环）。 Agent 绝对不能直接发出去！万一它幻觉了，写了一句脏话怎么办？ 架构上，这里会挂起（Suspend），弹窗给用户：“邮件写好了，发给张三，内容如下，您看行吗？” 用户点“发送”。 Agent 调用 Outlook API，任务结束。

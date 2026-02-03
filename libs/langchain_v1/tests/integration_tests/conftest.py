@@ -29,7 +29,7 @@ def test_dir() -> Path:
 
 
 # This fixture returns a string containing the path to the cassette directory for the
-# 中文: 该装置返回一个字符串，其中包含磁带目录的路径
+# 中文: 该装置返回一个字符串,其中包含磁带目录的路径
 # current module
 # 中文: 当前模块
 @pytest.fixture(scope="module")

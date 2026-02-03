@@ -1,7 +1,8 @@
 """Parser for JSON output.
 
 中文翻译:
-JSON 输出的解析器。"""
+JSON 输出的解析器。
+"""
 
 from __future__ import annotations
 
@@ -43,16 +44,17 @@ class JsonOutputParser(BaseCumulativeTransformOutputParser[Any]):
 
     In streaming, if `diff` is set to `True`, yields JSONPatch operations describing the
     difference between the previous and the current object.
-    
+
 
     中文翻译:
     解析对 JSON 对象的 LLM 调用的输出。
-    可能是获取结构化数据最可靠的输出解析器，但*不*
+    可能是获取结构化数据最可靠的输出解析器,但*不*
     使用函数调用。
-    当在流模式下使用时，它将生成包含以下内容的部分 JSON 对象：
+    当在流模式下使用时,它将生成包含以下内容的部分 JSON 对象:
     到目前为止已归还的所有钥匙。
-    在流式传输中，如果“diff”设置为“True”，则会生成描述
-    前一个对象和当前对象之间的差异。"""
+    在流式传输中,如果“diff”设置为“True”,则会生成描述
+    前一个对象和当前对象之间的差异。
+    """
 
     pydantic_object: Annotated[type[TBaseModel] | None, SkipValidation()] = None  # type: ignore[valid-type]
     """The Pydantic object to use for validation.
@@ -60,7 +62,7 @@ class JsonOutputParser(BaseCumulativeTransformOutputParser[Any]):
 
     中文翻译:
     用于验证的 Pydantic 对象。
-    如果为“None”，则不执行验证。"""
+    如果为“None”,则不执行验证。"""
 
     @override
     def _diff(self, prev: Any | None, next: Any) -> Any:
@@ -88,20 +90,21 @@ class JsonOutputParser(BaseCumulativeTransformOutputParser[Any]):
 
         Raises:
             OutputParserException: If the output is not valid JSON.
-        
+
 
         中文翻译:
         解析对 JSON 对象的 LLM 调用的结果。
-        参数：
-            结果：LLM 调用的结果。
-            partial：是否解析部分JSON对象。
-                如果为 True，输出将是一个 JSON 对象，其中包含
+        参数:
+            结果:LLM 调用的结果。
+            partial:是否解析部分JSON对象。
+                如果为 True,输出将是一个 JSON 对象,其中包含
                 到目前为止已归还的所有钥匙。
-                如果为“False”，则输出将是完整的 JSON 对象。
-        返回：
+                如果为“False”,则输出将是完整的 JSON 对象。
+        返回:
             解析后的 JSON 对象。
-        加薪：
-            OutputParserException：如果输出不是有效的 JSON。"""
+        加薪:
+            OutputParserException:如果输出不是有效的 JSON。
+        """
         text = result[0].text
         text = text.strip()
         if partial:
@@ -124,14 +127,15 @@ class JsonOutputParser(BaseCumulativeTransformOutputParser[Any]):
 
         Returns:
             The parsed JSON object.
-        
+
 
         中文翻译:
         解析对 JSON 对象的 LLM 调用的输出。
-        参数：
-            文本：LLM 调用的输出。
-        返回：
-            解析后的 JSON 对象。"""
+        参数:
+            文本:LLM 调用的输出。
+        返回:
+            解析后的 JSON 对象。
+        """
         return self.parse_result([Generation(text=text)])
 
     def get_format_instructions(self) -> str:
@@ -139,12 +143,13 @@ class JsonOutputParser(BaseCumulativeTransformOutputParser[Any]):
 
         Returns:
             The format instructions for the JSON output.
-        
+
 
         中文翻译:
         返回 JSON 输出的格式说明。
-        返回：
-            JSON 输出的格式说明。"""
+        返回:
+            JSON 输出的格式说明。
+        """
         if self.pydantic_object is None:
             return "Return a JSON object."
         # Copy schema to avoid altering original Pydantic schema.

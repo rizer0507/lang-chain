@@ -27,9 +27,9 @@ Can be either:
 
 中文翻译:
 用于指定要重试的异常的类型。
-可以是：
+可以是:
 - 要重试的异常类型元组（基于“isinstance”检查）
-- 一个可调用的，如果应该重试，则接受异常并返回“True”
+- 一个可调用的,如果应该重试,则接受异常并返回“True”
 """
 
 OnFailure = Literal["error", "continue"] | Callable[[Exception], str]
@@ -45,13 +45,13 @@ Can be either:
 
 中文翻译:
 用于指定故障处理行为的类型。
-可以是：
+可以是:
 - 文字操作字符串（“错误”或“继续”）
-    - `'error'`：重新引发异常，停止代理执行。
-    - `'继续'`：注入包含错误详细信息的消息，允许代理继续。
-       对于工具重试，将注入包含错误详细信息的“ToolMessage”。
-       对于模型重试，将返回包含错误详细信息的“AIMessage”。
-- 一个可调用的函数，它接受异常并返回错误消息内容的字符串
+    - `'error'`:重新引发异常,停止代理执行。
+    - `'继续'`:注入包含错误详细信息的消息,允许代理继续。
+       对于工具重试,将注入包含错误详细信息的“ToolMessage”。
+       对于模型重试,将返回包含错误详细信息的“AIMessage”。
+- 一个可调用的函数,它接受异常并返回错误消息内容的字符串
 """
 
 
@@ -71,17 +71,18 @@ def validate_retry_params(
 
     Raises:
         ValueError: If any parameter is invalid (negative values).
-    
+
 
     中文翻译:
     验证重试参数。
-    参数：
-        max_retries：最大重试次数。
-        初始延迟：第一次重试之前的初始延迟（以秒为单位）。
-        max_delay：重试之间的最大延迟（以秒为单位）。
-        backoff_factor：指数退避的乘数。
-    加薪：
-        ValueError：如果任何参数无效（负值）。"""
+    参数:
+        max_retries:最大重试次数。
+        初始延迟:第一次重试之前的初始延迟（以秒为单位）。
+        max_delay:重试之间的最大延迟（以秒为单位）。
+        backoff_factor:指数退避的乘数。
+    加薪:
+        ValueError:如果任何参数无效（负值）。
+    """
     if max_retries < 0:
         msg = "max_retries must be >= 0"
         raise ValueError(msg)
@@ -109,16 +110,17 @@ def should_retry_exception(
 
     Returns:
         `True` if the exception should be retried, `False` otherwise.
-    
+
 
     中文翻译:
     检查异常是否应触发重试。
-    参数：
-        exc：发生的异常。
-        retry_on：要重试的异常类型元组，或者可调用的
-            如果应该重试，则接受异常并返回“True”。
-    返回：
-        如果应该重试异常，则为“True”，否则为“False”。"""
+    参数:
+        exc:发生的异常。
+        retry_on:要重试的异常类型元组,或者可调用的
+            如果应该重试,则接受异常并返回“True”。
+    返回:
+        如果应该重试异常,则为“True”,否则为“False”。
+    """
     if callable(retry_on):
         return retry_on(exc)
     return isinstance(exc, retry_on)
@@ -147,20 +149,21 @@ def calculate_delay(
 
     Returns:
         Delay in seconds before next retry.
-    
+
 
     中文翻译:
     使用指数退避和可选抖动计算重试尝试的延迟。
-    参数：
-        retry_number：重试尝试次数（从 0 开始索引）。
-        backoff_factor：指数退避的乘数。
+    参数:
+        retry_number:重试尝试次数（从 0 开始索引）。
+        backoff_factor:指数退避的乘数。
             设置为“0.0”以获得恒定延迟。
-        初始延迟：第一次重试之前的初始延迟（以秒为单位）。
-        max_delay：重试之间的最大延迟（以秒为单位）。
+        初始延迟:第一次重试之前的初始延迟（以秒为单位）。
+        max_delay:重试之间的最大延迟（以秒为单位）。
             限制指数退避增长。
-        jitter：是否添加随机抖动来延迟以避免惊群。
-    返回：
-        下次重试之前的延迟（以秒为单位）。"""
+        jitter:是否添加随机抖动来延迟以避免惊群。
+    返回:
+        下次重试之前的延迟（以秒为单位）。
+    """
     if backoff_factor == 0.0:
         delay = initial_delay
     else:

@@ -1,7 +1,8 @@
 """Fake chat models for testing purposes.
 
 中文翻译:
-用于测试目的的假聊天模型。"""
+用于测试目的的假聊天模型。
+"""
 
 import asyncio
 import re
@@ -25,7 +26,8 @@ class FakeMessagesListChatModel(BaseChatModel):
     """Fake chat model for testing purposes.
 
     中文翻译:
-    用于测试目的的假聊天模型。"""
+    用于测试目的的假聊天模型。
+    """
 
     responses: list[BaseMessage]
     """List of responses to **cycle** through in order.
@@ -71,14 +73,16 @@ class FakeListChatModelError(Exception):
     """Fake error for testing purposes.
 
     中文翻译:
-    用于测试目的的假错误。"""
+    用于测试目的的假错误。
+    """
 
 
 class FakeListChatModel(SimpleChatModel):
     """Fake chat model for testing purposes.
 
     中文翻译:
-    用于测试目的的假聊天模型。"""
+    用于测试目的的假聊天模型。
+    """
 
     responses: list[str]
     """List of responses to **cycle** through in order.
@@ -95,7 +99,7 @@ class FakeListChatModel(SimpleChatModel):
     """If set, raise an error on the specified chunk number during streaming.
 
     中文翻译:
-    如果设置，则在流式传输期间在指定的块编号上引发错误。"""
+    如果设置,则在流式传输期间在指定的块编号上引发错误。"""
 
     @property
     @override
@@ -111,11 +115,12 @@ class FakeListChatModel(SimpleChatModel):
         """Return the next response in the list.
 
         Cycle back to the start if at the end.
-        
+
 
         中文翻译:
         返回列表中的下一个响应。
-        如果结束则循环回到起点。"""
+        如果结束则循环回到起点。
+        """
         if self.sleep is not None:
             time.sleep(self.sleep)
         response = self.responses[self.i]
@@ -216,13 +221,13 @@ class FakeListChatModel(SimpleChatModel):
     ) -> list[AIMessage]:
         if isinstance(config, list):
             # do Not use an async iterator here because need explicit ordering
-            # 中文: 不要在这里使用异步迭代器，因为需要显式排序
+            # 中文: 不要在这里使用异步迭代器,因为需要显式排序
             return [
                 await self.ainvoke(m, c, **kwargs)
                 for m, c in zip(inputs, config, strict=False)
             ]
         # do Not use an async iterator here because need explicit ordering
-        # 中文: 不要在这里使用异步迭代器，因为需要显式排序
+        # 中文: 不要在这里使用异步迭代器,因为需要显式排序
         return [await self.ainvoke(m, config, **kwargs) for m in inputs]
 
 
@@ -230,7 +235,8 @@ class FakeChatModel(SimpleChatModel):
     """Fake Chat Model wrapper for testing purposes.
 
     中文翻译:
-    用于测试目的的假聊天模型包装器。"""
+    用于测试目的的假聊天模型包装器。
+    """
 
     @override
     def _call(
@@ -273,15 +279,16 @@ class GenericFakeChatModel(BaseChatModel):
     * Includes logic to break messages into message chunk to facilitate testing of
         streaming.
 
-    
+
 
     中文翻译:
     可用于测试聊天模型界面的通用假聊天模型。
     * 聊天模型应该可用于同步和异步测试
     * 调用`on_llm_new_token`以允许测试新的回调相关代码
         代币。
-    * 包括将消息分解为消息块的逻辑，以方便测试
-        流式传输。"""
+    * 包括将消息分解为消息块的逻辑,以方便测试
+        流式传输。
+    """
 
     messages: Iterator[AIMessage | str]
     """Get an iterator over messages.
@@ -296,17 +303,17 @@ class GenericFakeChatModel(BaseChatModel):
         Streaming is not implemented yet. We should try to implement it in the future by
         delegating to invoke and then breaking the resulting output into message chunks.
 
-    
+
 
     中文翻译:
     获取消息的迭代器。
-    这可以扩展到接受其他类型，例如 Callables / dicts / strings
-    如果需要的话，使界面更加通用。
+    这可以扩展到接受其他类型,例如 Callables / dicts / strings
+    如果需要的话,使界面更加通用。
     ！！！注释
-        如果你想传递一个列表，你可以使用`iter`将其转换为迭代器。
+        如果你想传递一个列表,你可以使用`iter`将其转换为迭代器。
     ！！！警告
         流媒体尚未实现。我们应该在未来努力实施它
-        委托调用，然后将结果输出分解为消息块。"""
+        委托调用,然后将结果输出分解为消息块。"""
 
     @override
     def _generate(
@@ -439,11 +446,12 @@ class ParrotFakeChatModel(BaseChatModel):
 
     * Chat model should be usable in both sync and async tests
 
-    
+
 
     中文翻译:
     可用于测试聊天模型界面的通用假聊天模型。
-    * 聊天模型应该可用于同步和异步测试"""
+    * 聊天模型应该可用于同步和异步测试
+    """
 
     @override
     def _generate(

@@ -1,10 +1,10 @@
 """路由 Runnable 模块。
 
-本模块提供 `RouterRunnable`，它可以根据输入的键将请求路由到不同的 Runnable。
+本模块提供 `RouterRunnable`,它可以根据输入的键将请求路由到不同的 Runnable。
 
 核心概念:
 ---------
-RouterRunnable 类似于一个路由器或分发器，它:
+RouterRunnable 类似于一个路由器或分发器,它:
 1. 接收一个包含 `key` 和 `input` 的字典
 2. 根据 `key` 选择对应的 Runnable
 3. 将 `input` 传递给选中的 Runnable
@@ -23,15 +23,17 @@ RouterRunnable 类似于一个路由器或分发器，它:
 >>>
 >>> # 定义不同的处理函数
 >>> add = RunnableLambda(func=lambda x: x + 1)
->>> square = RunnableLambda(func=lambda x: x ** 2)
+>>> square = RunnableLambda(func=lambda x: x**2)
 >>> double = RunnableLambda(func=lambda x: x * 2)
 >>>
 >>> # 创建路由器
->>> router = RouterRunnable(runnables={
-...     "add": add,
-...     "square": square,
-...     "double": double,
-... })
+>>> router = RouterRunnable(
+...     runnables={
+...         "add": add,
+...         "square": square,
+...         "double": double,
+...     }
+... )
 >>>
 >>> # 使用路由器
 >>> router.invoke({"key": "square", "input": 3})
@@ -91,7 +93,7 @@ class RouterInput(TypedDict):
     """
 
     key: str
-    """路由键，用于选择要执行的 Runnable。"""
+    """路由键,用于选择要执行的 Runnable。"""
 
     input: Any
     """传递给选中 Runnable 的输入。"""
@@ -119,7 +121,7 @@ class RouterRunnable(RunnableSerializable[RouterInput, Output]):
         from langchain_core.runnables import RunnableLambda
 
         add = RunnableLambda(func=lambda x: x + 1)
-        square = RunnableLambda(func=lambda x: x ** 2)
+        square = RunnableLambda(func=lambda x: x**2)
 
         router = RouterRunnable(runnables={"add": add, "square": square})
         router.invoke({"key": "square", "input": 3})
@@ -162,7 +164,7 @@ class RouterRunnable(RunnableSerializable[RouterInput, Output]):
     @classmethod
     @override
     def is_lc_serializable(cls) -> bool:
-        """返回 True，表示此类可序列化。"""
+        """返回 True,表示此类可序列化。"""
         return True
 
     @classmethod
@@ -232,7 +234,7 @@ class RouterRunnable(RunnableSerializable[RouterInput, Output]):
         Args:
             inputs: 路由器输入列表。
             config: 运行配置（单个或列表）。
-            return_exceptions: 如果为 True，异常会作为结果返回而不是抛出。
+            return_exceptions: 如果为 True,异常会作为结果返回而不是抛出。
             **kwargs: 额外参数。
 
         Returns:

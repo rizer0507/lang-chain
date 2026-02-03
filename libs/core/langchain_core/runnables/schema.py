@@ -1,6 +1,6 @@
 """Runnable 对象使用的类型定义模块。
 
-本模块包含与 `Runnable` 对象一起使用的 TypedDict 类型定义，
+本模块包含与 `Runnable` 对象一起使用的 TypedDict 类型定义,
 主要用于 `astream_events` 方法产生的流式事件。
 
 核心类型:
@@ -64,9 +64,9 @@ class EventData(TypedDict, total=False):
     input: Any
     """传递给生成此事件的 `Runnable` 的输入。
 
-    输入有时在 *START* 事件时可用，有时在 *END* 事件时可用。
+    输入有时在 *START* 事件时可用,有时在 *END* 事件时可用。
 
-    如果 Runnable 能够流式处理其输入，则其输入在流式处理完成（*END*）之前
+    如果 Runnable 能够流式处理其输入,则其输入在流式处理完成（*END*）之前
     是未知的。
     """
 
@@ -83,14 +83,14 @@ class EventData(TypedDict, total=False):
 
     输出仅在 *END* 事件时可用。
 
-    对于大多数 Runnable 对象，此字段可以从 `chunk` 字段推断出来，
+    对于大多数 Runnable 对象,此字段可以从 `chunk` 字段推断出来,
     但某些特殊的 Runnable（如聊天模型）可能返回更多信息。
     """
 
     chunk: Any
     """生成此事件的输出的流式块。
 
-    块通常支持加法运算，将它们相加应该得到
+    块通常支持加法运算,将它们相加应该得到
     生成此事件的 Runnable 的完整输出。
     """
 
@@ -104,8 +104,10 @@ class BaseStreamEvent(TypedDict):
         ```python
         from langchain_core.runnables import RunnableLambda
 
+
         async def reverse(s: str) -> str:
             return s[::-1]
+
 
         chain = RunnableLambda(func=reverse)
 
@@ -133,7 +135,7 @@ class BaseStreamEvent(TypedDict):
     """
 
     event: str
-    """事件名称，格式为: `on_[runnable_type]_(start|stream|end)`。
+    """事件名称,格式为: `on_[runnable_type]_(start|stream|end)`。
 
     Runnable 类型包括:
 
@@ -154,7 +156,7 @@ class BaseStreamEvent(TypedDict):
     """
 
     run_id: str
-    """随机生成的 ID，用于追踪 Runnable 的执行。
+    """随机生成的 ID,用于追踪 Runnable 的执行。
 
     作为父 Runnable 执行一部分被调用的每个子 Runnable
     都会被分配自己独特的 ID。
@@ -165,7 +167,7 @@ class BaseStreamEvent(TypedDict):
 
     标签总是从父 Runnable 对象继承。
 
-    标签可以通过 `.with_config({"tags": ["hello"]})` 绑定到 Runnable，
+    标签可以通过 `.with_config({"tags": ["hello"]})` 绑定到 Runnable,
     或者在运行时通过 `.astream_events(..., {"tags": ["hello"]})` 传递。
     """
 
@@ -186,7 +188,7 @@ class BaseStreamEvent(TypedDict):
 
     根事件的列表为空。
 
-    例如，如果 Runnable A 调用 Runnable B，
+    例如,如果 Runnable A 调用 Runnable B,
     则 Runnable B 生成的事件的 `parent_ids` 中会包含 Runnable A 的 ID。
 
     父 ID 的顺序是从根父级到直接父级。
@@ -216,13 +218,13 @@ class CustomStreamEvent(BaseStreamEvent):
 
     # 覆盖 event 字段使其更具体
     event: Literal["on_custom_event"]  # type: ignore[misc]
-    """事件类型，固定为 "on_custom_event"。"""
+    """事件类型,固定为 "on_custom_event"。"""
 
     name: str
     """用户定义的事件名称。"""
 
     data: Any
-    """与事件关联的数据。自由格式，可以是任何内容。"""
+    """与事件关联的数据。自由格式,可以是任何内容。"""
 
 
 # 流式事件类型别名

@@ -14,22 +14,19 @@
 ---------
 >>> from langchain_core.prompts import PromptTemplate
 >>>
->>> # 方式1: from_template（推荐，自动推断变量）
+>>> # 方式1: from_template（推荐,自动推断变量）
 >>> prompt = PromptTemplate.from_template("请告诉我关于{topic}的内容")
 >>> prompt.format(topic="人工智能")
 "请告诉我关于人工智能的内容"
 >>>
 >>> # 方式2: 直接构造
->>> prompt = PromptTemplate(template="你好，{name}！")
+>>> prompt = PromptTemplate(template="你好,{name}！")
 >>>
 >>> # 方式3: 从文件加载
 >>> prompt = PromptTemplate.from_file("prompt.txt")
 >>>
 >>> # 方式4: 使用 mustache 格式
->>> prompt = PromptTemplate.from_template(
-...     "你好，{{name}}！",
-...     template_format="mustache"
-... )
+>>> prompt = PromptTemplate.from_template("你好,{{name}}！", template_format="mustache")
 
 安全警告:
 ---------
@@ -62,29 +59,29 @@ class PromptTemplate(StringPromptTemplate):
     """用于语言模型的提示模板。
 
     PromptTemplate 是 LangChain 中最基础、最常用的提示模板类。
-    它由一个模板字符串组成，接受用户提供的参数来生成发送给语言模型的提示。
+    它由一个模板字符串组成,接受用户提供的参数来生成发送给语言模型的提示。
 
-    模板可以使用以下三种语法格式：
+    模板可以使用以下三种语法格式:
     - **f-string** (默认): 使用 {variable} 语法
     - **jinja2**: 使用 {{ variable }} 语法（功能强大但需注意安全）
     - **mustache**: 使用 {{variable}} 语法（无逻辑模板）
 
     **安全警告**:
         推荐使用 `template_format="f-string"` 而不是 `template_format="jinja2"`。
-        如果必须使用 jinja2，**绝对不要**接受来自不可信来源的模板，
+        如果必须使用 jinja2,**绝对不要**接受来自不可信来源的模板,
         因为它们可能导致任意 Python 代码执行。
 
-        从 LangChain 0.0.329 开始，Jinja2 模板默认使用 SandboxedEnvironment 渲染。
-        这种沙箱应该被视为尽力而为的安全措施，而不是安全保证。
+        从 LangChain 0.0.329 开始,Jinja2 模板默认使用 SandboxedEnvironment 渲染。
+        这种沙箱应该被视为尽力而为的安全措施,而不是安全保证。
 
-        尽管有沙箱保护，我们仍然建议永远不要使用来自不可信来源的 jinja2 模板。
+        尽管有沙箱保护,我们仍然建议永远不要使用来自不可信来源的 jinja2 模板。
 
     属性:
     -----
     template : str
         提示模板字符串
     template_format : str
-        模板格式，可选 'f-string'、'mustache'、'jinja2'
+        模板格式,可选 'f-string'、'mustache'、'jinja2'
     input_variables : list[str]
         模板需要的输入变量列表（自动推断）
     partial_variables : dict[str, Any]
@@ -131,7 +128,7 @@ class PromptTemplate(StringPromptTemplate):
     template: str
     """提示模板字符串。
 
-    这是模板的核心，包含占位符变量。
+    这是模板的核心,包含占位符变量。
     变量的语法取决于 template_format:
     - f-string: {variable}
     - mustache: {{variable}}
@@ -145,15 +142,15 @@ class PromptTemplate(StringPromptTemplate):
     """提示模板的格式。
 
     可选值:
-    - 'f-string' (默认): Python f-string 语法，最安全
-    - 'mustache': Mustache 模板语法，支持简单逻辑
-    - 'jinja2': Jinja2 模板语法，功能强大但需注意安全
+    - 'f-string' (默认): Python f-string 语法,最安全
+    - 'mustache': Mustache 模板语法,支持简单逻辑
+    - 'jinja2': Jinja2 模板语法,功能强大但需注意安全
     """
 
     validate_template: bool = False
     """是否验证模板。
 
-    如果设为 True，会在初始化时检查模板语法和变量一致性。
+    如果设为 True,会在初始化时检查模板语法和变量一致性。
     注意: Mustache 模板不支持验证。
     """
 
@@ -164,9 +161,9 @@ class PromptTemplate(StringPromptTemplate):
     def pre_init_validation(cls, values: dict) -> Any:
         """验证模板和输入变量的一致性。
 
-        这个验证器在模型初始化之前运行，主要功能:
+        这个验证器在模型初始化之前运行,主要功能:
         1. 设置默认值
-        2. 如果 validate_template=True，检查模板有效性
+        2. 如果 validate_template=True,检查模板有效性
         3. 自动从模板中提取输入变量
 
         Args:
@@ -176,7 +173,7 @@ class PromptTemplate(StringPromptTemplate):
             处理后的参数字典
         """
         if values.get("template") is None:
-            # 如果没有提供 template，让 pydantic 抛出 ValidationError
+            # 如果没有提供 template,让 pydantic 抛出 ValidationError
             return values
 
         # 设置默认值
@@ -219,7 +216,7 @@ class PromptTemplate(StringPromptTemplate):
     def get_input_schema(self, config: RunnableConfig | None = None) -> type[BaseModel]:
         """获取提示的输入模式。
 
-        对于 mustache 模板，会生成支持嵌套结构的模式。
+        对于 mustache 模板,会生成支持嵌套结构的模式。
 
         Args:
             config: 运行配置。
@@ -228,20 +225,22 @@ class PromptTemplate(StringPromptTemplate):
             描述输入结构的 Pydantic 模型类。
 
         示例:
-            >>> prompt = PromptTemplate.from_template("{{person.name}}", template_format="mustache")
+            >>> prompt = PromptTemplate.from_template(
+            ...     "{{person.name}}", template_format="mustache"
+            ... )
             >>> schema = prompt.get_input_schema()
             >>> # 生成支持嵌套的模式: {"person": {"name": str}}
         """
         if self.template_format != "mustache":
             return super().get_input_schema(config)
 
-        # Mustache 模板支持嵌套结构，需要特殊处理
+        # Mustache 模板支持嵌套结构,需要特殊处理
         return mustache_schema(self.template)
 
     # ==================== 运算符重载 ====================
 
     def __add__(self, other: Any) -> PromptTemplate:
-        """重载 + 运算符，允许组合提示模板。
+        """重载 + 运算符,允许组合提示模板。
 
         两个 PromptTemplate 可以使用 + 运算符组合成一个新的模板。
 
@@ -256,11 +255,11 @@ class PromptTemplate(StringPromptTemplate):
             NotImplementedError: 如果 other 不是 PromptTemplate 或 str
 
         示例:
-            >>> prompt1 = PromptTemplate.from_template("你好，{name}！")
+            >>> prompt1 = PromptTemplate.from_template("你好,{name}！")
             >>> prompt2 = PromptTemplate.from_template("今天是{day}。")
             >>> combined = prompt1 + prompt2
             >>> combined.format(name="世界", day="星期一")
-            "你好，世界！今天是星期一。"
+            "你好,世界！今天是星期一。"
         """
         # 与另一个 PromptTemplate 组合
         if isinstance(other, PromptTemplate):
@@ -275,7 +274,7 @@ class PromptTemplate(StringPromptTemplate):
             )
             # 拼接模板字符串
             template = self.template + other.template
-            # 如果任一模板不需要验证，则不验证
+            # 如果任一模板不需要验证,则不验证
             validate_template = self.validate_template and other.validate_template
 
             # 合并部分变量（检查冲突）
@@ -321,7 +320,7 @@ class PromptTemplate(StringPromptTemplate):
     def format(self, **kwargs: Any) -> str:
         """用输入参数格式化提示模板。
 
-        这是 PromptTemplate 的核心方法，将模板和变量组合成最终的字符串。
+        这是 PromptTemplate 的核心方法,将模板和变量组合成最终的字符串。
 
         Args:
             **kwargs: 要填充到模板中的变量值。
@@ -330,9 +329,9 @@ class PromptTemplate(StringPromptTemplate):
             格式化后的提示字符串。
 
         示例:
-            >>> prompt = PromptTemplate.from_template("你好，{name}！今年{age}岁。")
+            >>> prompt = PromptTemplate.from_template("你好,{name}！今年{age}岁。")
             >>> prompt.format(name="小明", age=18)
-            "你好，小明！今年18岁。"
+            "你好,小明！今年18岁。"
         """
         # 首先合并部分变量和用户提供的变量
         kwargs = self._merge_partial_and_user_variables(**kwargs)
@@ -358,10 +357,10 @@ class PromptTemplate(StringPromptTemplate):
 
         Args:
             examples: 示例字符串列表。
-            suffix: 放在示例列表之后的字符串，通常用于设置用户输入。
+            suffix: 放在示例列表之后的字符串,通常用于设置用户输入。
             input_variables: 最终模板需要的输入变量列表。
-            example_separator: 示例之间的分隔符，默认为两个换行。
-            prefix: 放在示例之前的字符串，通常包含说明。
+            example_separator: 示例之间的分隔符,默认为两个换行。
+            prefix: 放在示例之前的字符串,通常包含说明。
             **kwargs: 传递给构造函数的其他参数。
 
         Returns:
@@ -376,7 +375,7 @@ class PromptTemplate(StringPromptTemplate):
             ...     examples=examples,
             ...     suffix="输入: {question}\\n输出:",
             ...     input_variables=["question"],
-            ...     prefix="请解答数学问题:"
+            ...     prefix="请解答数学问题:",
             ... )
         """
         # 使用分隔符连接所有部分
@@ -392,21 +391,21 @@ class PromptTemplate(StringPromptTemplate):
     ) -> PromptTemplate:
         """从文件加载提示模板。
 
-        这个方法允许将提示模板保存在单独的文件中，便于管理和版本控制。
+        这个方法允许将提示模板保存在单独的文件中,便于管理和版本控制。
 
         Args:
             template_file: 包含提示模板的文件路径。
-            encoding: 打开文件时使用的编码。如果未提供，使用操作系统默认值。
+            encoding: 打开文件时使用的编码。如果未提供,使用操作系统默认值。
             **kwargs: 传递给 from_template 的其他参数。
 
         Returns:
             从文件加载的 PromptTemplate。
 
         示例:
-            >>> # prompts/greeting.txt 内容: "你好，{name}！"
+            >>> # prompts/greeting.txt 内容: "你好,{name}！"
             >>> prompt = PromptTemplate.from_file("prompts/greeting.txt")
             >>> prompt.format(name="世界")
-            "你好，世界！"
+            "你好,世界！"
         """
         # 读取文件内容
         template = Path(template_file).read_text(encoding=encoding)
@@ -423,14 +422,14 @@ class PromptTemplate(StringPromptTemplate):
     ) -> PromptTemplate:
         """从模板字符串创建提示模板（推荐方式）。
 
-        这是创建 PromptTemplate 的推荐方式，因为它会自动推断输入变量。
+        这是创建 PromptTemplate 的推荐方式,因为它会自动推断输入变量。
 
         **安全警告**:
             推荐使用 `template_format="f-string"` 而不是 `template_format="jinja2"`。
-            如果必须使用 jinja2，**绝对不要**接受来自不可信来源的模板。
+            如果必须使用 jinja2,**绝对不要**接受来自不可信来源的模板。
 
-            从 LangChain 0.0.329 开始，Jinja2 模板默认使用 SandboxedEnvironment。
-            尽管有沙箱保护，我们仍然建议永远不要使用来自不可信来源的 jinja2 模板。
+            从 LangChain 0.0.329 开始,Jinja2 模板默认使用 SandboxedEnvironment。
+            尽管有沙箱保护,我们仍然建议永远不要使用来自不可信来源的 jinja2 模板。
 
         Args:
             template: 模板字符串。
@@ -438,10 +437,10 @@ class PromptTemplate(StringPromptTemplate):
                 - 'f-string' (默认): 使用 {variable} 语法
                 - 'mustache': 使用 {{variable}} 语法
                 - 'jinja2': 使用 {{ variable }} 语法
-            partial_variables: 部分变量字典。这些变量会被预先填充，
+            partial_variables: 部分变量字典。这些变量会被预先填充,
                 不需要在调用 format() 时提供。
-                例如模板 "{variable1} {variable2}"，如果 partial_variables
-                是 {"variable1": "foo"}，则最终只需要提供 variable2。
+                例如模板 "{variable1} {variable2}",如果 partial_variables
+                是 {"variable1": "foo"},则最终只需要提供 variable2。
             **kwargs: 传递给构造函数的其他参数。
 
         Returns:
@@ -449,14 +448,14 @@ class PromptTemplate(StringPromptTemplate):
 
         示例:
             >>> # 基本用法
-            >>> prompt = PromptTemplate.from_template("你好，{name}！")
+            >>> prompt = PromptTemplate.from_template("你好,{name}！")
             >>> prompt.input_variables
             ['name']
             >>>
             >>> # 使用部分变量
             >>> prompt = PromptTemplate.from_template(
             ...     "系统: {system}\n用户: {user}",
-            ...     partial_variables={"system": "你是一个助手"}
+            ...     partial_variables={"system": "你是一个助手"},
             ... )
             >>> prompt.input_variables  # 只需要 user
             ['user']

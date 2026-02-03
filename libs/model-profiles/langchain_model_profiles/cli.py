@@ -1,7 +1,8 @@
 """CLI for refreshing model profile data from models.dev.
 
 中文翻译:
-用于从 models.dev 刷新模型配置文件数据的 CLI。"""
+用于从 models.dev 刷新模型配置文件数据的 CLI。
+"""
 
 import argparse
 import json
@@ -29,18 +30,19 @@ def _validate_data_dir(data_dir: Path) -> Path:
 
     Raises:
         SystemExit: If user declines to write outside current directory.
-    
+
 
     中文翻译:
     验证并规范化数据目录路径。
-    参数：
-        data_dir：用户提供的数据目录路径。
-    返回：
+    参数:
+        data_dir:用户提供的数据目录路径。
+    返回:
         已解决的规范路径。
-    加薪：
-        SystemExit：如果用户拒绝在当前目录之外写入。"""
+    加薪:
+        SystemExit:如果用户拒绝在当前目录之外写入。
+    """
     # Resolve to absolute, canonical path (follows symlinks)
-    # 中文: 解析为绝对、规范路径（遵循符号链接）
+    # 中文: 解析为绝对、规范路径(遵循符号链接)
     try:
         resolved = data_dir.resolve(strict=False)
     except (OSError, RuntimeError) as e:
@@ -49,7 +51,7 @@ def _validate_data_dir(data_dir: Path) -> Path:
         sys.exit(1)
 
     # Warn if writing outside current directory
-    # 中文: 如果在当前目录之外写入则发出警告
+    # 中文:如果在当前目录之外写入则发出警告  # noqa: ERA001
     cwd = Path.cwd().resolve()
     try:
         resolved.relative_to(cwd)
@@ -78,14 +80,15 @@ def _load_augmentations(
 
     Returns:
         Tuple of (provider_augmentations, model_augmentations).
-    
+
 
     中文翻译:
     从 profile_augmentations.toml 加载增强。
-    参数：
-        data_dir：包含 profile_augmentations.toml 的目录。
-    返回：
-        (provider_augmentations, model_augmentations) 的元组。"""
+    参数:
+        data_dir:包含 profile_augmentations.toml 的目录。
+    返回:
+        (provider_augmentations, model_augmentations) 的元组。
+    """
     aug_file = data_dir / "profile_augmentations.toml"
     if not aug_file.exists():
         return {}, {}
@@ -123,7 +126,8 @@ def _model_data_to_profile(model_data: dict[str, Any]) -> dict[str, Any]:
     """Convert raw models.dev data into the canonical profile structure.
 
     中文翻译:
-    将原始 models.dev 数据转换为规范的配置文件结构。"""
+    将原始 models.dev 数据转换为规范的配置文件结构。
+    """
     limit = model_data.get("limit") or {}
     modalities = model_data.get("modalities") or {}
     input_modalities = modalities.get("input") or []
@@ -157,7 +161,8 @@ def _apply_overrides(
     """Merge provider and model overrides onto the canonical profile.
 
     中文翻译:
-    将提供者和模型覆盖合并到规范配置文件上。"""
+    将提供者和模型覆盖合并到规范配置文件上。
+    """
     merged = dict(profile)
     for override in overrides:
         if not override:
@@ -172,7 +177,8 @@ def _ensure_safe_output_path(base_dir: Path, output_file: Path) -> None:
     """Ensure the resolved output path remains inside the expected directory.
 
     中文翻译:
-    确保解析的输出路径保留在预期目录内。"""
+    确保解析的输出路径保留在预期目录内。
+    """
     if base_dir.exists() and base_dir.is_symlink():
         msg = f"Data directory {base_dir} is a symlink; refusing to write profiles."
         print(f"❌ {msg}", file=sys.stderr)
@@ -202,7 +208,8 @@ def _write_profiles_file(output_file: Path, contents: str) -> None:
     """Write the generated module atomically without following symlinks.
 
     中文翻译:
-    以原子方式编写生成的模块，无需遵循符号链接。"""
+    以原子方式编写生成的模块,无需遵循符号链接。
+    """
     _ensure_safe_output_path(output_file.parent, output_file)
 
     temp_path: Path | None = None
@@ -246,9 +253,9 @@ https://docs.langchain.com/oss/python/langchain/models#updating-or-overwriting-p
 请勿手动编辑此文件。
 该文件由 langchain-profiles CLI 工具生成。
 它包含源自 models.dev 项目的数据。
-来源：https://github.com/sst/models.dev
-许可证：麻省理工学院许可证
-要更新这些数据，请参阅此处的说明：
+来源:https://github.com/sst/models.dev
+许可证:麻省理工学院许可证
+要更新这些数据,请参阅此处的说明:
 https://docs.langchain.com/oss/python/langchain/models#updating-or-overwriting-profile-data
  """
 
@@ -260,14 +267,15 @@ def refresh(provider: str, data_dir: Path) -> None:  # noqa: C901, PLR0915
         provider: Provider ID from models.dev (e.g., 'anthropic', 'openai').
         data_dir: Directory containing profile_augmentations.toml and where profiles.py
             will be written.
-    
+
 
     中文翻译:
     下载并合并特定提供商的模型配置文件数据。
-    参数：
-        提供商：来自 models.dev 的提供商 ID（例如“anthropic”、“openai”）。
-        data_dir：包含 profile_augmentations.toml 和 profile.py 的目录
-            将被写入。"""
+    参数:
+        提供商:来自 models.dev 的提供商 ID(例如“anthropic”、“openai”)。
+        data_dir:包含 profile_augmentations.toml 和 profile.py 的目录
+            将被写入。
+    """
     # Validate and canonicalize data directory path
     # 中文: 验证并规范化数据目录路径
     data_dir = _validate_data_dir(data_dir)
@@ -365,10 +373,7 @@ def refresh(provider: str, data_dir: Path) -> None:  # noqa: C901, PLR0915
     # 中文: 编写为 Python 模块
     output_file = data_dir / "_profiles.py"
     print(f"Writing to {output_file}...")
-    module_content = [f'"""{MODULE_ADMONITION}
-
-中文翻译:
-{MODULE_ADMONITION}"""\n', "from typing import Any\n\n"]
+    module_content = [f'"""{MODULE_ADMONITION}"""\n', "from typing import Any\n\n"]
     module_content.append("_PROFILES: dict[str, dict[str, Any]] = ")
     json_str = json.dumps(profiles, indent=4)
     json_str = (
@@ -389,7 +394,8 @@ def main() -> None:
     """CLI entrypoint.
 
     中文翻译:
-    CLI 入口点。"""
+    CLI 入口点。
+    """
     parser = argparse.ArgumentParser(
         description="Refresh model profile data from models.dev",
         prog="langchain-profiles",

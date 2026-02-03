@@ -1,13 +1,13 @@
 """字典提示模板模块。
 
-本模块定义了 `DictPromptTemplate`，用于处理字典格式的提示模板。
+本模块定义了 `DictPromptTemplate`,用于处理字典格式的提示模板。
 这在多模态场景（如处理图像 URL）中特别有用。
 
 核心特性:
 ---------
 1. **递归变量识别**: 自动识别嵌套字典中的模板变量
 2. **递归格式化**: 递归处理嵌套结构中的所有模板字符串
-3. **只识别值中的变量**: 不识别字典键（key）中的变量，只识别值（value）
+3. **只识别值中的变量**: 不识别字典键（key）中的变量,只识别值（value）
 
 支持的格式:
 ---------
@@ -29,18 +29,16 @@ DictPromptTemplate 主要用于:
 >>> template = DictPromptTemplate(
 ...     template={
 ...         "type": "text",
-...         "text": "你好，{name}！",
-...         "metadata": {
-...             "author": "{author}"
-...         }
+...         "text": "你好,{name}！",
+...         "metadata": {"author": "{author}"},
 ...     },
-...     template_format="f-string"
+...     template_format="f-string",
 ... )
 >>>
 >>> result = template.format(name="世界", author="小明")
 >>> # result = {
 >>> #     "type": "text",
->>> #     "text": "你好，世界！",
+>>> #     "text": "你好,世界！",
 >>> #     "metadata": {"author": "小明"}
 >>> # }
 """
@@ -75,18 +73,17 @@ class DictPromptTemplate(RunnableSerializable[dict, dict]):
     属性:
     -----
     template : dict[str, Any]
-        模板字典，其中的字符串值可以包含模板变量
+        模板字典,其中的字符串值可以包含模板变量
     template_format : Literal["f-string", "mustache"]
-        模板格式，支持 f-string 或 mustache
+        模板格式,支持 f-string 或 mustache
 
     使用示例:
     ---------
     >>> template = DictPromptTemplate(
-    ...     template={"greeting": "你好，{name}！"},
-    ...     template_format="f-string"
+    ...     template={"greeting": "你好,{name}！"}, template_format="f-string"
     ... )
     >>> template.format(name="世界")
-    {"greeting": "你好，世界！"}
+    {"greeting": "你好,世界！"}
     >>>
     >>> # 在 LCEL 管道中使用
     >>> chain = template | some_runnable
@@ -109,7 +106,7 @@ class DictPromptTemplate(RunnableSerializable[dict, dict]):
     - "f-string": 使用 {variable} 语法
     - "mustache": 使用 {{variable}} 语法
 
-    注意: 出于安全考虑，不支持 jinja2。
+    注意: 出于安全考虑,不支持 jinja2。
     """
 
     @property
@@ -133,7 +130,7 @@ class DictPromptTemplate(RunnableSerializable[dict, dict]):
 
         示例:
             >>> template.format(name="世界", age=18)
-            {"greeting": "你好，世界！", "info": "年龄: 18"}
+            {"greeting": "你好,世界！", "info": "年龄: 18"}
         """
         return _insert_input_variables(self.template, kwargs, self.template_format)
 
@@ -153,10 +150,10 @@ class DictPromptTemplate(RunnableSerializable[dict, dict]):
     ) -> dict:
         """调用字典模板。
 
-        作为 Runnable 接口的一部分，可以在 LCEL 管道中使用。
+        作为 Runnable 接口的一部分,可以在 LCEL 管道中使用。
 
         Args:
-            input: 输入字典，包含模板变量的值。
+            input: 输入字典,包含模板变量的值。
             config: 运行配置。
             **kwargs: 额外参数。
 
@@ -184,15 +181,15 @@ class DictPromptTemplate(RunnableSerializable[dict, dict]):
         用于追踪和日志记录。
 
         内部说明:
-            self 在这种情况下总是一个 Serializable 对象，因此结果
-            保证是一个字典，因为 dumpd 使用默认回调，它使用
-            obj.to_json，该方法总是返回 TypedDict 子类。
+            self 在这种情况下总是一个 Serializable 对象,因此结果
+            保证是一个字典,因为 dumpd 使用默认回调,它使用
+            obj.to_json,该方法总是返回 TypedDict 子类。
         """
         return cast("dict[str, Any]", dumpd(self))
 
     @classmethod
     def is_lc_serializable(cls) -> bool:
-        """返回 True，表示此类可序列化。"""
+        """返回 True,表示此类可序列化。"""
         return True
 
     @classmethod
@@ -218,12 +215,13 @@ class DictPromptTemplate(RunnableSerializable[dict, dict]):
 
 # ==================== 辅助函数 ====================
 
+
 def _get_input_variables(
     template: dict, template_format: Literal["f-string", "mustache"]
 ) -> list[str]:
     """递归提取字典模板中的所有输入变量。
 
-    遍历字典的所有值（包括嵌套的字典和列表），
+    遍历字典的所有值（包括嵌套的字典和列表）,
     从字符串值中提取模板变量。
 
     Args:
@@ -237,13 +235,13 @@ def _get_input_variables(
 
     for v in template.values():
         if isinstance(v, str):
-            # 字符串值：提取模板变量
+            # 字符串值:提取模板变量
             input_variables += get_template_variables(v, template_format)
         elif isinstance(v, dict):
-            # 嵌套字典：递归处理
+            # 嵌套字典:递归处理
             input_variables += _get_input_variables(v, template_format)
         elif isinstance(v, (list, tuple)):
-            # 列表或元组：逐个处理元素
+            # 列表或元组:逐个处理元素
             for x in v:
                 if isinstance(x, str):
                     input_variables += get_template_variables(x, template_format)
@@ -261,7 +259,7 @@ def _insert_input_variables(
 ) -> dict[str, Any]:
     """递归地将输入变量插入到模板字典中。
 
-    遍历模板字典，用提供的输入值替换模板变量。
+    遍历模板字典,用提供的输入值替换模板变量。
 
     Args:
         template: 模板字典。
@@ -277,22 +275,22 @@ def _insert_input_variables(
 
     for k, v in template.items():
         if isinstance(v, str):
-            # 字符串值：直接格式化
+            # 字符串值:直接格式化
             formatted[k] = formatter(v, **inputs)
         elif isinstance(v, dict):
-            # 安全检查：阻止通过文件路径指定图像
-            # 这是一个安全措施，防止路径注入攻击
+            # 安全检查:阻止通过文件路径指定图像
+            # 这是一个安全措施,防止路径注入攻击
             if k == "image_url" and "path" in v:
                 msg = (
-                    "在可能接收用户输入路径的环境中，通过文件路径指定图像输入"
-                    "是一个安全漏洞。出于谨慎考虑，此功能已被移除以防止"
+                    "在可能接收用户输入路径的环境中,通过文件路径指定图像输入"
+                    "是一个安全漏洞。出于谨慎考虑,此功能已被移除以防止"
                     "可能的滥用。"
                 )
                 warnings.warn(msg, stacklevel=2)
             # 递归处理嵌套字典
             formatted[k] = _insert_input_variables(v, inputs, template_format)
         elif isinstance(v, (list, tuple)):
-            # 列表或元组：逐个处理元素
+            # 列表或元组:逐个处理元素
             formatted_v: list[str | dict[str, Any]] = []
             for x in v:
                 if isinstance(x, str):
@@ -304,7 +302,7 @@ def _insert_input_variables(
             # 保持原始类型（list 或 tuple）
             formatted[k] = type(v)(formatted_v)
         else:
-            # 其他类型：直接保留
+            # 其他类型:直接保留
             formatted[k] = v
 
     return formatted

@@ -22,14 +22,14 @@ version of LangChain where the code was in a different location.
 实现从“Serialized”到命名空间的子类
 该类实际所在的位置。
 此映射有助于保持序列化和反序列化的能力
-众所周知的 LangChain 对象，即使它们在代码库中移动
+众所周知的 LangChain 对象,即使它们在代码库中移动
 跨不同的 LangChain 版本。
-例如，“AIMessage”类的代码位于
+例如,“AIMessage”类的代码位于
 `langchain_core.messages.ai.AIMessage`。此消息与
 `["langchain", "schema", "messages", "AIMessage"]` 的 `lc_namespace`,
 因为这段代码最初位于“langchain.schema.messages.AIMessage”中。
 该映射允许我们反序列化使用旧版本创建的“AIMessage”
-LangChain 的版本，其中代码位于不同的位置。
+LangChain 的版本,其中代码位于不同的位置。
 """
 
 # First value is the value that it is serialized as

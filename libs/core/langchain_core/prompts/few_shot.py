@@ -36,9 +36,7 @@ Few-shot 提示的结构:
 ... ]
 >>>
 >>> # 定义单个示例的格式化模板
->>> example_prompt = PromptTemplate.from_template(
-...     "问题: {input}\\n答案: {output}"
-... )
+>>> example_prompt = PromptTemplate.from_template("问题: {input}\\n答案: {output}")
 >>>
 >>> # 创建 few-shot 提示
 >>> few_shot = FewShotPromptTemplate(
@@ -46,7 +44,7 @@ Few-shot 提示的结构:
 ...     example_prompt=example_prompt,
 ...     prefix="请解答数学问题:",
 ...     suffix="问题: {input}\\n答案:",
-...     input_variables=["input"]
+...     input_variables=["input"],
 ... )
 >>>
 >>> print(few_shot.format(input="4+4"))
@@ -96,7 +94,7 @@ if TYPE_CHECKING:
 class _FewShotPromptTemplateMixin(BaseModel):
     """包含 Few-shot 示例的提示模板混入类。
 
-    这是一个 Mixin 类，提供 few-shot 示例的管理功能。
+    这是一个 Mixin 类,提供 few-shot 示例的管理功能。
     它被 FewShotPromptTemplate 和 FewShotChatMessagePromptTemplate 继承。
 
     示例提供方式:
@@ -109,7 +107,7 @@ class _FewShotPromptTemplateMixin(BaseModel):
 
     必须提供 examples 或 example_selector 其中之一（但不能同时提供）。
 
-    每个示例是一个字典，包含与 example_prompt 输入变量对应的键值对。
+    每个示例是一个字典,包含与 example_prompt 输入变量对应的键值对。
 
     示例:
         examples = [
@@ -140,7 +138,7 @@ class _FewShotPromptTemplateMixin(BaseModel):
     def check_examples_and_selector(cls, values: dict) -> Any:
         """检查必须且只能提供 examples 或 example_selector 其中之一。
 
-        这是一个验证器，确保:
+        这是一个验证器,确保:
         1. 不能同时提供 examples 和 example_selector
         2. 必须提供其中之一
 
@@ -171,12 +169,12 @@ class _FewShotPromptTemplateMixin(BaseModel):
     def _get_examples(self, **kwargs: Any) -> list[dict]:
         """获取用于格式化提示的示例。
 
-        如果使用静态 examples，直接返回。
-        如果使用 example_selector，调用其 select_examples 方法。
+        如果使用静态 examples,直接返回。
+        如果使用 example_selector,调用其 select_examples 方法。
 
         Args:
             **kwargs: 传递给示例选择器的关键字参数。
-                这通常包含用户输入，用于选择相关示例。
+                这通常包含用户输入,用于选择相关示例。
 
         Returns:
             示例列表。
@@ -214,7 +212,7 @@ class _FewShotPromptTemplateMixin(BaseModel):
 class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
     """包含 Few-shot 示例的字符串提示模板。
 
-    用于创建包含示例的字符串格式提示，结构为:
+    用于创建包含示例的字符串格式提示,结构为:
     [prefix] + [examples] + [suffix]
 
     属性:
@@ -257,9 +255,9 @@ class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
 
     @classmethod
     def is_lc_serializable(cls) -> bool:
-        """返回 False，因为此类不支持序列化。
+        """返回 False,因为此类不支持序列化。
 
-        由于 example_selector 可能包含不可序列化的对象，
+        由于 example_selector 可能包含不可序列化的对象,
         所以 FewShotPromptTemplate 不支持完整的序列化。
         """
         return False
@@ -267,7 +265,7 @@ class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
     validate_template: bool = False
     """是否验证模板。
 
-    如果设为 True，会检查 prefix + suffix 的模板语法。
+    如果设为 True,会检查 prefix + suffix 的模板语法。
     """
 
     example_prompt: PromptTemplate
@@ -307,9 +305,9 @@ class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
     def __init__(self, **kwargs: Any) -> None:
         """初始化 Few-shot 提示模板。
 
-        如果未提供 input_variables，会从 example_prompt 推断。
+        如果未提供 input_variables,会从 example_prompt 推断。
         """
-        # 如果没有提供 input_variables，从 example_prompt 推断
+        # 如果没有提供 input_variables,从 example_prompt 推断
         if "input_variables" not in kwargs and "example_prompt" in kwargs:
             kwargs["input_variables"] = kwargs["example_prompt"].input_variables
         super().__init__(**kwargs)
@@ -321,14 +319,14 @@ class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
         验证或推断模板中的输入变量。
         """
         if self.validate_template:
-            # 如果启用验证，检查模板有效性
+            # 如果启用验证,检查模板有效性
             check_valid_template(
                 self.prefix + self.suffix,
                 self.template_format,
                 self.input_variables + list(self.partial_variables),
             )
         elif self.template_format:
-            # 否则，自动推断输入变量
+            # 否则,自动推断输入变量
             self.input_variables = [
                 var
                 for var in get_template_variables(
@@ -344,9 +342,9 @@ class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
     )
 
     def format(self, **kwargs: Any) -> str:
-        """用输入参数格式化提示，生成字符串。
+        """用输入参数格式化提示,生成字符串。
 
-        这是核心格式化方法，按以下步骤工作:
+        这是核心格式化方法,按以下步骤工作:
         1. 获取示例（静态或动态选择）
         2. 使用 example_prompt 格式化每个示例
         3. 组装 prefix + examples + suffix
@@ -384,7 +382,7 @@ class FewShotPromptTemplate(_FewShotPromptTemplateMixin, StringPromptTemplate):
         return DEFAULT_FORMATTER_MAPPING[self.template_format](template, **kwargs)
 
     async def aformat(self, **kwargs: Any) -> str:
-        """异步格式化提示，生成字符串。
+        """异步格式化提示,生成字符串。
 
         Args:
             **kwargs: 用于格式化的关键字参数。
@@ -436,12 +434,12 @@ class FewShotChatMessagePromptTemplate(
 ):
     """支持 Few-shot 示例的聊天提示模板。
 
-    生成的提示结构是一个消息列表，包含:
+    生成的提示结构是一个消息列表,包含:
     - 前缀消息
     - 示例消息
     - 后缀消息
 
-    这种结构可以创建带有中间示例的对话，例如:
+    这种结构可以创建带有中间示例的对话,例如:
 
         System: 你是一个有用的 AI 助手
         Human: 2+2 等于多少？
@@ -450,7 +448,7 @@ class FewShotChatMessagePromptTemplate(
         AI: 6
         Human: 4+4 等于多少？
 
-    此模板可用于生成固定的示例列表，也可以基于输入动态选择示例。
+    此模板可用于生成固定的示例列表,也可以基于输入动态选择示例。
 
     使用示例 - 固定示例:
     ---------
@@ -467,10 +465,12 @@ class FewShotChatMessagePromptTemplate(
     ]
 
     # 定义单个示例的格式化模板
-    example_prompt = ChatPromptTemplate.from_messages([
-        ("human", "{input} 等于多少？"),
-        ("ai", "{output}"),
-    ])
+    example_prompt = ChatPromptTemplate.from_messages(
+        [
+            ("human", "{input} 等于多少？"),
+            ("ai", "{output}"),
+        ]
+    )
 
     # 创建 few-shot 聊天模板
     few_shot_prompt = FewShotChatMessagePromptTemplate(
@@ -479,11 +479,13 @@ class FewShotChatMessagePromptTemplate(
     )
 
     # 组合成最终提示
-    final_prompt = ChatPromptTemplate.from_messages([
-        ("system", "你是一个有用的 AI 助手"),
-        few_shot_prompt,
-        ("human", "{input}"),
-    ])
+    final_prompt = ChatPromptTemplate.from_messages(
+        [
+            ("system", "你是一个有用的 AI 助手"),
+            few_shot_prompt,
+            ("human", "{input}"),
+        ]
+    )
 
     # 格式化
     messages = final_prompt.format_messages(input="4+4 等于多少？")
@@ -534,7 +536,7 @@ class FewShotChatMessagePromptTemplate(
 
     @classmethod
     def is_lc_serializable(cls) -> bool:
-        """返回 False，因为此类不支持序列化。"""
+        """返回 False,因为此类不支持序列化。"""
         return False
 
     model_config = ConfigDict(
@@ -545,11 +547,11 @@ class FewShotChatMessagePromptTemplate(
     def format_messages(self, **kwargs: Any) -> list[BaseMessage]:
         """将参数格式化为消息列表。
 
-        这是核心方法，将示例转换为消息序列。
+        这是核心方法,将示例转换为消息序列。
 
         Args:
             **kwargs: 用于格式化的关键字参数。
-                如果使用 example_selector，这些参数会被传递给它。
+                如果使用 example_selector,这些参数会被传递给它。
 
         Returns:
             格式化后的消息列表。
@@ -570,7 +572,7 @@ class FewShotChatMessagePromptTemplate(
             {k: e[k] for k in self.example_prompt.input_variables} for e in examples
         ]
 
-        # 将每个示例格式化为消息，然后展平列表
+        # 将每个示例格式化为消息,然后展平列表
         return [
             message
             for example in examples
@@ -600,7 +602,7 @@ class FewShotChatMessagePromptTemplate(
     def format(self, **kwargs: Any) -> str:
         """将提示格式化为字符串。
 
-        将聊天消息转换为字符串表示，适用于:
+        将聊天消息转换为字符串表示,适用于:
         - 基于字符串的补全模型
         - 调试目的
 

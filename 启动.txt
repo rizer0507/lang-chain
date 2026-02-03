@@ -29,10 +29,10 @@ python3 -m vllm.entrypoints.openai.api_server --host 0.0.0.0 --port 8000 --model
 
 
 
-# 删除旧容器（不会删模型缓存，因为你挂载了 /root/.cache/huggingface）
+# 删除旧容器（不会删模型缓存,因为你挂载了 /root/.cache/huggingface）
 docker rm vllm-qwen2vl
 
-# 重新启动：TP=4 + DP=2 => 8 卡全用上
+# 重新启动:TP=4 + DP=2 => 8 卡全用上
 docker run -d --name vllm-qwen2vl \
   --restart unless-stopped \
   --gpus all \
@@ -87,7 +87,7 @@ docker run -d --name vllm-qwen2vl \
     --max-num-seqs 16 \
     --enable-log-requests'
 
-改版：
+改版:
 docker run -d --name vllm-qwen2vl \
   --restart unless-stopped \
   --gpus '"device=0,1,2,3"' \
@@ -175,10 +175,10 @@ docker run -d --name vllm-qwen2vl \
     --tool-call-parser hermes '
 
 
-验证：
+验证:
 docker run -d --name vllm-qwen2vl \
   --restart unless-stopped \
-  --gpus '"device=4,5,6,7"' \
+  --gpus '"device=4,5"' \
   --ipc=host \
   -p 8000:8000 \
   -e VLLM_USE_V1=1 \
@@ -198,7 +198,7 @@ docker run -d --name vllm-qwen2vl \
     --served-model-name Qwen2-VL-7B-Instruct \
     --download-dir /root/.cache/huggingface \
     --max-model-len 4096 \
-    --tensor-parallel-size 4 \
+    --tensor-parallel-size 2 \
     --disable-custom-all-reduce \
     --gpu-memory-utilization 0.8 \
     --max-num-seqs 16 \

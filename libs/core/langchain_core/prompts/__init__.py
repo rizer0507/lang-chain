@@ -46,10 +46,12 @@
 "告诉我关于人工智能的内容"
 >>>
 >>> # 创建聊天提示
->>> chat_prompt = ChatPromptTemplate.from_messages([
-...     ("system", "你是一个有用的助手"),
-...     ("human", "{input}"),
-... ])
+>>> chat_prompt = ChatPromptTemplate.from_messages(
+...     [
+...         ("system", "你是一个有用的助手"),
+...         ("human", "{input}"),
+...     ]
+... )
 >>> chat_prompt.format_messages(input="你好")
 [SystemMessage(content="你是一个有用的助手"), HumanMessage(content="你好")]
 """
@@ -58,7 +60,7 @@ from typing import TYPE_CHECKING
 
 from langchain_core._import_utils import import_attr
 
-# 类型检查时的导入（不会在运行时执行，只用于 IDE 类型提示）
+# 类型检查时的导入（不会在运行时执行,只用于 IDE 类型提示）
 if TYPE_CHECKING:
     from langchain_core.prompts.base import (
         BasePromptTemplate,
@@ -122,8 +124,8 @@ __all__ = (
 )
 
 # 动态导入映射
-# 键是符号名称，值是模块名称
-# 这种延迟加载方式可以提高启动速度，只在需要时才导入相应的模块
+# 键是符号名称,值是模块名称
+# 这种延迟加载方式可以提高启动速度,只在需要时才导入相应的模块
 _dynamic_imports = {
     # 基础模块
     "BasePromptTemplate": "base",
@@ -158,8 +160,8 @@ _dynamic_imports = {
 def __getattr__(attr_name: str) -> object:
     """动态导入属性。
 
-    当访问模块中未直接定义的属性时，Python 会调用此函数。
-    这实现了延迟加载，可以显著提高模块导入速度。
+    当访问模块中未直接定义的属性时,Python 会调用此函数。
+    这实现了延迟加载,可以显著提高模块导入速度。
 
     Args:
         attr_name: 要访问的属性名称。
@@ -169,7 +171,7 @@ def __getattr__(attr_name: str) -> object:
     """
     module_name = _dynamic_imports.get(attr_name)
     result = import_attr(attr_name, module_name, __spec__.parent)
-    # 缓存结果，避免重复导入
+    # 缓存结果,避免重复导入
     globals()[attr_name] = result
     return result
 

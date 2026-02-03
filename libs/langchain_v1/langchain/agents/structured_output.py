@@ -1,4 +1,4 @@
-"""Agent 结构化输出策略模块。
+"""Agent 结构化输出策略模块。.
 
 本模块定义了 Agent 响应格式的类型和策略。
 
@@ -71,7 +71,7 @@ if TYPE_CHECKING:
     from langchain_core.messages import AIMessage
 
 # Supported schema types: Pydantic models, dataclasses, TypedDict, JSON schema dicts
-# 中文: 支持的模式类型：Pydantic 模型、数据类、TypedDict、JSON 模式字典
+# 中文: 支持的模式类型:Pydantic 模型、数据类、TypedDict、JSON 模式字典
 SchemaT = TypeVar("SchemaT")
 
 SchemaKind = Literal["pydantic", "dataclass", "typeddict", "json_schema"]
@@ -81,7 +81,8 @@ class StructuredOutputError(Exception):
     """Base class for structured output errors.
 
     中文翻译:
-    结构化输出错误的基类。"""
+    结构化输出错误的基类。
+    """
 
     ai_message: AIMessage
 
@@ -90,7 +91,8 @@ class MultipleStructuredOutputsError(StructuredOutputError):
     """Raised when model returns multiple structured output tool calls when only one is expected.
 
     中文翻译:
-    当模型返回多个结构化输出工具调用（而仅需要一个）时引发。"""
+    当模型返回多个结构化输出工具调用（而仅需要一个）时引发。
+    """
 
     def __init__(self, tool_names: list[str], ai_message: AIMessage) -> None:
         """Initialize `MultipleStructuredOutputsError`.
@@ -98,13 +100,14 @@ class MultipleStructuredOutputsError(StructuredOutputError):
         Args:
             tool_names: The names of the tools called for structured output.
             ai_message: The AI message that contained the invalid multiple tool calls.
-        
+
 
         中文翻译:
         初始化“MultipleStructuredOutputsError”。
-        参数：
-            tool_names：结构化输出调用的工具的名称。
-            ai_message：包含无效的多个工具调用的 AI 消息。"""
+        参数:
+            tool_names:结构化输出调用的工具的名称。
+            ai_message:包含无效的多个工具调用的 AI 消息。
+        """
         self.tool_names = tool_names
         self.ai_message = ai_message
 
@@ -118,7 +121,8 @@ class StructuredOutputValidationError(StructuredOutputError):
     """Raised when structured output tool call arguments fail to parse according to the schema.
 
     中文翻译:
-    当结构化输出工具调用参数无法根据架构进行解析时引发。"""
+    当结构化输出工具调用参数无法根据架构进行解析时引发。
+    """
 
     def __init__(self, tool_name: str, source: Exception, ai_message: AIMessage) -> None:
         """Initialize `StructuredOutputValidationError`.
@@ -127,14 +131,15 @@ class StructuredOutputValidationError(StructuredOutputError):
             tool_name: The name of the tool that failed.
             source: The exception that occurred.
             ai_message: The AI message that contained the invalid structured output.
-        
+
 
         中文翻译:
         初始化“StructuredOutputValidationError”。
-        参数：
-            tool_name：失败的工具的名称。
-            来源：发生的异常。
-            ai_message：包含无效结构化输出的 AI 消息。"""
+        参数:
+            tool_name:失败的工具的名称。
+            来源:发生的异常。
+            ai_message:包含无效结构化输出的 AI 消息。
+        """
         self.tool_name = tool_name
         self.source = source
         self.ai_message = ai_message
@@ -157,19 +162,20 @@ def _parse_with_schema(
 
     Raises:
         ValueError: If parsing fails
-    
+
 
     中文翻译:
     使用任何支持的架构类型解析数据。
-    参数：
-        schema：模式类型（Pydantic 模型、“dataclass”或“TypedDict”）
-        schema_kind：“pydantic”、“dataclass”、“typeddict”之一，或
+    参数:
+        schema:模式类型（Pydantic 模型、“dataclass”或“TypedDict”）
+        schema_kind:“pydantic”、“dataclass”、“typeddict”之一,或
             `“json_schema”`
-        data：要解析的数据
-    返回：
+        data:要解析的数据
+    返回:
         根据模式类型解析的实例
-    加薪：
-        ValueError：如果解析失败"""
+    加薪:
+        ValueError:如果解析失败
+    """
     if schema_kind == "json_schema":
         return data
     try:
@@ -186,7 +192,8 @@ class _SchemaSpec(Generic[SchemaT]):
     """Describes a structured output schema.
 
     中文翻译:
-    描述结构化输出模式。"""
+    描述结构化输出模式。
+    """
 
     schema: type[SchemaT]
     """The schema for the response, can be a Pydantic model, `dataclass`, `TypedDict`,
@@ -201,22 +208,22 @@ class _SchemaSpec(Generic[SchemaT]):
 
     If not provided, the name will be the model name or `"response_format"` if it's a
     JSON schema.
-    
+
 
     中文翻译:
-    模式名称，用于工具调用。
-    如果未提供，名称将为模型名称或“response_format”（如果是）
+    模式名称,用于工具调用。
+    如果未提供,名称将为模型名称或“response_format”（如果是）
     JSON 架构。"""
 
     description: str
     """Custom description of the schema.
 
     If not provided, provided will use the model's docstring.
-    
+
 
     中文翻译:
     模式的自定义描述。
-    如果未提供，则提供将使用模型的文档字符串。"""
+    如果未提供,则提供将使用模型的文档字符串。"""
 
     schema_kind: SchemaKind
     """The kind of schema.
@@ -247,7 +254,8 @@ class _SchemaSpec(Generic[SchemaT]):
         """Initialize SchemaSpec with schema and optional parameters.
 
         中文翻译:
-        使用架构和可选参数初始化 SchemaSpec。"""
+        使用架构和可选参数初始化 SchemaSpec。
+        """
         self.schema = schema
 
         if name:
@@ -290,7 +298,8 @@ class ToolStrategy(Generic[SchemaT]):
     """Use a tool calling strategy for model responses.
 
     中文翻译:
-    使用工具调用策略进行模型响应。"""
+    使用工具调用策略进行模型响应。
+    """
 
     schema: type[SchemaT]
     """Schema for the tool calls.
@@ -324,17 +333,17 @@ class ToolStrategy(Generic[SchemaT]):
         message
     - `Callable[[Exception], str]`: Custom function that returns error message
     - `False`: No retry, let exceptions propagate
-    
+
 
     中文翻译:
     通过“ToolStrategy”进行结构化输出的错误处理策略。
-    - `True`：使用默认错误模板捕获所有错误
-    - `str`：使用此自定义消息捕获所有错误
-    - `type[Exception]`：仅捕获带有默认消息的异常类型
-    - `tuple[type[Exception], ...]`：仅捕获这些默认的异常类型
+    - `True`:使用默认错误模板捕获所有错误
+    - `str`:使用此自定义消息捕获所有错误
+    - `type[Exception]`:仅捕获带有默认消息的异常类型
+    - `tuple[type[Exception], ...]`:仅捕获这些默认的异常类型
         留言
-    - `Callable[[Exception], str]`：返回错误消息的自定义函数
-    - `False`：不重试，让异常传播"""
+    - `Callable[[Exception], str]`:返回错误消息的自定义函数
+    - `False`:不重试,让异常传播"""
 
     def __init__(
         self,
@@ -351,12 +360,13 @@ class ToolStrategy(Generic[SchemaT]):
 
         Initialize `ToolStrategy` with schemas, tool message content, and error handling
         strategy.
-        
+
 
         中文翻译:
         初始化“工具策略”。
         使用架构、工具消息内容和错误处理初始化“ToolStrategy”
-        策略。"""
+        策略。
+        """
         self.schema = schema
         self.tool_message_content = tool_message_content
         self.handle_errors = handle_errors
@@ -365,7 +375,8 @@ class ToolStrategy(Generic[SchemaT]):
             """Yield leaf variants from Union and JSON Schema oneOf.
 
             中文翻译:
-            产生来自 Union 和 JSON Schema oneOf 的叶变体。"""
+            产生来自 Union 和 JSON Schema oneOf 的叶变体。
+            """
             if get_origin(schema) in {UnionType, Union}:
                 for arg in get_args(schema):
                     yield from _iter_variants(arg)
@@ -386,7 +397,8 @@ class ProviderStrategy(Generic[SchemaT]):
     """Use the model provider's native structured output method.
 
     中文翻译:
-    使用模型提供者的本机结构化输出方法。"""
+    使用模型提供者的本机结构化输出方法。
+    """
 
     schema: type[SchemaT]
     """Schema for native mode.
@@ -411,13 +423,14 @@ class ProviderStrategy(Generic[SchemaT]):
         Args:
             schema: Schema to enforce via the provider's native structured output.
             strict: Whether to request strict provider-side schema enforcement.
-        
+
 
         中文翻译:
         使用架构初始化 ProviderStrategy。
-        参数：
-            schema：通过提供者的本机结构化输出强制执行的模式。
-            strict：是否要求严格的提供者端架构执行。"""
+        参数:
+            schema:通过提供者的本机结构化输出强制执行的模式。
+            strict:是否要求严格的提供者端架构执行。
+        """
         self.schema = schema
         self.schema_spec = _SchemaSpec(schema, strict=strict)
 
@@ -425,9 +438,10 @@ class ProviderStrategy(Generic[SchemaT]):
         """Convert to kwargs to bind to a model to force structured output.
 
         中文翻译:
-        转换为 kwargs 以绑定到模型以强制结构化输出。"""
+        转换为 kwargs 以绑定到模型以强制结构化输出。
+        """
         # OpenAI:
-        # 中文: 开放人工智能：
+        # 中文: 开放人工智能:
         # - see https://platform.openai.com/docs/guides/structured-outputs
         # 中文: - 请参阅 https://platform.openai.com/docs/guides/structed-outputs
         json_schema: dict[str, Any] = {
@@ -451,13 +465,14 @@ class OutputToolBinding(Generic[SchemaT]):
     This contains all necessary information to handle structured responses
     generated via tool calls, including the original schema, its type classification,
     and the corresponding tool implementation used by the tools strategy.
-    
+
 
     中文翻译:
     用于跟踪结构化输出工具元数据的信息。
     这包含处理结构化响应的所有必要信息
-    通过工具调用生成，包括原始模式、其类型分类、
-    以及工具策略使用的相应工具实现。"""
+    通过工具调用生成,包括原始模式、其类型分类、
+    以及工具策略使用的相应工具实现。
+    """
 
     schema: type[SchemaT]
     """The original schema provided for structured output
@@ -471,7 +486,7 @@ class OutputToolBinding(Generic[SchemaT]):
     """Classification of the schema type for proper response construction.
 
     中文翻译:
-    对模式类型进行分类，以进行正确的响应构造。"""
+    对模式类型进行分类,以进行正确的响应构造。"""
 
     tool: BaseTool
     """LangChain tool instance created from the schema for model binding.
@@ -488,14 +503,15 @@ class OutputToolBinding(Generic[SchemaT]):
 
         Returns:
             An `OutputToolBinding` instance with the appropriate tool created
-        
+
 
         中文翻译:
         从“SchemaSpec”创建“OutputToolBinding”实例。
-        参数：
-            schema_spec：要转换的“SchemaSpec”
-        返回：
-            创建了具有适当工具的“OutputToolBinding”实例"""
+        参数:
+            schema_spec:要转换的“SchemaSpec”
+        返回:
+            创建了具有适当工具的“OutputToolBinding”实例
+        """
         return cls(
             schema=schema_spec.schema,
             schema_kind=schema_spec.schema_kind,
@@ -517,16 +533,17 @@ class OutputToolBinding(Generic[SchemaT]):
 
         Raises:
             ValueError: If parsing fails
-        
+
 
         中文翻译:
         根据模式解析工具参数。
-        参数：
-            tool_args：工具调用的参数
-        返回：
+        参数:
+            tool_args:工具调用的参数
+        返回:
             根据模式类型解析的响应
-        加薪：
-            ValueError：如果解析失败"""
+        加薪:
+            ValueError:如果解析失败
+        """
         return _parse_with_schema(self.schema, self.schema_kind, tool_args)
 
 
@@ -537,13 +554,14 @@ class ProviderStrategyBinding(Generic[SchemaT]):
     This contains all necessary information to handle structured responses
     generated via native provider output, including the original schema,
     its type classification, and parsing logic for provider-enforced JSON.
-    
+
 
     中文翻译:
     用于跟踪本机结构化输出元数据的信息。
     这包含处理结构化响应的所有必要信息
-    通过本机提供程序输出生成，包括原始模式，
-    它的类型分类以及提供者强制执行的 JSON 的解析逻辑。"""
+    通过本机提供程序输出生成,包括原始模式,
+    它的类型分类以及提供者强制执行的 JSON 的解析逻辑。
+    """
 
     schema: type[SchemaT]
     """The original schema provided for structured output
@@ -557,7 +575,7 @@ class ProviderStrategyBinding(Generic[SchemaT]):
     """Classification of the schema type for proper response construction.
 
     中文翻译:
-    对模式类型进行分类，以进行正确的响应构造。"""
+    对模式类型进行分类,以进行正确的响应构造。"""
 
     @classmethod
     def from_schema_spec(cls, schema_spec: _SchemaSpec[SchemaT]) -> Self:
@@ -568,14 +586,15 @@ class ProviderStrategyBinding(Generic[SchemaT]):
 
         Returns:
             A `ProviderStrategyBinding` instance for parsing native structured output
-        
+
 
         中文翻译:
         从“SchemaSpec”创建“ProviderStrategyBinding”实例。
-        参数：
-            schema_spec：要转换的“SchemaSpec”
-        返回：
-            用于解析本机结构化输出的“ProviderStrategyBinding”实例"""
+        参数:
+            schema_spec:要转换的“SchemaSpec”
+        返回:
+            用于解析本机结构化输出的“ProviderStrategyBinding”实例
+        """
         return cls(
             schema=schema_spec.schema,
             schema_kind=schema_spec.schema_kind,
@@ -592,16 +611,17 @@ class ProviderStrategyBinding(Generic[SchemaT]):
 
         Raises:
             ValueError: If text extraction, JSON parsing or schema validation fails
-        
+
 
         中文翻译:
         根据模式解析“AIMessage”内容。
-        参数：
-            响应：包含结构化输出的“AIMessage”
-        返回：
+        参数:
+            响应:包含结构化输出的“AIMessage”
+        返回:
             根据模式解析的响应
-        加薪：
-            ValueError：如果文本提取、JSON 解析或架构验证失败"""
+        加薪:
+            ValueError:如果文本提取、JSON 解析或架构验证失败
+        """
         # Extract text content from AIMessage and parse as JSON
         # 中文: 从AIMessage中提取文本内容并解析为JSON
         raw_text = self._extract_text_content_from_message(response)
@@ -628,14 +648,15 @@ class ProviderStrategyBinding(Generic[SchemaT]):
 
         Returns:
             The extracted text content
-        
+
 
         中文翻译:
         从 AIMessage 中提取文本内容。
-        参数：
-            message：要从中提取文本的 AI 消息
-        返回：
-            提取的文本内容"""
+        参数:
+            message:要从中提取文本的 AI 消息
+        返回:
+            提取的文本内容
+        """
         content = message.content
         if isinstance(content, str):
             return content
@@ -657,7 +678,8 @@ class AutoStrategy(Generic[SchemaT]):
     """Automatically select the best strategy for structured output.
 
     中文翻译:
-    自动选择结构化输出的最佳策略。"""
+    自动选择结构化输出的最佳策略。
+    """
 
     schema: type[SchemaT]
     """Schema for automatic mode.
@@ -672,7 +694,8 @@ class AutoStrategy(Generic[SchemaT]):
         """Initialize AutoStrategy with schema.
 
         中文翻译:
-        使用架构初始化 AutoStrategy。"""
+        使用架构初始化 AutoStrategy。
+        """
         self.schema = schema
 
 

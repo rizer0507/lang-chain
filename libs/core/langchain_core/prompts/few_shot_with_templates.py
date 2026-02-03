@@ -1,7 +1,7 @@
 """带模板的 Few-shot 提示模块。
 
-本模块定义了 `FewShotPromptWithTemplates`，它是 `FewShotPromptTemplate` 的增强版本，
-允许 prefix 和 suffix 本身也是模板对象，而不仅仅是字符串。
+本模块定义了 `FewShotPromptWithTemplates`,它是 `FewShotPromptTemplate` 的增强版本,
+允许 prefix 和 suffix 本身也是模板对象,而不仅仅是字符串。
 
 与 FewShotPromptTemplate 的区别:
 ---------
@@ -14,12 +14,14 @@
 使用场景:
 ---------
 当 prefix 或 suffix 本身需要复杂的模板处理时使用此类。
-例如，prefix 可能需要从文件加载或有复杂的变量替换逻辑。
+例如,prefix 可能需要从文件加载或有复杂的变量替换逻辑。
 
 使用示例:
 ---------
 >>> from langchain_core.prompts import PromptTemplate
->>> from langchain_core.prompts.few_shot_with_templates import FewShotPromptWithTemplates
+>>> from langchain_core.prompts.few_shot_with_templates import (
+...     FewShotPromptWithTemplates,
+... )
 >>>
 >>> # 定义示例
 >>> examples = [
@@ -29,7 +31,9 @@
 >>>
 >>> # 定义各个模板
 >>> example_prompt = PromptTemplate.from_template("单词: {word}\\n反义词: {antonym}")
->>> prefix = PromptTemplate.from_template("任务: 为以下单词提供反义词。\\n上下文: {context}")
+>>> prefix = PromptTemplate.from_template(
+...     "任务: 为以下单词提供反义词。\\n上下文: {context}"
+... )
 >>> suffix = PromptTemplate.from_template("单词: {word}\\n反义词:")
 >>>
 >>> # 创建 few-shot 模板
@@ -62,10 +66,10 @@ from langchain_core.prompts.string import (
 class FewShotPromptWithTemplates(StringPromptTemplate):
     """包含 Few-shot 示例的提示模板（使用模板对象）。
 
-    这是 FewShotPromptTemplate 的高级版本，它允许 prefix 和 suffix
-    使用完整的 StringPromptTemplate 对象，而不仅仅是字符串。
+    这是 FewShotPromptTemplate 的高级版本,它允许 prefix 和 suffix
+    使用完整的 StringPromptTemplate 对象,而不仅仅是字符串。
 
-    这提供了更大的灵活性，因为:
+    这提供了更大的灵活性,因为:
     - prefix/suffix 可以从文件加载
     - prefix/suffix 可以有自己的输入变量
     - prefix/suffix 可以使用不同的模板格式
@@ -109,7 +113,7 @@ class FewShotPromptWithTemplates(StringPromptTemplate):
     suffix: StringPromptTemplate
     """放在示例之后的 PromptTemplate。
 
-    注意：这是一个 StringPromptTemplate，不是普通字符串！
+    注意:这是一个 StringPromptTemplate,不是普通字符串！
     这允许 suffix 有自己的输入变量和模板逻辑。
     """
 
@@ -119,7 +123,7 @@ class FewShotPromptWithTemplates(StringPromptTemplate):
     prefix: StringPromptTemplate | None = None
     """放在示例之前的 PromptTemplate。
 
-    可选。如果不提供，提示将直接从示例开始。
+    可选。如果不提供,提示将直接从示例开始。
     """
 
     template_format: PromptTemplateFormat = "f-string"
@@ -161,7 +165,7 @@ class FewShotPromptWithTemplates(StringPromptTemplate):
     def template_is_valid(self) -> Self:
         """检查 prefix、suffix 和输入变量的一致性。"""
         if self.validate_template:
-            # 如果启用验证，检查变量一致性
+            # 如果启用验证,检查变量一致性
             input_variables = self.input_variables
             expected_input_variables = set(self.suffix.input_variables)
             expected_input_variables |= set(self.partial_variables)
@@ -170,7 +174,7 @@ class FewShotPromptWithTemplates(StringPromptTemplate):
             missing_vars = expected_input_variables.difference(input_variables)
             if missing_vars:
                 msg = (
-                    f"得到 input_variables={input_variables}，但根据 "
+                    f"得到 input_variables={input_variables},但根据 "
                     f"prefix/suffix 期望的是 {expected_input_variables}"
                 )
                 raise ValueError(msg)
@@ -273,7 +277,7 @@ class FewShotPromptWithTemplates(StringPromptTemplate):
         # 异步获取示例
         examples = await self._aget_examples(**kwargs)
         example_strings = [
-            # 可以使用同步方法，因为 PromptTemplate 不会阻塞
+            # 可以使用同步方法,因为 PromptTemplate 不会阻塞
             self.example_prompt.format(**example)
             for example in examples
         ]

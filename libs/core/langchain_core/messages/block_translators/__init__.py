@@ -11,11 +11,11 @@ the implementation in `BaseMessage`.
 
 中文翻译:
 从提供者内容衍生出标准内容块。
-如果满足以下条件，“AIMessage”将首先尝试使用特定于提供者的翻译器：
-“model_provider”在消息的“response_metadata”中设置。因此，每个
-提供者翻译者必须处理来自提供者的所有可能的内容响应类型，
+如果满足以下条件,“AIMessage”将首先尝试使用特定于提供者的翻译器:
+“model_provider”在消息的“response_metadata”中设置。因此,每个
+提供者翻译者必须处理来自提供者的所有可能的内容响应类型,
 包括文字。
-如果未设置提供商，或者提供商没有注册翻译人员，
+如果未设置提供商,或者提供商没有注册翻译人员,
 `AIMessage` 将回退到使用尽力而为的方式将内容解析为块
 `BaseMessage` 中的实现。
 """
@@ -48,12 +48,12 @@ in `BaseMessage` will be used.
 中文翻译:
 将模型提供者名称映射到转换器功能。
 字典将提供者名称（例如“openai”、“anthropic”）映射到另一个提供者名称
-有两个键的字典：
-- “translate_content”：翻译“AIMessage”内容的函数。
-- “translate_content_chunk”：翻译“AIMessageChunk”内容的函数。
-在“AIMessage”或“AIMessageChunk”上调用“content_blocks”时，如果
-`model_provider`是在`response_metadata`中设置的，对应的翻译器
-函数将用于将内容解析为块。否则，尽力解析
+有两个键的字典:
+- “translate_content”:翻译“AIMessage”内容的函数。
+- “translate_content_chunk”:翻译“AIMessageChunk”内容的函数。
+在“AIMessage”或“AIMessageChunk”上调用“content_blocks”时,如果
+`model_provider`是在`response_metadata`中设置的,对应的翻译器
+函数将用于将内容解析为块。否则,尽力解析
 将使用“BaseMessage”中的内容。
 """
 
@@ -69,14 +69,15 @@ def register_translator(
         provider: The model provider name (e.g. `'openai'`, `'anthropic'`).
         translate_content: Function to translate `AIMessage` content.
         translate_content_chunk: Function to translate `AIMessageChunk` content.
-    
+
 
     中文翻译:
     在“PROVIDER_TRANSLATORS”中为提供者注册内容翻译器。
-    参数：
-        提供者：模型提供者名称（例如“openai”、“anthropic”）。
-        translate_content：翻译`AIMessage`内容的函数。
-        translate_content_chunk：翻译`AIMessageChunk`内容的函数。"""
+    参数:
+        提供者:模型提供者名称（例如“openai”、“anthropic”）。
+        translate_content:翻译`AIMessage`内容的函数。
+        translate_content_chunk:翻译`AIMessageChunk`内容的函数。
+    """
     PROVIDER_TRANSLATORS[provider] = {
         "translate_content": translate_content,
         "translate_content_chunk": translate_content_chunk,
@@ -95,16 +96,17 @@ def get_translator(
         Dictionary with `'translate_content'` and `'translate_content_chunk'`
         functions, or None if no translator is registered for the provider. In such
         case, best-effort parsing in `BaseMessage` will be used.
-    
+
 
     中文翻译:
     获取提供商的翻译功能。
-    参数：
-        提供者：模型提供者名称。
-    返回：
+    参数:
+        提供者:模型提供者名称。
+    返回:
         带有“translate_content”和“translate_content_chunk”的字典
-        函数，如果没有为提供者注册翻译器，则为“无”。在这样的
-        在这种情况下，将使用“BaseMessage”中的尽力解析。"""
+        函数,如果没有为提供者注册翻译器,则为“无”。在这样的
+        在这种情况下,将使用“BaseMessage”中的尽力解析。
+    """
     return PROVIDER_TRANSLATORS.get(provider)
 
 
@@ -115,13 +117,14 @@ def _register_translators() -> None:
 
     For translators implemented outside langchain-core, they can be registered by
     calling `register_translator` from within the integration package.
-    
+
 
     中文翻译:
     在 langchain-core 中注册所有翻译器。
     单元测试确保“block_translators”中的所有模块都在这里表示。
-    对于在 langchain-core 之外实现的翻译器，可以通过以下方式注册：
-    从集成包中调用“register_translator”。"""
+    对于在 langchain-core 之外实现的翻译器,可以通过以下方式注册:
+    从集成包中调用“register_translator”。
+    """
     from langchain_core.messages.block_translators.anthropic import (  # noqa: PLC0415
         _register_anthropic_translator,
     )

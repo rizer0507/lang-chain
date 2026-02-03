@@ -1,6 +1,6 @@
 """工具选择中间件模块。
 
-本模块提供使用 LLM 选择相关工具的能力，减少 token 使用。
+本模块提供使用 LLM 选择相关工具的能力,减少 token 使用。
 
 核心类:
 --------
@@ -70,7 +70,8 @@ class _SelectionRequest:
     """Prepared inputs for tool selection.
 
     中文翻译:
-    为工具选择准备输入。"""
+    为工具选择准备输入。
+    """
 
     available_tools: list[BaseTool]
     system_message: str
@@ -88,15 +89,16 @@ def _create_tool_selection_response(tools: list[BaseTool]) -> TypeAdapter:
     Returns:
         `TypeAdapter` for a schema where each tool name is a `Literal` with its
             description.
-    
+
 
     中文翻译:
     创建用于工具选择的结构化输出架构。
-    参数：
-        工具：要包含在架构中的可用工具。
-    返回：
-        用于模式的“TypeAdapter”，其中每个工具名称都是“Literal”及其
-            描述。"""
+    参数:
+        工具:要包含在架构中的可用工具。
+    返回:
+        用于模式的“TypeAdapter”,其中每个工具名称都是“Literal”及其
+            描述。
+    """
     if not tools:
         msg = "Invalid usage: tools must be non-empty"
         raise AssertionError(msg)
@@ -115,7 +117,8 @@ def _create_tool_selection_response(tools: list[BaseTool]) -> TypeAdapter:
         """Use to select relevant tools.
 
         中文翻译:
-        用于选择相关工具。"""
+        用于选择相关工具。
+        """
 
         tools: Annotated[list[selected_tool_type], Field(description=description)]  # type: ignore[valid-type]
 
@@ -130,14 +133,15 @@ def _render_tool_list(tools: list[BaseTool]) -> str:
 
     Returns:
         Markdown string with each tool on a new line.
-    
+
 
     中文翻译:
     将工具格式化为降价列表。
-    参数：
-        工具：格式化工具。
-    返回：
-        每个工具的 Markdown 字符串都在新行上。"""
+    参数:
+        工具:格式化工具。
+    返回:
+        每个工具的 Markdown 字符串都在新行上。
+    """
     return "\n".join(f"- {tool.name}: {tool.description}" for tool in tools)
 
 
@@ -168,28 +172,29 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
             ```python
             middleware = LLMToolSelectorMiddleware(model="openai:gpt-4o-mini", max_tools=2)
             ```
-    
+
 
     中文翻译:
     在调用主模型之前使用LLM选择相关工具。
-    当代理有许多可用工具时，该中间件会过滤掉它们
+    当代理有许多可用工具时,该中间件会过滤掉它们
     仅与用户的查询最相关的。这减少了令牌的使用
     并帮助主模型专注于正确的工具。
-    示例：
+    示例:
         !!!示例“限制为 3 个工具”
             ````蟒蛇
             从 langchain.agents.middleware 导入 LLMToolSelectorMiddleware
             中间件 = LLMToolSelectorMiddleware(max_tools=3)
             代理=创建_代理（
-                型号=“openai：gpt-4o”，
-                工具=[工具1，工具2，工具3，工具4，工具5]，
+                型号=“openai:gpt-4o”,
+                工具=[工具1,工具2,工具3,工具4,工具5],
                 中间件=[中间件],
             ）
             ````
         !!!例如“使用较小的模型进行选择”
             ````蟒蛇
             中间件 = LLMToolSelectorMiddleware(model="openai:gpt-4o-mini", max_tools=2)
-            ````"""
+            ````
+    """
 
     def __init__(
         self,
@@ -216,20 +221,21 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
             always_include: Tool names to always include regardless of selection.
 
                 These do not count against the `max_tools` limit.
-        
+
 
         中文翻译:
         初始化工具选择器。
-        参数：
-            model：用于选择的模型。
-                如果未提供，则使用代理的主模型。
+        参数:
+            model:用于选择的模型。
+                如果未提供,则使用代理的主模型。
                 可以是模型标识符字符串或“BaseChatModel”实例。
-            system_prompt：选择型号的说明。
-            max_tools：要选择的最大工具数。
-                如果模型选择更多，则仅使用第一个“max_tools”。
-                如果没有指定，则没有限制。
-            always_include：无论选择如何，始终包含的工具名称。
-                这些不计入“max_tools”限制。"""
+            system_prompt:选择型号的说明。
+            max_tools:要选择的最大工具数。
+                如果模型选择更多,则仅使用第一个“max_tools”。
+                如果没有指定,则没有限制。
+            always_include:无论选择如何,始终包含的工具名称。
+                这些不计入“max_tools”限制。
+        """
         super().__init__()
         self.system_prompt = system_prompt
         self.max_tools = max_tools
@@ -246,15 +252,16 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         Returns:
             `SelectionRequest` with prepared inputs, or `None` if no selection is
                 needed.
-        
+
 
         中文翻译:
         准备工具选择的输入。
-        返回：
-            带有准备好的输入的“SelectionRequest”，如果没有选择，则为“None”
-                需要。"""
+        返回:
+            带有准备好的输入的“SelectionRequest”,如果没有选择,则为“None”
+                需要。
+        """
         # If no tools available, return None
-        # 中文: 如果没有可用的工具，则返回 None
+        # 中文: 如果没有可用的工具,则返回 None
         if not request.tools or len(request.tools) == 0:
             return None
 
@@ -281,13 +288,13 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         available_tools = [tool for tool in base_tools if tool.name not in self.always_include]
 
         # If no tools available for selection, return None
-        # 中文: 如果没有可供选择的工具，则返回 None
+        # 中文: 如果没有可供选择的工具,则返回 None
         if not available_tools:
             return None
 
         system_message = self.system_prompt
         # If there's a max_tools limit, append instructions to the system prompt
-        # 中文: 如果有 max_tools 限制，请将说明附加到系统提示符中
+        # 中文: 如果有 max_tools 限制,请将说明附加到系统提示符中
         if self.max_tools is not None:
             system_message += (
                 f"\nIMPORTANT: List the tool names in order of relevance, "
@@ -328,7 +335,8 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         """Process the selection response and return filtered `ModelRequest`.
 
         中文翻译:
-        处理选择响应并返回过滤后的“ModelRequest”。"""
+        处理选择响应并返回过滤后的“ModelRequest”。
+        """
         selected_tool_names: list[str] = []
         invalid_tool_selections = []
 
@@ -374,7 +382,8 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         """Filter tools based on LLM selection before invoking the model via handler.
 
         中文翻译:
-        在通过处理程序调用模型之前，根据 LLM 选择过滤工具。"""
+        在通过处理程序调用模型之前,根据 LLM 选择过滤工具。
+        """
         selection_request = self._prepare_selection_request(request)
         if selection_request is None:
             return handler(request)
@@ -393,7 +402,7 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         )
 
         # Response should be a dict since we're passing a schema (not a Pydantic model class)
-        # 中文: 响应应该是一个字典，因为我们传递的是一个模式（不是 Pydantic 模型类）
+        # 中文: 响应应该是一个字典,因为我们传递的是一个模式（不是 Pydantic 模型类）
         if not isinstance(response, dict):
             msg = f"Expected dict response, got {type(response)}"
             raise AssertionError(msg)  # noqa: TRY004
@@ -410,7 +419,8 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         """Filter tools based on LLM selection before invoking the model via handler.
 
         中文翻译:
-        在通过处理程序调用模型之前，根据 LLM 选择过滤工具。"""
+        在通过处理程序调用模型之前,根据 LLM 选择过滤工具。
+        """
         selection_request = self._prepare_selection_request(request)
         if selection_request is None:
             return await handler(request)
@@ -429,7 +439,7 @@ class LLMToolSelectorMiddleware(AgentMiddleware):
         )
 
         # Response should be a dict since we're passing a schema (not a Pydantic model class)
-        # 中文: 响应应该是一个字典，因为我们传递的是一个模式（不是 Pydantic 模型类）
+        # 中文: 响应应该是一个字典,因为我们传递的是一个模式（不是 Pydantic 模型类）
         if not isinstance(response, dict):
             msg = f"Expected dict response, got {type(response)}"
             raise AssertionError(msg)  # noqa: TRY004

@@ -1,7 +1,7 @@
 """可重试的 Runnable 模块。
 
-本模块提供 `RunnableRetry`，它为 Runnable 添加重试逻辑。
-当调用可能因暂时性错误而失败时（如网络错误），重试特别有用。
+本模块提供 `RunnableRetry`,它为 Runnable 添加重试逻辑。
+当调用可能因暂时性错误而失败时（如网络错误）,重试特别有用。
 
 核心类:
 --------
@@ -21,6 +21,7 @@
 >>> def flaky_function(x):
 ...     '''可能失败的函数'''
 ...     import random
+...
 ...     if random.random() < 0.5:
 ...         raise ValueError("随机失败")
 ...     return x * 2
@@ -110,7 +111,7 @@ class ExponentialJitterParams(TypedDict, total=False):
     """指数退避的底数。"""
 
     jitter: float
-    """随机抖动，从 random.uniform(0, jitter) 采样。"""
+    """随机抖动,从 random.uniform(0, jitter) 采样。"""
 
 
 class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-redef]
@@ -118,7 +119,7 @@ class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-rede
 
     RunnableRetry 可用于为任何继承自 Runnable 的对象添加重试逻辑。
 
-    这种重试对于可能因暂时性错误而失败的网络调用特别有用，
+    这种重试对于可能因暂时性错误而失败的网络调用特别有用,
     例如 API 速率限制、服务器过载等。
 
     RunnableRetry 实现为 RunnableBinding。最简单的使用方式是
@@ -139,9 +140,11 @@ class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-rede
         ```python
         import time
 
+
         def foo(input) -> None:
             '''会抛出异常的假函数'''
-            raise ValueError(f"调用失败，时间: {time.time()}")
+            raise ValueError(f"调用失败,时间: {time.time()}")
+
 
         runnable = RunnableLambda(foo)
 
@@ -163,20 +166,20 @@ class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-rede
         ```
 
     注意事项:
-        - 这个逻辑可以用于重试任何 Runnable，包括 Runnable 链
+        - 这个逻辑可以用于重试任何 Runnable,包括 Runnable 链
         - 但最佳实践是将重试范围保持尽可能小
-        - 例如，如果有一个 Runnable 链，应该只重试可能失败的那个，
+        - 例如,如果有一个 Runnable 链,应该只重试可能失败的那个,
           而不是整个链
     """
 
     retry_exception_types: tuple[type[BaseException], ...] = (Exception,)
     """要重试的异常类型。默认重试所有异常。
 
-    通常应该只重试可能是暂时性的异常，如网络错误。
+    通常应该只重试可能是暂时性的异常,如网络错误。
 
     建议重试的异常:
     - 所有服务器错误 (5xx)
-    - 选定的客户端错误 (4xx)，如 429 Too Many Requests
+    - 选定的客户端错误 (4xx),如 429 Too Many Requests
     """
 
     wait_exponential_jitter: bool = True
@@ -189,7 +192,7 @@ class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-rede
     """`tenacity.wait_exponential_jitter` 的参数。
 
     包括: `initial`（初始等待）、`max`（最大等待）、
-    `exp_base`（指数底数）和 `jitter`（抖动），都是浮点值。
+    `exp_base`（指数底数）和 `jitter`（抖动）,都是浮点值。
     """
 
     max_attempt_number: int = 3
@@ -333,7 +336,7 @@ class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-rede
                         return_exceptions=True,
                         **kwargs,
                     )
-                    # 注册成功的输入结果，映射回原始索引
+                    # 注册成功的输入结果,映射回原始索引
                     first_exception = None
                     for offset, r in enumerate(result):
                         if isinstance(r, Exception):
@@ -342,7 +345,7 @@ class RunnableRetry(RunnableBindingBase[Input, Output]):  # type: ignore[no-rede
                             continue
                         orig_idx = remaining_indices[offset]
                         results_map[orig_idx] = r
-                    # 如果有任何异常，抛出它以重试失败的输入
+                    # 如果有任何异常,抛出它以重试失败的输入
                     if first_exception:
                         raise first_exception
                 if (

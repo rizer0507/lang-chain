@@ -1,6 +1,6 @@
 """对话摘要中间件模块。
 
-本模块提供对话历史过长时自动摘要的能力，保持上下文连续性。
+本模块提供对话历史过长时自动摘要的能力,保持上下文连续性。
 
 核心类:
 --------
@@ -24,7 +24,7 @@
 >>> from langchain.agents import create_agent
 >>> from langchain.agents.middleware import SummarizationMiddleware
 >>>
->>> # 当达到 50 条消息时触发摘要，保留最近 20 条
+>>> # 当达到 50 条消息时触发摘要,保留最近 20 条
 >>> summarizer = SummarizationMiddleware(
 ...     model="openai:gpt-4o-mini",
 ...     trigger=("messages", 50),
@@ -102,18 +102,18 @@ Messages to summarize:
 您在此任务中的唯一目标是从下面的对话历史记录中提取最高质量/最相关的上下文。
 </主要目标>
 <目标信息>
-您已接近可以接受的输入令牌总数，因此您必须从对话历史记录中提取最高质量/最相关的信息。
-然后，此上下文将覆盖下面显示的对话历史记录。因此，请确保您提取的上下文只是对您的总体目标最重要的信息。
+您已接近可以接受的输入令牌总数,因此您必须从对话历史记录中提取最高质量/最相关的信息。
+然后,此上下文将覆盖下面显示的对话历史记录。因此,请确保您提取的上下文只是对您的总体目标最重要的信息。
 </目标信息>
 <说明>
-下面的对话历史记录将替换为您在此步骤中提取的上下文。因此，您必须尽最大努力从对话历史记录中提取并记录所有最重要的上下文。
-您希望确保不会重复已完成的任何操作，因此从对话历史记录中提取的上下文应集中于对您的总体目标最重要的信息。
+下面的对话历史记录将替换为您在此步骤中提取的上下文。因此,您必须尽最大努力从对话历史记录中提取并记录所有最重要的上下文。
+您希望确保不会重复已完成的任何操作,因此从对话历史记录中提取的上下文应集中于对您的总体目标最重要的信息。
 </说明>
-用户将向您发送消息，其中包含您将从中提取上下文的完整消息历史记录，然后进行替换。仔细阅读所有内容，并深入思考哪些信息对您的总体目标最重要，应该保存：
-考虑到所有这些，请仔细阅读整个对话历史记录，并提取最重要且相关的上下文来替换它，以便您可以释放对话历史记录中的空间。
+用户将向您发送消息,其中包含您将从中提取上下文的完整消息历史记录,然后进行替换。仔细阅读所有内容,并深入思考哪些信息对您的总体目标最重要,应该保存:
+考虑到所有这些,请仔细阅读整个对话历史记录,并提取最重要且相关的上下文来替换它,以便您可以释放对话历史记录中的空间。
 仅使用提取的上下文进行响应。不要在提取的上下文之前或之后包含任何附加信息或文本。
 <消息>
-消息总结：
+消息总结:
 {消息}
 </消息>"""  # noqa: E501
 
@@ -133,10 +133,10 @@ Example:
 
 中文翻译:
 模型最大输入标记的分数。
-示例：
-    要指定模型最大输入标记的 50%：
+示例:
+    要指定模型最大输入标记的 50%:
     ````蟒蛇
-    （“分数”，0.5）
+    （“分数”,0.5）
     ````
 """
 
@@ -152,10 +152,10 @@ Example:
 
 中文翻译:
 代币的绝对数量。
-示例：
-    要指定 3000 个令牌：
+示例:
+    要指定 3000 个令牌:
     ````蟒蛇
-    （“代币”，3000）
+    （“代币”,3000）
     ````
 """
 
@@ -171,10 +171,10 @@ Example:
 
 中文翻译:
 消息的绝对数量。
-示例：
-    要指定 50 条消息：
+示例:
+    要指定 50 条消息:
     ````蟒蛇
-    （“消息”，50）
+    （“消息”,50）
     ````
 """
 
@@ -210,16 +210,16 @@ Example:
 
 中文翻译:
 上下文大小规范的联合类型。
-可以是：
-- [`ContextFraction`][langchain.agents.middleware.summarization.ContextFraction]：A
+可以是:
+- [`ContextFraction`][langchain.agents.middleware.summarization.ContextFraction]:A
     模型最大输入标记的分数。
-- [`ContextTokens`][langchain.agents.middleware.summarization.ContextTokens]：绝对值
+- [`ContextTokens`][langchain.agents.middleware.summarization.ContextTokens]:绝对值
     代币数量。
-- [`ContextMessages`][langchain.agents.middleware.summarization.ContextMessages]：一个
+- [`ContextMessages`][langchain.agents.middleware.summarization.ContextMessages]:一个
     消息的绝对数量。
-根据与“trigger”或“keep”参数的使用，此类型指示
+根据与“trigger”或“keep”参数的使用,此类型指示
 何时触发摘要或保留多少上下文。
-示例：
+示例:
     ````蟒蛇
     # 上下文分数
     context_size: ContextSize = ("分数", 0.5)
@@ -235,12 +235,13 @@ def _get_approximate_token_counter(model: BaseChatModel) -> TokenCounter:
     """Tune parameters of approximate token counter based on model type.
 
     中文翻译:
-    根据模型类型调整近似令牌计数器的参数。"""
+    根据模型类型调整近似令牌计数器的参数。
+    """
     if model._llm_type == "anthropic-chat":  # noqa: SLF001
         # 3.3 was estimated in an offline experiment, comparing with Claude's token-counting
-        # 中文: 3.3 离线实验中估计的，与 Claude 的 token-counting 进行比较
+        # 中文: 3.3 离线实验中估计的,与 Claude 的 token-counting 进行比较
         # API: https://platform.claude.com/docs/en/build-with-claude/token-counting
-        # 中文: API：https://platform.claude.com/docs/en/build-with-claude/token-counting
+        # 中文: API:https://platform.claude.com/docs/en/build-with-claude/token-counting
         return partial(count_tokens_approximately, chars_per_token=3.3)
     return count_tokens_approximately
 
@@ -251,13 +252,14 @@ class SummarizationMiddleware(AgentMiddleware):
     This middleware monitors message token counts and automatically summarizes older
     messages when a threshold is reached, preserving recent messages and maintaining
     context continuity by ensuring AI/Tool message pairs remain together.
-    
+
 
     中文翻译:
     当达到令牌限制时总结对话历史记录。
     该中间件监视消息令牌计数并自动总结旧的
-    达到阈值时发送消息，保留最近的消息并维护
-    通过确保 AI/工具消息对保持在一起来实现上下文连续性。"""
+    达到阈值时发送消息,保留最近的消息并维护
+    通过确保 AI/工具消息对保持在一起来实现上下文连续性。
+    """
 
     def __init__(
         self,
@@ -331,30 +333,30 @@ class SummarizationMiddleware(AgentMiddleware):
                 the summarization call.
 
                 Pass `None` to skip trimming entirely.
-        
+
 
         中文翻译:
         初始化摘要中间件。
-        参数：
-            model：用于生成摘要的语言模型。
-            触发：触发汇总的一个或多个阈值。
+        参数:
+            model:用于生成摘要的语言模型。
+            触发:触发汇总的一个或多个阈值。
                 提供单
                 [`ContextSize`][langchain.agents.middleware.summarization.ContextSize]
-                元组或元组列表，在这种情况下，当任何
+                元组或元组列表,在这种情况下,当任何
                 达到阈值。
                 !!!例子
                     ````蟒蛇
                     # 当达到50条消息时触发汇总
-                    （“消息”，50）
+                    （“消息”,50）
                     # 当达到3000个token时触发汇总
-                    （“代币”，3000）
+                    （“代币”,3000）
                     # 当模型最大输入标记的 80% 时触发摘要
                     # 达到或达到 100 条消息时（以先到者为准）
-                    [(“分数”，0.8)，(“消息”，100)]
+                    [(“分数”,0.8),(“消息”,100)]
                     ````
                     请参阅[`ContextSize`][langchain.agents.middleware.summarization.ContextSize]
                     了解更多详情。
-            keep：汇总后应用上下文保留策略。
+            keep:汇总后应用上下文保留策略。
                 提供 [`ContextSize`][langchain.agents.middleware.summarization.ContextSize]
                 元组指定要保留多少历史记录。
                 默认保留最近的“20”消息。
@@ -362,17 +364,18 @@ class SummarizationMiddleware(AgentMiddleware):
                 !!!例子
                     ````蟒蛇
                     # 保留最近20条消息
-                    （“消息”，20）
+                    （“消息”,20）
                     # 保留最近的3000个代币
-                    （“代币”，3000）
+                    （“代币”,3000）
                     # 保留模型最大输入标记的最新 30%
-                    （“分数”，0.3）
+                    （“分数”,0.3）
                     ````
-            token_counter：计算消息中令牌的函数。
-            Summary_prompt：生成摘要的提示模板。
-            trim_tokens_to_summarize：准备消息时保留的最大令牌数
+            token_counter:计算消息中令牌的函数。
+            Summary_prompt:生成摘要的提示模板。
+            trim_tokens_to_summarize:准备消息时保留的最大令牌数
                 总结调用。
-                传递“None”以完全跳过修剪。"""
+                传递“None”以完全跳过修剪。
+        """
         # Handle deprecated parameters
         # 中文: 处理已弃用的参数
         if "max_tokens_before_summary" in deprecated_kwargs:
@@ -440,7 +443,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Process messages before model invocation, potentially triggering summarization.
 
         中文翻译:
-        在模型调用之前处理消息，可能会触发摘要。"""
+        在模型调用之前处理消息,可能会触发摘要。
+        """
         messages = state["messages"]
         self._ensure_message_ids(messages)
 
@@ -471,7 +475,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Process messages before model invocation, potentially triggering summarization.
 
         中文翻译:
-        在模型调用之前处理消息，可能会触发摘要。"""
+        在模型调用之前处理消息,可能会触发摘要。
+        """
         messages = state["messages"]
         self._ensure_message_ids(messages)
 
@@ -501,7 +506,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Determine whether summarization should run for the current token usage.
 
         中文翻译:
-        确定是否应针对当前令牌使用情况运行汇总。"""
+        确定是否应针对当前令牌使用情况运行汇总。
+        """
         if not self._trigger_conditions:
             return False
 
@@ -525,16 +531,17 @@ class SummarizationMiddleware(AgentMiddleware):
         """Choose cutoff index respecting retention configuration.
 
         中文翻译:
-        选择尊重保留配置的截止索引。"""
+        选择尊重保留配置的截止索引。
+        """
         kind, value = self.keep
         if kind in {"tokens", "fraction"}:
             token_based_cutoff = self._find_token_based_cutoff(messages)
             if token_based_cutoff is not None:
                 return token_based_cutoff
             # None cutoff -> model profile data not available (caught in __init__ but
-            # 中文: 无截止 -> 模型配置文件数据不可用（在 __init__ 中捕获，但
+            # 中文: 无截止 -> 模型配置文件数据不可用（在 __init__ 中捕获,但
             # here for safety), fallback to message count
-            # 中文: 为了安全起见），回退到消息计数
+            # 中文: 为了安全起见）,回退到消息计数
             return self._find_safe_cutoff(messages, _DEFAULT_MESSAGES_TO_KEEP)
         return self._find_safe_cutoff(messages, cast("int", value))
 
@@ -542,7 +549,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Find cutoff index based on target token retention.
 
         中文翻译:
-        根据目标令牌保留找到截止索引。"""
+        根据目标令牌保留找到截止索引。
+        """
         if not messages:
             return 0
 
@@ -597,7 +605,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Retrieve max input token limit from the model profile.
 
         中文翻译:
-        从模型配置文件中检索最大输入令牌限制。"""
+        从模型配置文件中检索最大输入令牌限制。
+        """
         try:
             profile = self.model.profile
         except AttributeError:
@@ -617,7 +626,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Validate context configuration tuples.
 
         中文翻译:
-        验证上下文配置元组。"""
+        验证上下文配置元组。
+        """
         kind, value = context
         if kind == "fraction":
             if not 0 < value <= 1:
@@ -641,7 +651,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Ensure all messages have unique IDs for the add_messages reducer.
 
         中文翻译:
-        确保所有消息都具有 add_messages 缩减程序的唯一 ID。"""
+        确保所有消息都具有 add_messages 缩减程序的唯一 ID。
+        """
         for msg in messages:
             if msg.id is None:
                 msg.id = str(uuid.uuid4())
@@ -654,7 +665,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Partition messages into those to summarize and those to preserve.
 
         中文翻译:
-        将消息分为要总结的消息和要保留的消息。"""
+        将消息分为要总结的消息和要保留的消息。
+        """
         messages_to_summarize = conversation_messages[:cutoff_index]
         preserved_messages = conversation_messages[cutoff_index:]
 
@@ -668,14 +680,15 @@ class SummarizationMiddleware(AgentMiddleware):
 
         This is aggressive with summarization - if the target cutoff lands in the
         middle of tool messages, we advance past all of them (summarizing more).
-        
+
 
         中文翻译:
         找到保留 AI/工具消息对的安全截止点。
         返回可以安全剪切消息而不分离的索引
-        相关AI和工具消息。如果未找到安全截止点，则返回“0”。
+        相关AI和工具消息。如果未找到安全截止点,则返回“0”。
         这是积极的总结 - 如果目标截止落在
-        在工具消息的中间，我们超越了所有这些（总结更多）。"""
+        在工具消息的中间,我们超越了所有这些（总结更多）。
+        """
         if len(messages) <= messages_to_keep:
             return 0
 
@@ -688,13 +701,14 @@ class SummarizationMiddleware(AgentMiddleware):
         If the message at cutoff_index is a ToolMessage, advance until we find
         a non-ToolMessage. This ensures we never cut in the middle of parallel
         tool call responses.
-        
+
 
         中文翻译:
         找到一个不会分裂 AI/工具消息对的安全截止点。
-        如果 cutoff_index 处的消息是 ToolMessage，则前进直到找到
+        如果 cutoff_index 处的消息是 ToolMessage,则前进直到找到
         非 ToolMessage。这确保了我们永远不会在平行的中间切割
-        工具调用响应。"""
+        工具调用响应。
+        """
         while cutoff_index < len(messages) and isinstance(messages[cutoff_index], ToolMessage):
             cutoff_index += 1
         return cutoff_index
@@ -703,7 +717,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Generate summary for the given messages.
 
         中文翻译:
-        生成给定消息的摘要。"""
+        生成给定消息的摘要。
+        """
         if not messages_to_summarize:
             return "No previous conversation history."
 
@@ -727,7 +742,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Generate summary for the given messages.
 
         中文翻译:
-        生成给定消息的摘要。"""
+        生成给定消息的摘要。
+        """
         if not messages_to_summarize:
             return "No previous conversation history."
 
@@ -753,7 +769,8 @@ class SummarizationMiddleware(AgentMiddleware):
         """Trim messages to fit within summary generation limits.
 
         中文翻译:
-        修剪消息以适应摘要生成限制。"""
+        修剪消息以适应摘要生成限制。
+        """
         try:
             if self.trim_tokens_to_summarize is None:
                 return messages
